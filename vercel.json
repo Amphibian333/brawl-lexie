@@ -8,7 +8,7 @@
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
         {
           "key": "Permissions-Policy",
-          "value": "geolocation=(), camera=(), microphone=(), payment=()"
+          "value": "geolocation=(), camera=(), microphone=(self), payment=()"
         },
         {
           "key": "Strict-Transport-Security",

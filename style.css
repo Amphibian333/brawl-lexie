@@ -1230,6 +1230,85 @@
       .add-to-deck-btn:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
       .add-to-deck-btn.in-deck { border-color: var(--accent-primary); color: var(--accent-primary); }
 
+      /* 録音比較：セリフ行の「🎤 録音」ボタン（単語帳追加ボタンと同じ控えめな見た目）*/
+      .rec-toggle-btn {
+        border: 1px solid var(--border-color);
+        background: none;
+        color: var(--text-tertiary);
+        padding: 6px 10px;
+        border-radius: 6px;
+        font-size: 0.85em;
+        font-weight: 700;
+        cursor: pointer;
+        line-height: 1.2;
+        transition: border-color 0.15s, color 0.15s;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .rec-toggle-btn:hover,
+      .rec-toggle-btn.active { border-color: var(--accent-primary); color: var(--accent-primary); }
+
+      /* 録音比較：開いたときにセリフの下に出るパネル */
+      .rec-panel {
+        margin-top: 14px;
+        padding: 12px 14px;
+        border: 1px dashed var(--border-color-light);
+        border-radius: 10px;
+        background: var(--surface-color-light);
+      }
+      .rec-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .rec-btn {
+        border: 1px solid var(--accent-primary);
+        background: none;
+        color: var(--accent-primary);
+        padding: 8px 12px;
+        min-height: 40px; /* スマホで押しやすい大きさ */
+        border-radius: 20px;
+        font-size: 0.9em;
+        font-weight: 700;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: background-color 0.15s, color 0.15s, opacity 0.15s;
+      }
+      .rec-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+      .rec-btn.rec-record-btn {
+        border: 2px solid var(--accent-secondary);
+        color: var(--accent-secondary);
+      }
+      .rec-btn.rec-record-btn.recording {
+        background: var(--accent-secondary);
+        color: var(--btn-text);
+        animation: rec-pulse 1.2s ease-in-out infinite;
+      }
+      @keyframes rec-pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.6; }
+      }
+      @media (hover: hover) {
+        .rec-btn:not(:disabled):not(.recording):hover {
+          background-color: var(--accent-primary);
+          color: var(--btn-text);
+        }
+        .rec-btn.rec-record-btn:not(.recording):hover {
+          background-color: var(--accent-secondary);
+        }
+      }
+      .rec-btn:not(:disabled):active { transform: scale(0.94); }
+      .rec-status {
+        margin: 10px 0 0;
+        font-size: 0.85em;
+        line-height: 1.6;
+        color: var(--text-secondary);
+      }
+      .rec-status:first-child { margin-top: 0; }
+      .rec-status.rec-status-error { color: var(--accent-secondary); }
+
       /* デッキ選択ドロワー（ボトムシート）*/
       #deck-picker-overlay {
         position: fixed;
