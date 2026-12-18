@@ -1686,7 +1686,10 @@
           filtered = filtered.filter(item => item.voiceline.translation && item.voiceline.translation.trim().length > 0);
         }
         if (mode === 'listening' || mode === 'character') {
-          filtered = filtered.filter(item => item.voiceline.audioUrl);
+          // 音声が無いと分かっているセリフは出題しない（音が鳴らない問題になるため）
+          filtered = filtered.filter(item =>
+            item.voiceline.audioUrl && audioStatus.get(item.voiceline.audioUrl) !== 'missing'
+          );
         }
         if (mode === 'arrange') {
           filtered = filtered.filter(item => getArrangeWords(item.voiceline.quote).length >= 3);
@@ -1728,13 +1731,29 @@
       }
 
       // --- Question generation ---
-      function generateQuestions(mode, config) {
+      // 音声モード用：シャッフルした順に音声の有無を確かめ、再生できるセリフを count 件まで集める
+      async function pickPlayableItems(pool, count) {
+        const shuffled = shuffleArray(pool);
+        const picked = [];
+        const BATCH = 6;
+        for (let i = 0; i < shuffled.length && picked.length < count; i += BATCH) {
+          const part = shuffled.slice(i, i + BATCH);
+          const states = await Promise.all(part.map(item => probeAudio(item.voiceline.audioUrl)));
+          part.forEach((item, k) => {
+            if (states[k] === 'ok' && picked.length < count) picked.push(item);
+          });
+        }
+        return picked;
+      }
+
+      // preselected: 出題するセリフを先に決めてある場合（音声モード）はそれを使う
+      function generateQuestions(mode, config, preselected) {
         const pool = filterForMode(getScopedVoicelines(config.scope, config.scopeIds), mode);
         if (pool.length < 4) {
           return { error: '出題できるセリフが少なすぎます（最低4件必要）。出題範囲を広げてください。' };
         }
         const targetCount = Math.min(config.questionCount, pool.length);
-        const selected = shuffleArray(pool).slice(0, targetCount);
+        const selected = preselected || shuffleArray(pool).slice(0, targetCount);
         const isHard = config.difficulty === 'hard';
 
         const questions = selected.map(item => {
@@ -1906,13 +1925,36 @@
       }
 
       // --- Quiz play ---
-      function startQuiz() {
+      let _quizStarting = false;
+      async function startQuiz() {
+        if (_quizStarting) return;
         const config = readQuizSettings();
         if (config.scope === 'deck' && !config.scopeIds) {
           alert('単語帳を選んでください。');
           return;
         }
-        const result = generateQuestions(quizState.mode, config);
+        // リスニング/キャラ当ては、音声ファイルが実際にあるセリフだけを出題する
+        let preselected;
+        if (quizState.mode === 'listening' || quizState.mode === 'character') {
+          const pool = filterForMode(getScopedVoicelines(config.scope, config.scopeIds), quizState.mode);
+          if (pool.length >= 4) {
+            const startBtn = document.getElementById('quiz-start-btn');
+            const startLabel = startBtn ? startBtn.textContent : '';
+            _quizStarting = true;
+            if (startBtn) { startBtn.disabled = true; startBtn.textContent = '音声を確認中…'; }
+            try {
+              preselected = await pickPlayableItems(pool, Math.min(config.questionCount, pool.length));
+            } finally {
+              _quizStarting = false;
+              if (startBtn) { startBtn.disabled = false; startBtn.textContent = startLabel; }
+            }
+            if (preselected.length === 0) {
+              alert('音声のあるセリフが見つかりませんでした。出題範囲を広げてください。');
+              return;
+            }
+          }
+        }
+        const result = generateQuestions(quizState.mode, config, preselected);
         if (result.error) {
           alert(result.error);
           return;
@@ -2009,7 +2051,8 @@
         document.getElementById('quiz-feedback').style.display = 'none';
         document.getElementById('quiz-next-btn-wrap').style.display = 'none';
         stopQuizTimer();
-        if (quizState.config.timer > 0) startQuizTimer(quizState.config.timer);
+        // 音声準備中で「飛ばす」ボタンが出ている問題ではタイマーを動かさない
+        if (quizState.config.timer > 0 && !document.getElementById('quiz-skip-btn')) startQuizTimer(quizState.config.timer);
         else document.getElementById('quiz-timer-display').textContent = '';
         scrollQuizPlayIntoView();
       }
@@ -2220,11 +2263,63 @@
       let _quizReplaysLeft = 0;
       function playQuizQuestionAudio(url) {
         if (!url) return;
+        if (audioStatus.get(url) === 'missing') { showQuizAudioPending(url, true); return; }
         try {
           if (_quizQuestionAudio) { _quizQuestionAudio.pause(); _quizQuestionAudio = null; }
-          _quizQuestionAudio = new Audio(url);
-          _quizQuestionAudio.play().catch(() => { /* autoplay ブロック等は無視 */ });
+          const audio = new Audio(url);
+          _quizQuestionAudio = audio;
+          // ファイルが無い（404）などで読み込めなかったときは「音声準備中」にする
+          audio.addEventListener('error', () => handleQuizAudioError(url));
+          audio.play().catch(() => { /* autoplay ブロック等は無視（読み込み失敗は error で拾う） */ });
         } catch (e) { /* ignore */ }
+      }
+      // 再生に失敗した音声が本当に無いのか確かめてから表示を切り替える
+      async function handleQuizAudioError(url) {
+        audioStatus.delete(url);
+        const state = await probeAudio(url);
+        if (state === 'missing') markAudioMissing(url);
+        showQuizAudioPending(url, state === 'missing');
+      }
+      // クイズ画面の音声ボタンを「音声準備中」にし、音声が答えのモードでは問題を飛ばせるようにする
+      function showQuizAudioPending(url, isMissing) {
+        const label = isMissing ? '音声準備中' : '音声を読み込めませんでした';
+        // 前の問題の音声の失敗が遅れて届いた場合は何もしない
+        const q = quizState.questions && quizState.questions[quizState.currentIndex];
+        if (!q || q.voiceline.audioUrl !== url) return;
+        ['quiz-hint-audio-btn', 'quiz-arrange-reward-btn'].forEach(id => {
+          const b = document.getElementById(id);
+          if (b) { b.disabled = true; b.textContent = label; }
+        });
+        if (quizState.mode !== 'listening' && quizState.mode !== 'character') return;
+        const playBtn = document.getElementById('quiz-audio-play-btn');
+        if (!playBtn || document.getElementById('quiz-skip-btn')) return;
+        playBtn.disabled = true;
+        playBtn.textContent = label;
+        playBtn.dataset.pending = '1';
+        if (quizState.answered) return;
+        stopQuizTimer();
+        const timerDisp = document.getElementById('quiz-timer-display');
+        if (timerDisp) timerDisp.textContent = '';
+        const wrap = document.createElement('div');
+        wrap.className = 'quiz-audio-pending-wrap';
+        wrap.innerHTML = '<button class="quiz-hint-audio-btn" id="quiz-skip-btn">この問題を飛ばす ⏭</button>';
+        playBtn.insertAdjacentElement('afterend', wrap);
+        document.getElementById('quiz-skip-btn').onclick = skipQuizQuestion;
+      }
+      // 今の問題を出題から外して次へ進む（スコアには数えない）
+      function skipQuizQuestion() {
+        if (quizState.answered) return;
+        stopQuizTimer();
+        stopQuizQuestionAudio();
+        quizState.questions.splice(quizState.currentIndex, 1);
+        if (quizState.questions.length === 0) {
+          showQuizToast('音声のある問題がありませんでした');
+          showQuizView('quiz-settings-view');
+          return;
+        }
+        showQuizToast('音声準備中の問題を飛ばしました');
+        if (quizState.currentIndex >= quizState.questions.length) endQuiz();
+        else showQuestion(quizState.currentIndex);
       }
       function stopQuizQuestionAudio() {
         if (_quizQuestionAudio) {
@@ -2239,7 +2334,7 @@
         // ボタンはDOM挿入後に紐付け（同じTickでOK、innerHTMLは同期）
         setTimeout(() => {
           const btn = document.getElementById('quiz-audio-play-btn');
-          if (!btn) return;
+          if (!btn || btn.dataset.pending) return;
           updateReplayBtnLabel();
           btn.onclick = () => {
             if (_quizReplaysLeft <= 0 || quizState.answered) return;
@@ -2251,7 +2346,7 @@
       }
       function updateReplayBtnLabel() {
         const btn = document.getElementById('quiz-audio-play-btn');
-        if (!btn) return;
+        if (!btn || btn.dataset.pending) return;
         btn.textContent = '🔊 もう一度聞く (' + _quizReplaysLeft + '/3)';
         btn.disabled = _quizReplaysLeft <= 0;
       }
