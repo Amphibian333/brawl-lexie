@@ -630,7 +630,7 @@
                   </div>
                   <div class="voiceline-actions">
                     <button class="voiceline-play-btn" data-audio-src="${track.audioUrl || ''}" ${!track.audioUrl ? 'disabled' : ''}>再生 ▶</button>
-                    ${track.audioUrl ? renderRecToggleButton(track.audioUrl) : ''}
+                    ${track.audioUrl ? renderRecToggleButton(track.audioUrl, track.lang) : ''}
                     <button class="deck-remove-btn" data-id="${track.id}" data-deck="${deck.id}" style="border:1px solid var(--border-color); background:none; color:var(--text-tertiary); padding:5px 9px; border-radius:6px; cursor:pointer; font-size:0.85em;" title="単語帳から削除">✕</button>
                   </div>
                 </div>
@@ -1110,7 +1110,7 @@
                     }" ${
                     !l.audioUrl ? "disabled" : ""
                   }>再生 ▶</button>${
-                    l.audioUrl ? renderRecToggleButton(l.audioUrl) : ""
+                    l.audioUrl ? renderRecToggleButton(l.audioUrl, l.lang) : ""
                   }<button class="voiceline-toggle" data-target="${
                     l.id
                   }">解説 ▼</button><button class="add-to-deck-btn${getVoicelineDecks(l.id).length > 0 ? ' in-deck' : ''}" data-id="${l.id}" title="単語帳に追加">＋</button></div>
@@ -1275,6 +1275,9 @@
         startedAt: 0,
         requestId: 0,      // マイク許可待ちの間にパネルが閉じられた時の判定用
         chainId: 0,        // 「続けて聞く」の途中で別の操作をした時に止める用
+        recog: null,       // 発音チェックの音声認識（聞き取り中だけ入る）
+        pronId: 0,         // 発音チェックの途中で閉じた・止めた時に結果を捨てる用
+        pronTimer: null,
       };
 
       // このブラウザで録音できるか（アプリ内ブラウザや http では使えないことがある）
@@ -1294,8 +1297,8 @@
       }
 
       // セリフ行に置く「🎤 録音」ボタンのHTML
-      function renderRecToggleButton(audioUrl) {
-        return `<button class="rec-toggle-btn" data-audio-src="${audioUrl}" title="自分の声を録音して聞き比べる" aria-label="録音して聞き比べる">🎤<span class="rec-toggle-label"> 録音</span></button>`;
+      function renderRecToggleButton(audioUrl, lang) {
+        return `<button class="rec-toggle-btn" data-audio-src="${audioUrl}" data-lang="${lang || ""}" title="自分の声を録音して聞き比べる" aria-label="録音して聞き比べる">🎤<span class="rec-toggle-label"> 録音</span></button>`;
       }
 
       // コンテナ内の「🎤 録音」ボタンを配線
@@ -1307,16 +1310,17 @@
             const item = btn.closest(".voiceline-item");
             if (!item) return;
             if (recState.item === item) closeRecPanel();
-            else openRecPanel(item, btn.dataset.audioSrc);
+            else openRecPanel(item, btn.dataset.audioSrc, btn.dataset.lang);
           };
         });
       }
 
       // パネルを開く（別のセリフで開いていたら、そちらは閉じる）
-      function openRecPanel(item, audioUrl) {
+      function openRecPanel(item, audioUrl, lang) {
         closeRecPanel();
         const panel = document.createElement("div");
         panel.className = "rec-panel";
+        const pronOk = isPronTarget(getPronTargetText(item), lang);
         if (canRecord()) {
           panel.innerHTML = `
             <div class="rec-controls">
@@ -1325,7 +1329,15 @@
               <button type="button" class="rec-btn rec-own-btn" disabled>▶ 自分</button>
               <button type="button" class="rec-btn rec-compare-btn" disabled>⇄ 続けて聞く</button>
             </div>
-            <p class="rec-status" aria-live="polite">お手本を聞いてから「● 録音」を押して、まねして言ってみよう（最長${REC_MAX_SEC}秒）</p>`;
+            <p class="rec-status" aria-live="polite">お手本を聞いてから「● 録音」を押して、まねして言ってみよう（最長${REC_MAX_SEC}秒）</p>${
+              pronOk
+                ? `
+            <div class="pron-box">
+              <button type="button" class="rec-btn pron-btn">${PRON_BTN_LABEL}</button>
+              <div class="pron-result" aria-live="polite"></div>
+            </div>`
+                : ""
+            }`;
         } else {
           panel.innerHTML = `<p class="rec-status rec-status-error">このブラウザでは録音が使えません。TikTokなどのアプリ内ブラウザで開いている場合は、Safari や Chrome で開き直してください。</p>`;
         }
@@ -1359,6 +1371,8 @@
             if (id === recState.chainId) setTimeout(() => { if (id === recState.chainId) playRecOwn(); }, 300);
           });
         };
+        const pronBtn = panel.querySelector(".pron-btn");
+        if (pronBtn) pronBtn.onclick = onPronButton;
       }
 
       // パネルを閉じて、マイク・録音データを片付ける
@@ -1366,6 +1380,7 @@
         if (!recState.panel && !recState.stream) return;
         recState.requestId++;
         recState.chainId++;
+        abortPronCheck();
         stopRecTimer();
         if (recState.mediaRecorder && recState.mediaRecorder.state !== "inactive") {
           recState.mediaRecorder.onstop = null; // 閉じる時は録音結果を捨てる
@@ -1404,6 +1419,7 @@
         if (!panel) return;
         // 録音中にキャラの音声が鳴っていると一緒に録れてしまうので止める
         stopAllPlayback();
+        abortPronCheck();
         recState.chainId++;
         if (recState.ownAudio) recState.ownAudio.pause();
 
@@ -1533,6 +1549,344 @@
         a.pause();
         a.currentTime = 0;
         a.play().catch(() => setRecStatus("録音を再生できませんでした。もう一度録り直してみてください。", true));
+      }
+
+      // ----------------------------------------------------
+      // 4c. 発音チェック（ベータ）：言ったセリフが英語として聞き取れるかを見る
+      // ----------------------------------------------------
+      // ブラウザに入っている音声認識（iPhone の Safari は Apple、Chrome は Google）で文字にして、
+      // セリフの単語と突き合わせる。声は認識サービスに送られるので、初めて使う時に同意をもらう。
+      // Lexie 側では音声を受け取らず、保存もしない。
+      const PRON_CONSENT_KEY = "lexie_pron_consent";
+      const PRON_TIMEOUT_MS = 12000; // 何も返ってこない時に打ち切るまで（iPhone で止まることがあるため）
+      const PRON_BTN_LABEL = '🗣 発音チェック<span class="pron-beta">ベータ</span>';
+      const PRON_UNSUPPORTED =
+        "このブラウザでは発音チェックが使えません。iPhone は Safari、Android とパソコンは Chrome で開いてください（TikTok などのアプリ内ブラウザや、ホーム画面に追加したアプリでは使えません）。";
+
+      // このブラウザの音声認識（無ければ null）
+      function getSpeechRecognitionCtor() {
+        return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+      }
+
+      // 判定に使うセリフの英文（前後の “ ” と、*laughs* のようなト書きを外す）
+      function getPronTargetText(item) {
+        const el = item && item.querySelector(".quote-en");
+        let t = el ? el.textContent.trim() : "";
+        t = t.replace(/^["“]/, "").replace(/["”]$/, "");
+        return t.replace(/\*[^*]*\*/g, " ").replace(/\[[^\]]*\]/g, " ").replace(/\s+/g, " ").trim();
+      }
+
+      // 発音チェックの対象にするセリフか（英語のセリフだけ。日本語・韓国語などの文字が入るものは除く）
+      function isPronTarget(text, lang) {
+        if (lang && lang !== "en") return false;
+        if (/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7a3\u0600-\u06ff\u0400-\u04ff]/.test(text || "")) return false;
+        return pronWords(text).length > 0;
+      }
+
+      const PRON_ONES = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten",
+        "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+      const PRON_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+      // 数字を英単語にする（認識結果が「5」、セリフが「five」でも同じとみなすため）
+      function pronNumberToWords(n) {
+        if (n < 20) return PRON_ONES[n];
+        if (n < 100) return PRON_TENS[Math.floor(n / 10)] + (n % 10 ? " " + PRON_ONES[n % 10] : "");
+        if (n < 1000) return PRON_ONES[Math.floor(n / 100)] + " hundred" + (n % 100 ? " " + pronNumberToWords(n % 100) : "");
+        return String(n);
+      }
+
+      // 短縮形・くだけた言い方は、元の形にそろえてから比べる
+      const PRON_CONTRACTIONS = {
+        "i'm": "i am", "it's": "it is", "that's": "that is", "what's": "what is", "he's": "he is",
+        "she's": "she is", "there's": "there is", "here's": "here is", "who's": "who is", "where's": "where is",
+        "how's": "how is", "can't": "can not", "cannot": "can not", "won't": "will not",
+        "ain't": "is not", "gonna": "going to", "wanna": "want to", "gotta": "got to", "ok": "okay",
+        "alright": "all right", "y'all": "you all", "'em": "them", "'cause": "because", "cuz": "because",
+      };
+
+      // 文を、比べるための単語の列にする（小文字・記号なし・短縮形を戻す）
+      function pronWords(text) {
+        const t = String(text || "")
+          .toLowerCase()
+          .replace(/[\u2018\u2019\u02bc`]/g, "'")
+          .replace(/(\d),(\d)/g, "$1$2")
+          .replace(/[^a-z0-9'\s-]/g, " ")
+          .replace(/-/g, " ");
+        const out = [];
+        t.split(/\s+/).forEach((raw) => {
+          if (!raw) return;
+          const bare = raw.replace(/^'+|'+$/g, "");
+          let w = PRON_CONTRACTIONS[raw] || PRON_CONTRACTIONS[bare] || bare;
+          if (!w) return;
+          if (/^\d+$/.test(w)) w = pronNumberToWords(parseInt(w, 10));
+          w = w
+            .replace(/^(\w+)n't$/, "$1 not")
+            .replace(/^(\w+)'ll$/, "$1 will")
+            .replace(/^(\w+)'ve$/, "$1 have")
+            .replace(/^(\w+)'re$/, "$1 are")
+            .replace(/^(\w+)'d$/, "$1 would")
+            .replace(/^(\w+)'m$/, "$1 am")
+            .replace(/'/g, "");
+          w.split(/\s+/).forEach((x) => { if (x) out.push(x); });
+        });
+        return out;
+      }
+
+      // 2つの単語の違い（文字の入れ替え・追加・削除の回数）
+      function pronEditDistance(a, b) {
+        const prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+        for (let i = 1; i <= a.length; i++) {
+          let diag = prev[0];
+          prev[0] = i;
+          for (let j = 1; j <= b.length; j++) {
+            const tmp = prev[j];
+            prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
+            diag = tmp;
+          }
+        }
+        return prev[b.length];
+      }
+
+      // 同じ単語とみなすか。長めの単語は1文字の足し引きだけ許す（brawler / brawlers、colour / color）。
+      // 1文字の入れ替え（rumble / tumble）は発音の違いなので許さない
+      function pronSame(a, b) {
+        if (a === b) return true;
+        return a.length >= 5 && b.length >= 5 && Math.abs(a.length - b.length) === 1 && pronEditDistance(a, b) === 1;
+      }
+
+      // セリフの単語のうち、聞き取られた単語と順番どおりに対応するものに true を付ける（最長共通部分列）
+      function pronMatch(target, heard) {
+        const n = target.length;
+        const m = heard.length;
+        const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+        for (let i = n - 1; i >= 0; i--) {
+          for (let j = m - 1; j >= 0; j--) {
+            dp[i][j] = pronSame(target[i], heard[j]) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+          }
+        }
+        const matched = new Array(n).fill(false);
+        let i = 0;
+        let j = 0;
+        while (i < n && j < m) {
+          if (pronSame(target[i], heard[j]) && dp[i][j] === dp[i + 1][j + 1] + 1) {
+            matched[i] = true;
+            i++;
+            j++;
+          } else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+          else j++;
+        }
+        return matched;
+      }
+
+      // GA4 に記録（どれくらい使われ、どこで失敗しているかを見るため）
+      function trackPron(params) {
+        if (typeof gtag === "function") gtag("event", "pron_check", params);
+      }
+
+      function getPronResultEl() {
+        return recState.panel ? recState.panel.querySelector(".pron-result") : null;
+      }
+
+      function showPronMessage(text, isError) {
+        const el = getPronResultEl();
+        if (!el) return;
+        el.innerHTML = `<p class="${isError ? "pron-error" : "pron-info"}">${escapeHtml(text)}</p>`;
+      }
+
+      function setPronButtonListening(on) {
+        const btn = recState.panel && recState.panel.querySelector(".pron-btn");
+        if (!btn) return;
+        btn.classList.toggle("listening", on);
+        btn.innerHTML = on ? "■ 聞き取り中（押すと止まる）" : PRON_BTN_LABEL;
+      }
+
+      function hasPronConsent() {
+        try { return localStorage.getItem(PRON_CONSENT_KEY) === "1"; } catch (e) { return false; }
+      }
+
+      // 「🗣 発音チェック」が押された
+      function onPronButton() {
+        if (recState.recog) {
+          // 聞き取り中にもう一度押したら、そこまでの声で判定する
+          try { recState.recog.stop(); } catch (e) { /* 無視 */ }
+          return;
+        }
+        if (!getSpeechRecognitionCtor()) {
+          showPronMessage(PRON_UNSUPPORTED, true);
+          trackPron({ status: "unsupported" });
+          return;
+        }
+        if (!hasPronConsent()) {
+          showPronConsent();
+          return;
+        }
+        startPronCheck();
+      }
+
+      // 初めて使う時の同意（声が音声認識サービスに送られることを伝える）
+      function showPronConsent() {
+        const el = getPronResultEl();
+        if (!el) return;
+        el.innerHTML = `
+          <div class="pron-consent">
+            <p>発音チェックでは、あなたの声をブラウザの音声認識（iPhone の Safari は Apple、Chrome は Google のサービス）に送って文字にし、セリフの単語と比べます。Lexie はこの音声を受け取らず、保存もしません。「🎤 録音」の聞き比べは、これまでどおり端末の中だけで行います。</p>
+            <div class="rec-controls">
+              <button type="button" class="rec-btn pron-consent-ok">OK、チェックする</button>
+              <button type="button" class="rec-btn pron-consent-cancel">やめる</button>
+            </div>
+          </div>`;
+        el.querySelector(".pron-consent-ok").onclick = () => {
+          try { localStorage.setItem(PRON_CONSENT_KEY, "1"); } catch (e) { /* 保存できなくても今回は進める */ }
+          startPronCheck();
+        };
+        el.querySelector(".pron-consent-cancel").onclick = () => { el.innerHTML = ""; };
+      }
+
+      // 聞き取りを途中でやめる（パネルを閉じた・録音を始めた時）
+      function abortPronCheck() {
+        recState.pronId++;
+        if (recState.pronTimer) clearTimeout(recState.pronTimer);
+        recState.pronTimer = null;
+        const rec = recState.recog;
+        recState.recog = null;
+        if (rec) {
+          try { rec.abort(); } catch (e) { /* 無視 */ }
+          setPronButtonListening(false);
+        }
+      }
+
+      function startPronCheck() {
+        const panel = recState.panel;
+        const Ctor = getSpeechRecognitionCtor();
+        if (!panel || !Ctor) return;
+        // 録音・再生と同時に動かすとマイクや音がぶつかるので止める
+        if (recState.mediaRecorder && recState.mediaRecorder.state === "recording") stopRecording();
+        stopAllPlayback();
+        recState.chainId++;
+        if (recState.ownAudio) recState.ownAudio.pause();
+        abortPronCheck();
+
+        let rec;
+        try {
+          rec = new Ctor();
+        } catch (e) {
+          showPronMessage(PRON_UNSUPPORTED, true);
+          trackPron({ status: "unsupported" });
+          return;
+        }
+        rec.lang = "en-US";
+        rec.interimResults = false;
+        rec.continuous = false;
+        rec.maxAlternatives = 5;
+
+        const id = ++recState.pronId;
+        recState.recog = rec;
+        let done = false;
+        const finish = (fn) => {
+          if (done || id !== recState.pronId) return;
+          done = true;
+          if (recState.pronTimer) clearTimeout(recState.pronTimer);
+          recState.pronTimer = null;
+          recState.recog = null;
+          setPronButtonListening(false);
+          fn();
+        };
+        rec.onresult = (e) => {
+          const results = e.results;
+          if (!results || !results.length || !results[results.length - 1].isFinal) return;
+          const alts = collectPronAlternatives(results);
+          finish(() => showPronResult(alts));
+          try { rec.stop(); } catch (err) { /* 無視 */ }
+        };
+        rec.onerror = (e) => finish(() => showPronError(e && e.error));
+        rec.onend = () => finish(() => showPronError("no-speech"));
+        recState.pronTimer = setTimeout(() => {
+          finish(() => showPronError("timeout"));
+          try { rec.abort(); } catch (err) { /* 無視 */ }
+        }, PRON_TIMEOUT_MS);
+
+        setPronButtonListening(true);
+        showPronMessage("🎙 聞き取り中… マイクに向かってセリフを言ってください（言い終わると自動で止まります）");
+        try {
+          rec.start();
+        } catch (err) {
+          finish(() => showPronError("start-failed"));
+        }
+      }
+
+      // 認識結果の候補を集める（候補が複数あれば、いちばんセリフに近いものを使う）
+      function collectPronAlternatives(results) {
+        if (results.length === 1) {
+          const alts = [];
+          const r = results[0];
+          for (let i = 0; i < r.length; i++) if (r[i] && r[i].transcript) alts.push(r[i].transcript);
+          return alts;
+        }
+        let joined = "";
+        for (let i = 0; i < results.length; i++) joined += " " + (results[i][0] ? results[i][0].transcript : "");
+        return joined.trim() ? [joined.trim()] : [];
+      }
+
+      function showPronError(code) {
+        const messages = {
+          "not-allowed": "マイクか音声認識が許可されていません。iPhone は「設定」→「Safari」→「マイク」と、音声入力（Siri・音声入力）がオンになっているかを確かめてください。Chrome はアドレスバー左のアイコンからマイクを許可してください。",
+          "no-speech": "声が聞き取れませんでした。もう一度「🗣 発音チェック」を押して、はっきり言ってみてください。",
+          "audio-capture": "マイクが見つかりませんでした。マイクがつながっているか確かめてください。",
+          "network": "音声認識サービスにつながりませんでした。通信状況を確かめて、もう一度押してください。",
+          "language-not-supported": "このブラウザは英語の音声認識に対応していません。",
+          "timeout": "聞き取りが止まってしまいました。もう一度押してください。続けて止まるときは、ページを読み込み直してください。",
+        };
+        messages["service-not-allowed"] = messages["not-allowed"];
+        const key = code || "unknown";
+        showPronMessage(messages[key] || "うまく聞き取れませんでした。もう一度「🗣 発音チェック」を押してください。", true);
+        trackPron({ status: "error", error: key });
+      }
+
+      // 結果を出す：セリフの単語を、聞き取れたものは緑、聞き取れなかったものは赤で表示
+      function showPronResult(alts) {
+        const el = getPronResultEl();
+        if (!el) return;
+        const target = getPronTargetText(recState.item);
+        const tokens = target.split(/\s+/).filter(Boolean);
+        const tokenWords = tokens.map((t) => pronWords(t));
+        const flat = [];
+        tokenWords.forEach((ws, ti) => ws.forEach((w) => flat.push({ w, ti })));
+        if (!flat.length || !alts.length) {
+          showPronError("no-speech");
+          return;
+        }
+        let best = null;
+        alts.forEach((alt) => {
+          const matched = pronMatch(flat.map((f) => f.w), pronWords(alt));
+          const count = matched.filter(Boolean).length;
+          if (!best || count > best.count) best = { alt, matched, count };
+        });
+
+        // 表示用の単語ごとに、全部合っていれば ok、一部なら part、全然なら miss
+        const okCount = new Array(tokens.length).fill(0);
+        best.matched.forEach((ok, k) => { if (ok) okCount[flat[k].ti]++; });
+        const lineHtml = tokens
+          .map((tok, ti) => {
+            const total = tokenWords[ti].length;
+            if (!total) return escapeHtml(tok);
+            const cls = okCount[ti] === total ? "ok" : okCount[ti] > 0 ? "part" : "miss";
+            return `<span class="pron-w ${cls}">${escapeHtml(tok)}</span>`;
+          })
+          .join(" ");
+
+        const pct = Math.round((best.count / flat.length) * 100);
+        let tip;
+        if (pct >= 90) tip = "🎉 ばっちり聞き取れました！英語としてしっかり通じています。";
+        else if (pct >= 70) tip = "👍 ほとんど聞き取れました。赤い単語だけ、お手本をよく聞いて言い直してみよう。";
+        else if (pct >= 40) tip = "🔁 赤い単語が聞き取れませんでした。お手本を「0.75x」でゆっくり聞いてから、もう一度。";
+        else tip = "🎧 まずはお手本を「0.5x」で何回か聞いて、1語ずつまねしてみよう。";
+
+        el.innerHTML = `
+          <p class="pron-score"><strong>${best.count} / ${flat.length} 語</strong>聞き取れました（${pct}%）</p>
+          <p class="pron-line">${lineHtml}</p>
+          <p class="pron-heard">聞き取られた文：“${escapeHtml(best.alt)}”</p>
+          <p class="pron-tip">${tip}</p>
+          <p class="pron-note">※ 音声認識による判定（ベータ版）です。「英語として聞き取れたか」はわかりますが、なまりの細かさまではわかりません。</p>`;
+        trackPron({ status: "ok", score: pct });
       }
 
       // ページを離れる時もマイクを確実に止める

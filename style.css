@@ -1319,6 +1319,59 @@
       .rec-status:first-child { margin-top: 0; }
       .rec-status.rec-status-error { color: var(--accent-secondary); }
 
+      /* 発音チェック（ベータ）：録音パネルの下段 */
+      .pron-box {
+        --pron-ok: #4caf50;
+        --pron-part: #ffb74d;
+        --pron-miss: #ff6b6b;
+        margin-top: 12px;
+        padding-top: 12px;
+        border-top: 1px dashed var(--border-color-light);
+      }
+      body.light-theme .pron-box {
+        --pron-ok: #2b8a3e;
+        --pron-part: #c56a00;
+        --pron-miss: #d63939;
+      }
+      .rec-btn.pron-btn.listening {
+        background: var(--accent-primary);
+        color: var(--btn-text);
+        animation: rec-pulse 1.2s ease-in-out infinite;
+      }
+      .pron-beta {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 0 6px;
+        border: 1px solid currentColor;
+        border-radius: 8px;
+        font-size: 0.72em;
+        line-height: 1.5;
+        vertical-align: 1px;
+      }
+      .pron-result:empty { display: none; }
+      .pron-result {
+        margin-top: 10px;
+        font-size: 0.88em;
+        line-height: 1.7;
+        color: var(--text-secondary);
+      }
+      .pron-result p { margin: 6px 0 0; }
+      .pron-result p:first-child { margin-top: 0; }
+      .pron-score strong { color: var(--text-primary); font-size: 1.15em; margin-right: 4px; }
+      .pron-line { font-size: 1.08em; color: var(--text-primary); overflow-wrap: anywhere; }
+      .pron-w { font-weight: 700; }
+      .pron-w.ok { color: var(--pron-ok); }
+      .pron-w.part { color: var(--pron-part); }
+      .pron-w.miss {
+        color: var(--pron-miss);
+        text-decoration: underline wavy;
+        text-underline-offset: 3px;
+      }
+      .pron-heard { overflow-wrap: anywhere; }
+      .pron-note { font-size: 0.85em; color: var(--text-tertiary); }
+      .pron-error { color: var(--accent-secondary); }
+      .pron-consent p { margin: 0 0 10px; }
+
       /* デッキ選択ドロワー（ボトムシート）*/
       #deck-picker-overlay {
         position: fixed;
