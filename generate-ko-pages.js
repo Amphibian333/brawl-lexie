@@ -132,7 +132,7 @@ function buildBrawlerPage(item, others) {
   const jaUrl = `${SITE}/brawler/${id}/`;
   const quoteLine = vls.find((v) => v.quote === data.quote) || vls[0];
   const title = `${koName}(${en}) 대사 모음·한국어 번역｜브롤스타즈 영어 보이스 - Lexie`;
-  const desc = `브롤스타즈 「${koName}」(${en})의 영어 대사 ${vls.length}개를 음성 재생과 한국어 번역으로 소개합니다. 대표 대사 "${stripTags(quoteLine.quote)}"의 뜻도 알 수 있어요.`;
+  const desc = `브롤스타즈 ${koName}(${en})의 영어 대사 ${vls.length}개를 음성 재생과 한국어 번역으로 소개합니다. 대표 대사 "${stripTags(quoteLine.quote)}"의 뜻도 알 수 있어요.`;
   const lines = vls
     .map((v, i) => {
       const tag = v.lang && LANG_LABEL[v.lang] ? `<span class="tag">${LANG_LABEL[v.lang]}</span>` : "";
