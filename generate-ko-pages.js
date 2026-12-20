@@ -15,11 +15,23 @@ const DATA_DIR = path.join(ROOT, "data", "brawlers");
 const KO_DIR = path.join(ROOT, "data", "i18n", "ko");
 const OUT_DIR = path.join(ROOT, "ko");
 const GA_ID = "G-G58S8NL2BQ";
-const LANG_LABEL = { fr: "프랑스어", es: "스페인어", ko: "한국어", ja: "일본어", pt: "포르투갈어" };
+const LANG_LABEL = { fr: "프랑스어", es: "스페인어", ko: "한국어", ja: "일본어", pt: "포르투갈어", ar: "아랍어" };
 
 const esc = (s) =>
   String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const stripTags = (s) => String(s ?? "").replace(/<[^>]*>/g, "");
+
+// セリフの言語を推定する（lang 指定が無ければ文字種で判定。英語と混ざっていれば mixed）
+function detectLang(v) {
+  if (v.lang) return { lang: v.lang, mixed: false };
+  const q = stripTags(v.quote).replace(/\([^)]*\)/g, "");
+  let lang = "en";
+  if (/[\uac00-\ud7a3]/.test(q)) lang = "ko";
+  else if (/[\u0600-\u06ff]/.test(q)) lang = "ar";
+  else if (/[\u3040-\u30ff\u4e00-\u9fff]/.test(q)) lang = "ja";
+  const mixed = lang !== "en" && /[A-Za-z]{2,}/.test(q);
+  return { lang, mixed };
+}
 
 // 韓国語訳が全セリフそろっているキャラを返す（日本語ページの hreflang とサイトマップでも使う）
 function loadKo() {
@@ -86,6 +98,8 @@ function headCommon({ title, desc, url, jaUrl }) {
       ol.lines li { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
       .play { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--accent); color: #111; font-size: 1rem; cursor: pointer; }
       .play.playing { background: #ff7a59; }
+      .play.na { background: #555; color: #aaa; }
+      .na-note { display: block; font-size: 0.75rem; color: #9aa0a6; margin-top: 2px; }
       .num { color: var(--sub); font-size: 0.8rem; }
       .en { font-size: 1.05rem; font-weight: 700; margin: 0; }
       .ko { margin: 2px 0 0; }
@@ -109,6 +123,20 @@ const FOOTER = `<footer>
 const PLAYER = `<script>
       (function () {
         var cur = null, curBtn = null;
+        // 音声ファイルが無いときは「음성 준비 중」（音声準備中）と表示する
+        function fail(btn) {
+          btn.classList.remove("playing");
+          btn.classList.add("na");
+          btn.setAttribute("aria-label", "음성 준비 중");
+          var li = btn.closest("li");
+          if (li && !li.querySelector(".na-note")) {
+            var s = document.createElement("span");
+            s.className = "na-note";
+            s.textContent = "음성 준비 중";
+            (li.querySelector("p.ko") || li).appendChild(s);
+          }
+          if (curBtn === btn) { cur = null; curBtn = null; }
+        }
         document.addEventListener("click", function (e) {
           var btn = e.target.closest(".play");
           if (!btn) return;
@@ -118,7 +146,11 @@ const PLAYER = `<script>
           curBtn = btn;
           btn.classList.add("playing");
           cur.onended = function () { btn.classList.remove("playing"); cur = null; curBtn = null; };
-          cur.play().catch(function () { btn.classList.remove("playing"); });
+          cur.onerror = function () { fail(btn); };
+          cur.play().catch(function (err) {
+            if (err && err.name === "NotAllowedError") btn.classList.remove("playing");
+            else fail(btn);
+          });
           if (window.gtag) gtag("event", "ko_play", { voiceline_id: btn.getAttribute("data-id") });
         });
       })();
@@ -135,7 +167,10 @@ function buildBrawlerPage(item, others) {
   const desc = `브롤스타즈 ${koName}(${en})의 영어 대사 ${vls.length}개를 음성 재생과 한국어 번역으로 소개합니다. 대표 대사 "${stripTags(quoteLine.quote)}"의 뜻도 알 수 있어요.`;
   const lines = vls
     .map((v, i) => {
-      const tag = v.lang && LANG_LABEL[v.lang] ? `<span class="tag">${LANG_LABEL[v.lang]}</span>` : "";
+      const { lang: dl, mixed } = detectLang(v);
+      const lang = mixed ? "en" : dl;
+      const label = dl !== "en" && LANG_LABEL[dl] ? (mixed ? `영어·${LANG_LABEL[dl]}` : LANG_LABEL[dl]) : "";
+      const tag = label ? `<span class="tag">${label}</span>` : "";
       const play = v.audioUrl
         ? `<button class="play" type="button" data-src="${esc(v.audioUrl)}" data-id="${esc(v.id)}" aria-label="${i + 1}번 대사 재생">▶</button>`
         : "";
@@ -144,7 +179,7 @@ function buildBrawlerPage(item, others) {
           ${play}
           <div>
             <span class="num">${i + 1}</span>
-            <p class="en" lang="${esc(v.lang || "en")}">${esc(stripTags(v.quote))}${tag}</p>
+            <p class="en" lang="${esc(lang)}">${esc(stripTags(v.quote))}${tag}</p>
             <p class="ko">${esc(ko[v.id])}</p>
           </div>
         </li>`;
