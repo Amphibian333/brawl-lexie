@@ -26,6 +26,13 @@ const LINKS_RE = new RegExp(
     LINKS_END.replace(/[-[\]{}()*+?.,\\^$|#]/g, "\\$&")
 );
 
+// ---- 韓国語ページ（/ko/）----
+// 韓国語訳が全セリフそろったキャラだけ /ko/brawler/<id>/ を作る。
+// 日本語ページ側には、そのキャラだけ「韓国語版があります」の目印（hreflang）を付ける。
+const ko = require("./generate-ko-pages.js");
+const koReady = new Set(ko.build().map((r) => r.id));
+const HREFLANG_RE = /\s*<link rel="alternate" hreflang="[^"]*"[^>]*>/g;
+
 // ---- 読み込み ----
 const original = fs.readFileSync(TEMPLATE_PATH, "utf8");
 const files = fs.readdirSync(DATA_DIR).filter((f) => f.endsWith(".json"));
@@ -38,6 +45,7 @@ const rawIndex = original.replace(/全\d+キャラ/g, `全${files.length}キャ�
 const template = rawIndex
   .replace(LINKS_RE, "")
   .replace(/\s*<link rel="canonical"[^>]*>/, "")
+  .replace(HREFLANG_RE, "")
   .replace(/\s*<!-- サイト名を Google に伝える[^>]*-->\s*<script type="application\/ld\+json">[^<]*<\/script>/, "");
 const all = files.map((f) => ({
   id: f.replace(/\.json$/, ""),
@@ -174,8 +182,14 @@ function buildPage({ id, data }) {
       },
     })),
   };
+  const hreflang = koReady.has(id)
+    ? `
+    <link rel="alternate" hreflang="ja" href="${url}" />
+    <link rel="alternate" hreflang="ko" href="${SITE}/ko/brawler/${id}/" />
+    <link rel="alternate" hreflang="x-default" href="${url}" />`
+    : "";
   const headExtra = `
-    <link rel="canonical" href="${url}" />
+    <link rel="canonical" href="${url}" />${hreflang}
     <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
     <script type="application/ld+json">${JSON.stringify(faq)}</script>
   </head>`;
@@ -351,6 +365,11 @@ const linkIndex = `${LINKS_START}
       <ul style="list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 16px">
           ${linkItems}
       </ul>
+      ${
+        koReady.size
+          ? `<p style="margin-top:18px;font-size:0.85em"><a href="/ko/" hreflang="ko" lang="ko" style="color:var(--accent-primary)">한국어 버전 — 브롤스타즈 영어 대사 한국어 번역</a></p>`
+          : ""
+      }
     </nav>
     ${LINKS_END}`;
 
@@ -359,6 +378,14 @@ if (LINKS_RE.test(rawIndex)) {
   newIndex = rawIndex.replace(LINKS_RE, linkIndex); // 2回目以降：中身だけ更新
 } else {
   newIndex = rawIndex.replace(/<\/body>/, `${linkIndex}\n  </body>`); // 初回：末尾に追加
+}
+// トップページにも「韓国語版があります」の目印を付ける（canonical のすぐ後ろ）
+newIndex = newIndex.replace(HREFLANG_RE, "");
+if (koReady.size) {
+  newIndex = newIndex.replace(
+    /(\n([ \t]*)<link rel="canonical"[^>]*>)/,
+    `$1\n$2<link rel="alternate" hreflang="ja" href="${SITE}/" />\n$2<link rel="alternate" hreflang="ko" href="${SITE}/ko/" />\n$2<link rel="alternate" hreflang="x-default" href="${SITE}/" />`
+  );
 }
 if (newIndex !== original) {
   fs.writeFileSync(TEMPLATE_PATH, newIndex, "utf8");
@@ -389,6 +416,11 @@ const urls = [
     priority: "0.8",
     changefreq: "weekly",
   })),
+  // 韓国語ページ（日本語と同じく、セリフ10行未満のキャラは載せない）
+  ...(koReady.size ? [{ loc: `${SITE}/ko/`, priority: "0.7", changefreq: "weekly" }] : []),
+  ...listed
+    .filter((b) => koReady.has(b.id))
+    .map((b) => ({ loc: `${SITE}/ko/brawler/${b.id}/`, priority: "0.6", changefreq: "weekly" })),
   { loc: `${SITE}/about.html`, priority: "0.5", changefreq: "monthly" },
   { loc: `${SITE}/privacy.html`, priority: "0.3", changefreq: "yearly" },
 ];
