@@ -43,7 +43,13 @@
         btn.textContent = "音声準備中";
         btn.title = "公式の音声がまだ公開されていません";
         const item = btn.closest(".voiceline-item");
-        if (item) item.classList.add("audio-pending-item");
+        if (item) {
+          item.classList.add("audio-pending-item");
+          // お手本の音声が無いと聞き比べられないので、録音ボタンも隠す
+          const recBtn = item.querySelector(".rec-toggle-btn");
+          if (recBtn) recBtn.hidden = true;
+          if (recState.item === item) closeRecPanel();
+        }
       }
 
       // 指定した URL の再生ボタンをすべて「音声準備中」にする
@@ -259,6 +265,8 @@
       function switchPage(pageName) {
         // ★追加：ページを切り替える瞬間、強制的に一番上に戻す！
         window.scrollTo(0, 0);
+        // 録音中ならマイクを止めて、録音パネルを閉じる
+        closeRecPanel();
 
         // すべてのセクションを一旦隠す
         const sections = [
@@ -294,6 +302,7 @@
           document
             .querySelector('[data-target="home"]')
             .classList.add("active");
+          loadPickupDetails();
         } else if (pageName === "lessons") {
           document.getElementById("lessons").classList.remove("hidden");
           document
@@ -557,6 +566,7 @@
       }
 
       async function renderDeckDetail(deckId) {
+        closeRecPanel();
         const deck = getDecks().find(d => d.id === deckId);
         if (!deck) return;
         const detailView = document.getElementById('deck-detail-view');
@@ -620,6 +630,7 @@
                   </div>
                   <div class="voiceline-actions">
                     <button class="voiceline-play-btn" data-audio-src="${track.audioUrl || ''}" ${!track.audioUrl ? 'disabled' : ''}>再生 ▶</button>
+                    ${track.audioUrl ? renderRecToggleButton(track.audioUrl) : ''}
                     <button class="deck-remove-btn" data-id="${track.id}" data-deck="${deck.id}" style="border:1px solid var(--border-color); background:none; color:var(--text-tertiary); padding:5px 9px; border-radius:6px; cursor:pointer; font-size:0.85em;" title="単語帳から削除">✕</button>
                   </div>
                 </div>
@@ -701,11 +712,15 @@
           };
         });
 
+        // 🎤 録音して聞き比べ
+        bindRecToggleButtons(document.getElementById('deck-voiceline-container'));
+
         // ✕ セリフ削除
         document.querySelectorAll('.deck-remove-btn').forEach(btn => {
           btn.onclick = () => {
             removeFromDeck(btn.dataset.deck, btn.dataset.id);
             const item = document.getElementById(`dvl-${btn.dataset.id}`);
+            if (item && recState.item === item) closeRecPanel();
             if (item) item.remove();
             const updated = getDecks().find(d => d.id === deck.id);
             if (updated && updated.voicelineIds.length === 0) renderDeckDetail(deck.id);
@@ -1021,8 +1036,16 @@
         return card;
       }
 
+      // 代表セリフ（キャッチフレーズ）と同じ文のセリフに音声があれば、その音声URLを返す
+      function findQuoteAudio(b) {
+        const hit = findQuoteLine(b);
+        return hit && hit.audioUrl ? hit.audioUrl : "";
+      }
+
       function displayBrawlerDetail(b) {
+        closeRecPanel();
         const lines = b.voicelines || [];
+        const quoteAudio = findQuoteAudio(b);
         const valid = lines.filter((l) => l.audioUrl);
         const img = b.iconUrl || `https://placehold.co/120x120?text=${b.name}`;
         const favVoicelines = getVoicelineFavorites();
@@ -1041,7 +1064,11 @@
               )}</span><span class="role">${getRoleText(b.role)}</span></div>
               <div class="brawler-detail-primary-quote"><p class="quote-text">"${
                 b.quote
-              }"</p></div>
+              }"</p>${
+                quoteAudio
+                  ? `<button class="voiceline-play-btn quote-play-btn" data-audio-src="${quoteAudio}" title="このセリフを聞く">▶ 聞く</button>`
+                  : ""
+              }</div>
             </div>
             <div class="brawler-detail-right">
               <div class="detail-actions-box">
@@ -1082,7 +1109,9 @@
                       l.audioUrl || ""
                     }" ${
                     !l.audioUrl ? "disabled" : ""
-                  }>再生 ▶</button><button class="voiceline-toggle" data-target="${
+                  }>再生 ▶</button>${
+                    l.audioUrl ? renderRecToggleButton(l.audioUrl) : ""
+                  }<button class="voiceline-toggle" data-target="${
                     l.id
                   }">解説 ▼</button><button class="add-to-deck-btn${getVoicelineDecks(l.id).length > 0 ? ' in-deck' : ''}" data-id="${l.id}" title="単語帳に追加">＋</button></div>
                   </div>
@@ -1184,6 +1213,7 @@
         });
 
         bindSpeedButtons();
+        bindRecToggleButtons(document.getElementById("voiceline-list-container"));
 
         document.querySelectorAll(".back-to-list-button").forEach((btn) => {
           btn.onclick = () => {
@@ -1224,6 +1254,289 @@
         bindFontSizeButtons();
         setFontSize(fontSize);
       }
+
+      // ----------------------------------------------------
+      // 4b. 録音比較（自分の発音を録音して、キャラの音声と聞き比べる）
+      // ----------------------------------------------------
+      // 録音はブラウザの中だけで扱う。サーバーには送らず、保存もしない
+      // （パネルを閉じる・ページを移動すると消える）。
+      // 一度に開けるパネルは1つだけ。状態はすべて recState にまとめる。
+      const REC_MAX_SEC = 10; // 1回の録音の上限（セリフは長くても数秒なので十分）
+      const recState = {
+        item: null,        // パネルを開いているセリフの .voiceline-item
+        panel: null,       // パネル要素
+        audioUrl: "",      // お手本（キャラ）の音声URL
+        stream: null,      // マイクの入力
+        mediaRecorder: null,
+        chunks: [],
+        ownUrl: "",        // 自分の録音（blob: URL）
+        ownAudio: null,
+        timerId: null,
+        startedAt: 0,
+        requestId: 0,      // マイク許可待ちの間にパネルが閉じられた時の判定用
+        chainId: 0,        // 「続けて聞く」の途中で別の操作をした時に止める用
+      };
+
+      // このブラウザで録音できるか（アプリ内ブラウザや http では使えないことがある）
+      function canRecord() {
+        return (
+          window.isSecureContext !== false &&
+          !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) &&
+          typeof window.MediaRecorder !== "undefined"
+        );
+      }
+
+      // 録音形式を選ぶ（Chrome は webm、iPhone の Safari は mp4）
+      function pickRecMimeType() {
+        if (typeof MediaRecorder.isTypeSupported !== "function") return "";
+        const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+        return types.find((t) => MediaRecorder.isTypeSupported(t)) || "";
+      }
+
+      // セリフ行に置く「🎤 録音」ボタンのHTML
+      function renderRecToggleButton(audioUrl) {
+        return `<button class="rec-toggle-btn" data-audio-src="${audioUrl}" title="自分の声を録音して聞き比べる" aria-label="録音して聞き比べる">🎤<span class="rec-toggle-label"> 録音</span></button>`;
+      }
+
+      // コンテナ内の「🎤 録音」ボタンを配線
+      function bindRecToggleButtons(container) {
+        if (!container) return;
+        container.querySelectorAll(".rec-toggle-btn").forEach((btn) => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const item = btn.closest(".voiceline-item");
+            if (!item) return;
+            if (recState.item === item) closeRecPanel();
+            else openRecPanel(item, btn.dataset.audioSrc);
+          };
+        });
+      }
+
+      // パネルを開く（別のセリフで開いていたら、そちらは閉じる）
+      function openRecPanel(item, audioUrl) {
+        closeRecPanel();
+        const panel = document.createElement("div");
+        panel.className = "rec-panel";
+        if (canRecord()) {
+          panel.innerHTML = `
+            <div class="rec-controls">
+              <button type="button" class="rec-btn rec-record-btn">● 録音</button>
+              <button type="button" class="rec-btn rec-char-btn">▶ お手本</button>
+              <button type="button" class="rec-btn rec-own-btn" disabled>▶ 自分</button>
+              <button type="button" class="rec-btn rec-compare-btn" disabled>⇄ 続けて聞く</button>
+            </div>
+            <p class="rec-status" aria-live="polite">お手本を聞いてから「● 録音」を押して、まねして言ってみよう（最長${REC_MAX_SEC}秒）</p>`;
+        } else {
+          panel.innerHTML = `<p class="rec-status rec-status-error">このブラウザでは録音が使えません。TikTokなどのアプリ内ブラウザで開いている場合は、Safari や Chrome で開き直してください。</p>`;
+        }
+        const main = item.querySelector(".voiceline-main");
+        if (main) main.after(panel);
+        else item.appendChild(panel);
+
+        recState.item = item;
+        recState.panel = panel;
+        recState.audioUrl = audioUrl;
+        const toggle = item.querySelector(".rec-toggle-btn");
+        if (toggle) toggle.classList.add("active");
+
+        if (!canRecord()) return;
+        panel.querySelector(".rec-record-btn").onclick = () => {
+          if (recState.mediaRecorder && recState.mediaRecorder.state === "recording") stopRecording();
+          else startRecording();
+        };
+        panel.querySelector(".rec-char-btn").onclick = () => {
+          recState.chainId++;
+          playRecCharacter();
+        };
+        panel.querySelector(".rec-own-btn").onclick = () => {
+          recState.chainId++;
+          playRecOwn();
+        };
+        panel.querySelector(".rec-compare-btn").onclick = () => {
+          // お手本 → 自分 の順に続けて流す
+          const id = ++recState.chainId;
+          playRecCharacter(() => {
+            if (id === recState.chainId) setTimeout(() => { if (id === recState.chainId) playRecOwn(); }, 300);
+          });
+        };
+      }
+
+      // パネルを閉じて、マイク・録音データを片付ける
+      function closeRecPanel() {
+        if (!recState.panel && !recState.stream) return;
+        recState.requestId++;
+        recState.chainId++;
+        stopRecTimer();
+        if (recState.mediaRecorder && recState.mediaRecorder.state !== "inactive") {
+          recState.mediaRecorder.onstop = null; // 閉じる時は録音結果を捨てる
+          try { recState.mediaRecorder.stop(); } catch (e) { /* 無視 */ }
+        }
+        releaseRecStream();
+        if (recState.ownAudio) recState.ownAudio.pause();
+        if (recState.ownUrl) URL.revokeObjectURL(recState.ownUrl);
+        if (recState.item) {
+          const toggle = recState.item.querySelector(".rec-toggle-btn");
+          if (toggle) toggle.classList.remove("active");
+        }
+        if (recState.panel) recState.panel.remove();
+        Object.assign(recState, {
+          item: null, panel: null, audioUrl: "", mediaRecorder: null, chunks: [],
+          ownUrl: "", ownAudio: null,
+        });
+      }
+
+      // マイクを解放する（ブラウザの「マイク使用中」表示を消すため、録音のたびに止める）
+      function releaseRecStream() {
+        if (recState.stream) recState.stream.getTracks().forEach((t) => t.stop());
+        recState.stream = null;
+      }
+
+      function setRecStatus(text, isError) {
+        if (!recState.panel) return;
+        const el = recState.panel.querySelector(".rec-status");
+        if (!el) return;
+        el.textContent = text;
+        el.classList.toggle("rec-status-error", !!isError);
+      }
+
+      async function startRecording() {
+        const panel = recState.panel;
+        if (!panel) return;
+        // 録音中にキャラの音声が鳴っていると一緒に録れてしまうので止める
+        stopAllPlayback();
+        recState.chainId++;
+        if (recState.ownAudio) recState.ownAudio.pause();
+
+        const reqId = ++recState.requestId;
+        setRecStatus("マイクの許可を待っています…");
+        let stream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        } catch (err) {
+          if (reqId !== recState.requestId) return;
+          const name = err && err.name;
+          if (name === "NotAllowedError" || name === "SecurityError") {
+            setRecStatus("マイクが許可されていません。ブラウザの設定でこのサイトのマイクを許可してから、もう一度押してください。", true);
+          } else if (name === "NotFoundError" || name === "OverconstrainedError") {
+            setRecStatus("マイクが見つかりませんでした。マイクがつながっているか確かめてください。", true);
+          } else {
+            setRecStatus("録音を始められませんでした。ほかのアプリがマイクを使っていないか確かめてください。", true);
+          }
+          return;
+        }
+        // 許可を待っている間にパネルが閉じられた／別の操作がされた
+        if (reqId !== recState.requestId || recState.panel !== panel) {
+          stream.getTracks().forEach((t) => t.stop());
+          return;
+        }
+        recState.stream = stream;
+
+        let mr;
+        try {
+          const mimeType = pickRecMimeType();
+          mr = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        } catch (e) {
+          releaseRecStream();
+          setRecStatus("このブラウザでは録音が使えません。Safari や Chrome で開き直してください。", true);
+          return;
+        }
+        recState.mediaRecorder = mr;
+        recState.chunks = [];
+        mr.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recState.chunks.push(e.data);
+        };
+        mr.onstop = () => finishRecording(mr);
+        mr.start();
+
+        // 見た目を「録音中」にする
+        recState.startedAt = Date.now();
+        const recBtn = panel.querySelector(".rec-record-btn");
+        recBtn.textContent = "■ 停止";
+        recBtn.classList.add("recording");
+        panel.querySelector(".rec-char-btn").disabled = true;
+        panel.querySelector(".rec-own-btn").disabled = true;
+        panel.querySelector(".rec-compare-btn").disabled = true;
+        updateRecTimer();
+        recState.timerId = setInterval(updateRecTimer, 200);
+      }
+
+      function updateRecTimer() {
+        const sec = (Date.now() - recState.startedAt) / 1000;
+        if (sec >= REC_MAX_SEC) {
+          stopRecording();
+          return;
+        }
+        setRecStatus(`録音中… ${Math.floor(sec)}秒 / ${REC_MAX_SEC}秒（言い終わったら「■ 停止」）`);
+      }
+
+      function stopRecTimer() {
+        if (recState.timerId) clearInterval(recState.timerId);
+        recState.timerId = null;
+      }
+
+      function stopRecording() {
+        stopRecTimer();
+        const mr = recState.mediaRecorder;
+        if (mr && mr.state !== "inactive") mr.stop(); // → finishRecording
+      }
+
+      // 録音が止まったら、聞き直せる形にする
+      function finishRecording(mr) {
+        releaseRecStream();
+        const panel = recState.panel;
+        if (!panel || recState.mediaRecorder !== mr) return;
+        const recBtn = panel.querySelector(".rec-record-btn");
+        recBtn.textContent = "● 録り直す";
+        recBtn.classList.remove("recording");
+        panel.querySelector(".rec-char-btn").disabled = false;
+
+        const type = mr.mimeType || (recState.chunks[0] && recState.chunks[0].type) || "audio/webm";
+        const blob = new Blob(recState.chunks, { type });
+        recState.chunks = [];
+        if (blob.size === 0) {
+          setRecStatus("うまく録音できませんでした。もう一度「● 録音」を押してください。", true);
+          recBtn.textContent = "● 録音";
+          // 前の録音があれば、それはそのまま聞けるようにしておく
+          panel.querySelector(".rec-own-btn").disabled = !recState.ownUrl;
+          panel.querySelector(".rec-compare-btn").disabled = !recState.ownUrl;
+          return;
+        }
+        if (recState.ownUrl) URL.revokeObjectURL(recState.ownUrl);
+        recState.ownUrl = URL.createObjectURL(blob);
+        recState.ownAudio = null;
+        panel.querySelector(".rec-own-btn").disabled = false;
+        panel.querySelector(".rec-compare-btn").disabled = false;
+        setRecStatus("録音できました。「⇄ 続けて聞く」でお手本 → 自分の順に流れます。録音はこの端末の中だけで、どこにも送られません。");
+      }
+
+      // お手本（キャラの音声）を流す。再生速度の設定はそのまま使う
+      function playRecCharacter(onEnded) {
+        const url = recState.audioUrl;
+        if (!url) return;
+        if (recState.ownAudio) recState.ownAudio.pause();
+        isSequentialPlaying = false;
+        if (currentAudio) currentAudio.pause();
+        currentAudio = new Audio(url);
+        currentAudio.playbackRate = playbackRate;
+        currentAudio.onerror = () => markAudioMissing(url);
+        if (onEnded) currentAudio.onended = onEnded;
+        currentAudio.play().catch(() => {});
+        updatePlayerUI();
+      }
+
+      // 自分の録音を流す（速度はいつも1倍）
+      function playRecOwn() {
+        if (!recState.ownUrl) return;
+        if (currentAudio) currentAudio.pause();
+        if (!recState.ownAudio) recState.ownAudio = new Audio(recState.ownUrl);
+        const a = recState.ownAudio;
+        a.pause();
+        a.currentTime = 0;
+        a.play().catch(() => setRecStatus("録音を再生できませんでした。もう一度録り直してみてください。", true));
+      }
+
+      // ページを離れる時もマイクを確実に止める
+      window.addEventListener("pagehide", closeRecPanel);
 
       // ----------------------------------------------------
       // 5. プレイヤー制御（既存の機能）
@@ -1390,6 +1703,16 @@
             (!r || b.rarity === r) &&
             (!ro || b.role === ro)
         );
+        // 検索・絞り込み中はピックアップを畳んで、結果がすぐ下に見えるようにする
+        const isSearching = !!(rawQuery || r || ro);
+        const hero = document.getElementById("hero");
+        if (hero) hero.classList.toggle("is-searching", !!rawQuery);
+        const gridHeading = document.getElementById("grid-heading");
+        if (gridHeading) {
+          gridHeading.textContent = isSearching
+            ? `検索結果（${filteredBrawlers.length}キャラ）`
+            : "全キャラ一覧";
+        }
         const grid = document.getElementById("brawler-grid");
         const noRes = document.getElementById("no-results");
         grid.innerHTML = "";
@@ -1400,6 +1723,119 @@
             grid.appendChild(createBrawlerCard(b))
           );
         }
+      }
+
+      // ----------------------------------------------------
+      // 5b. ホームのピックアップ（新キャラ・定番キャラ）
+      // ----------------------------------------------------
+      // 新キャラは brawlers-index.json の末尾（＝追加した順）から、セリフのあるキャラを自動で選ぶ。
+      // キャラを追加すれば手で直さなくても入れ替わる。
+      const PICKUP_NEW_COUNT = 4;
+      // 定番キャラは手で選ぶ（差し替えるときはここの fileId を書き換える）
+      const PICKUP_STAPLE_IDS = ["shelly", "colt", "el-primo", "leon", "crow", "mortis", "edgar", "bull"];
+
+      function getPickupNew() {
+        const source = typeof brawlers !== "undefined" ? brawlers : [];
+        return source
+          .filter((b) => (b.voicelineIds || []).length > 0)
+          .slice(-PICKUP_NEW_COUNT)
+          .reverse();
+      }
+
+      // 代表セリフと同じ文のセリフを探す（和訳と音声を出すため）
+      function findQuoteLine(b) {
+        const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const q = norm(b.quote);
+        if (!q) return null;
+        return (b.voicelines || []).find((l) => norm(l.quote) === q) || null;
+      }
+
+      function renderHomePickup() {
+        const newBox = document.getElementById("pickup-new");
+        const stapleBox = document.getElementById("pickup-staples");
+        if (!newBox || !stapleBox) return;
+        const source = typeof brawlers !== "undefined" ? brawlers : [];
+
+        newBox.innerHTML = getPickupNew()
+          .map((b) => {
+            const img = b.iconUrl || `https://placehold.co/96x96?text=${b.name}`;
+            return `<div class="pickup-card" data-brawler-id="${b.fileId}">
+              <a class="pickup-card-link" href="/brawler/${b.fileId}/">
+                <img class="pickup-card-icon" src="${img}" alt="${b.name}" width="88" height="88" loading="eager">
+                <div class="pickup-card-body">
+                  <div class="pickup-card-name">${b.name}<span class="pickup-new-badge">NEW</span></div>
+                  <p class="pickup-card-quote">"${b.quote}"</p>
+                  <p class="pickup-card-jp"></p>
+                </div>
+              </a>
+              <div class="pickup-card-actions">
+                <button type="button" class="pickup-play-btn" disabled>▶ 聞く</button>
+                <a class="pickup-more-link" href="/brawler/${b.fileId}/">全${(b.voicelineIds || []).length}セリフ →</a>
+              </div>
+            </div>`;
+          })
+          .join("");
+
+        stapleBox.innerHTML = PICKUP_STAPLE_IDS
+          .map((id) => source.find((b) => b.fileId === id))
+          .filter(Boolean)
+          .map((b) => {
+            const img = b.iconUrl || `https://placehold.co/64x64?text=${b.name}`;
+            return `<a class="pickup-staple" href="/brawler/${b.fileId}/" data-brawler-id="${b.fileId}">
+              <img src="${img}" alt="" width="60" height="60" loading="lazy">
+              <span>${b.name}</span>
+            </a>`;
+          })
+          .join("");
+
+        // どこから開かれたかを GA4 に残す（ピックアップの効果を測るため）
+        document.querySelectorAll("#home-pickup a[href^='/brawler/']").forEach((a) => {
+          a.addEventListener("click", () => {
+            const card = a.closest("[data-brawler-id]");
+            const b = source.find((x) => card && x.fileId === card.dataset.brawlerId);
+            if (b && typeof gtag === "function") {
+              gtag("event", "view_brawler", { brawler: b.name, from: "home_pickup" });
+            }
+          });
+        });
+
+        if (!document.getElementById("hero").classList.contains("hidden")) {
+          loadPickupDetails();
+        }
+      }
+
+      // 新キャラのセリフデータを読んで、和訳と「▶ 聞く」を出す（ホームを開いたときだけ）
+      //   何度呼んでもよい（まだ埋まっていないカードだけを埋める）
+      function loadPickupDetails() {
+        getPickupNew().forEach((b) => {
+          const card = document.querySelector(`.pickup-card[data-brawler-id="${b.fileId}"]`);
+          if (!card || card.dataset.filled) return;
+          prefetchBrawlerData(b);
+          const done = b.voicelines ? Promise.resolve() : b.fetchPromise || Promise.resolve();
+          done.then(() => {
+            const line = findQuoteLine(b);
+            if (!line || card.dataset.filled) return;
+            card.dataset.filled = "1";
+            card.querySelector(".pickup-card-jp").innerHTML = line.translation || "";
+            const btn = card.querySelector(".pickup-play-btn");
+            if (!line.audioUrl) return;
+            btn.disabled = false;
+            btn.onclick = () => {
+              isSequentialPlaying = false;
+              if (currentAudio) currentAudio.pause();
+              currentAudio = new Audio(line.audioUrl);
+              currentAudio.playbackRate = playbackRate;
+              currentAudio.onerror = () => {
+                btn.disabled = true;
+                btn.textContent = "音声準備中";
+              };
+              currentAudio.play().catch(() => {});
+              if (typeof gtag === "function") {
+                gtag("event", "pickup_play", { brawler: b.name });
+              }
+            };
+          });
+        });
       }
 
       // ----------------------------------------------------
@@ -1517,6 +1953,7 @@
         migrateMemorizeHard();
         initBrawlerObserver();
         loadBrawlersIndex().then(() => {
+          renderHomePickup();
           filterBrawlers();
           const currentActiveLink = document.querySelector('.nav-link.active');
           if (currentActiveLink && currentActiveLink.dataset.target === 'favorites') {
@@ -1682,11 +2119,16 @@
       }
       function filterForMode(pool, mode) {
         let filtered = pool.filter(item => !isInterjectionOnly(item.voiceline.quote));
+        // 英語クイズなので、英語以外のセリフ（lang が付いたもの）は出題しない
+        filtered = filtered.filter(item => !item.voiceline.lang || item.voiceline.lang === 'en');
         if (mode === 'translation_jp' || mode === 'translation_en') {
           filtered = filtered.filter(item => item.voiceline.translation && item.voiceline.translation.trim().length > 0);
         }
         if (mode === 'listening' || mode === 'character') {
-          filtered = filtered.filter(item => item.voiceline.audioUrl);
+          // 音声が無いと分かっているセリフは出題しない（音が鳴らない問題になるため）
+          filtered = filtered.filter(item =>
+            item.voiceline.audioUrl && audioStatus.get(item.voiceline.audioUrl) !== 'missing'
+          );
         }
         if (mode === 'arrange') {
           filtered = filtered.filter(item => getArrangeWords(item.voiceline.quote).length >= 3);
@@ -1728,13 +2170,29 @@
       }
 
       // --- Question generation ---
-      function generateQuestions(mode, config) {
+      // 音声モード用：シャッフルした順に音声の有無を確かめ、再生できるセリフを count 件まで集める
+      async function pickPlayableItems(pool, count) {
+        const shuffled = shuffleArray(pool);
+        const picked = [];
+        const BATCH = 6;
+        for (let i = 0; i < shuffled.length && picked.length < count; i += BATCH) {
+          const part = shuffled.slice(i, i + BATCH);
+          const states = await Promise.all(part.map(item => probeAudio(item.voiceline.audioUrl)));
+          part.forEach((item, k) => {
+            if (states[k] === 'ok' && picked.length < count) picked.push(item);
+          });
+        }
+        return picked;
+      }
+
+      // preselected: 出題するセリフを先に決めてある場合（音声モード）はそれを使う
+      function generateQuestions(mode, config, preselected) {
         const pool = filterForMode(getScopedVoicelines(config.scope, config.scopeIds), mode);
         if (pool.length < 4) {
           return { error: '出題できるセリフが少なすぎます（最低4件必要）。出題範囲を広げてください。' };
         }
         const targetCount = Math.min(config.questionCount, pool.length);
-        const selected = shuffleArray(pool).slice(0, targetCount);
+        const selected = preselected || shuffleArray(pool).slice(0, targetCount);
         const isHard = config.difficulty === 'hard';
 
         const questions = selected.map(item => {
@@ -1906,13 +2364,36 @@
       }
 
       // --- Quiz play ---
-      function startQuiz() {
+      let _quizStarting = false;
+      async function startQuiz() {
+        if (_quizStarting) return;
         const config = readQuizSettings();
         if (config.scope === 'deck' && !config.scopeIds) {
           alert('単語帳を選んでください。');
           return;
         }
-        const result = generateQuestions(quizState.mode, config);
+        // リスニング/キャラ当ては、音声ファイルが実際にあるセリフだけを出題する
+        let preselected;
+        if (quizState.mode === 'listening' || quizState.mode === 'character') {
+          const pool = filterForMode(getScopedVoicelines(config.scope, config.scopeIds), quizState.mode);
+          if (pool.length >= 4) {
+            const startBtn = document.getElementById('quiz-start-btn');
+            const startLabel = startBtn ? startBtn.textContent : '';
+            _quizStarting = true;
+            if (startBtn) { startBtn.disabled = true; startBtn.textContent = '音声を確認中…'; }
+            try {
+              preselected = await pickPlayableItems(pool, Math.min(config.questionCount, pool.length));
+            } finally {
+              _quizStarting = false;
+              if (startBtn) { startBtn.disabled = false; startBtn.textContent = startLabel; }
+            }
+            if (preselected.length === 0) {
+              alert('音声のあるセリフが見つかりませんでした。出題範囲を広げてください。');
+              return;
+            }
+          }
+        }
+        const result = generateQuestions(quizState.mode, config, preselected);
         if (result.error) {
           alert(result.error);
           return;
@@ -2009,7 +2490,8 @@
         document.getElementById('quiz-feedback').style.display = 'none';
         document.getElementById('quiz-next-btn-wrap').style.display = 'none';
         stopQuizTimer();
-        if (quizState.config.timer > 0) startQuizTimer(quizState.config.timer);
+        // 音声準備中で「飛ばす」ボタンが出ている問題ではタイマーを動かさない
+        if (quizState.config.timer > 0 && !document.getElementById('quiz-skip-btn')) startQuizTimer(quizState.config.timer);
         else document.getElementById('quiz-timer-display').textContent = '';
         scrollQuizPlayIntoView();
       }
@@ -2220,11 +2702,63 @@
       let _quizReplaysLeft = 0;
       function playQuizQuestionAudio(url) {
         if (!url) return;
+        if (audioStatus.get(url) === 'missing') { showQuizAudioPending(url, true); return; }
         try {
           if (_quizQuestionAudio) { _quizQuestionAudio.pause(); _quizQuestionAudio = null; }
-          _quizQuestionAudio = new Audio(url);
-          _quizQuestionAudio.play().catch(() => { /* autoplay ブロック等は無視 */ });
+          const audio = new Audio(url);
+          _quizQuestionAudio = audio;
+          // ファイルが無い（404）などで読み込めなかったときは「音声準備中」にする
+          audio.addEventListener('error', () => handleQuizAudioError(url));
+          audio.play().catch(() => { /* autoplay ブロック等は無視（読み込み失敗は error で拾う） */ });
         } catch (e) { /* ignore */ }
+      }
+      // 再生に失敗した音声が本当に無いのか確かめてから表示を切り替える
+      async function handleQuizAudioError(url) {
+        audioStatus.delete(url);
+        const state = await probeAudio(url);
+        if (state === 'missing') markAudioMissing(url);
+        showQuizAudioPending(url, state === 'missing');
+      }
+      // クイズ画面の音声ボタンを「音声準備中」にし、音声が答えのモードでは問題を飛ばせるようにする
+      function showQuizAudioPending(url, isMissing) {
+        const label = isMissing ? '音声準備中' : '音声を読み込めませんでした';
+        // 前の問題の音声の失敗が遅れて届いた場合は何もしない
+        const q = quizState.questions && quizState.questions[quizState.currentIndex];
+        if (!q || q.voiceline.audioUrl !== url) return;
+        ['quiz-hint-audio-btn', 'quiz-arrange-reward-btn'].forEach(id => {
+          const b = document.getElementById(id);
+          if (b) { b.disabled = true; b.textContent = label; }
+        });
+        if (quizState.mode !== 'listening' && quizState.mode !== 'character') return;
+        const playBtn = document.getElementById('quiz-audio-play-btn');
+        if (!playBtn || document.getElementById('quiz-skip-btn')) return;
+        playBtn.disabled = true;
+        playBtn.textContent = label;
+        playBtn.dataset.pending = '1';
+        if (quizState.answered) return;
+        stopQuizTimer();
+        const timerDisp = document.getElementById('quiz-timer-display');
+        if (timerDisp) timerDisp.textContent = '';
+        const wrap = document.createElement('div');
+        wrap.className = 'quiz-audio-pending-wrap';
+        wrap.innerHTML = '<button class="quiz-hint-audio-btn" id="quiz-skip-btn">この問題を飛ばす ⏭</button>';
+        playBtn.insertAdjacentElement('afterend', wrap);
+        document.getElementById('quiz-skip-btn').onclick = skipQuizQuestion;
+      }
+      // 今の問題を出題から外して次へ進む（スコアには数えない）
+      function skipQuizQuestion() {
+        if (quizState.answered) return;
+        stopQuizTimer();
+        stopQuizQuestionAudio();
+        quizState.questions.splice(quizState.currentIndex, 1);
+        if (quizState.questions.length === 0) {
+          showQuizToast('音声のある問題がありませんでした');
+          showQuizView('quiz-settings-view');
+          return;
+        }
+        showQuizToast('音声準備中の問題を飛ばしました');
+        if (quizState.currentIndex >= quizState.questions.length) endQuiz();
+        else showQuestion(quizState.currentIndex);
       }
       function stopQuizQuestionAudio() {
         if (_quizQuestionAudio) {
@@ -2239,7 +2773,7 @@
         // ボタンはDOM挿入後に紐付け（同じTickでOK、innerHTMLは同期）
         setTimeout(() => {
           const btn = document.getElementById('quiz-audio-play-btn');
-          if (!btn) return;
+          if (!btn || btn.dataset.pending) return;
           updateReplayBtnLabel();
           btn.onclick = () => {
             if (_quizReplaysLeft <= 0 || quizState.answered) return;
@@ -2251,7 +2785,7 @@
       }
       function updateReplayBtnLabel() {
         const btn = document.getElementById('quiz-audio-play-btn');
-        if (!btn) return;
+        if (!btn || btn.dataset.pending) return;
         btn.textContent = '🔊 もう一度聞く (' + _quizReplaysLeft + '/3)';
         btn.disabled = _quizReplaysLeft <= 0;
       }

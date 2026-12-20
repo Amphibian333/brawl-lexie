@@ -1,0 +1,493 @@
+{
+  "name": "ヴィンス",
+  "nameEn": "Vince",
+  "rarity": "ultra-rare",
+  "role": "damage-dealer",
+  "quote": "Welcome to Creepy Café.",
+  "iconUrl": "/icons/vince.png",
+  "voicelines": [
+    {
+      "id": "vince_vl1",
+      "quote": "Welcome to Creepy Café.",
+      "translation": "ようこそ、クリーピー・カフェへ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>creepy は「気味が悪い」「ぞわっとする」。虫が這う感じを表す creepy-crawly（這い回る虫）という言葉にもつながる、ヴィンスの店にぴったりの店名です。</li><li>Café の é はフランス語由来の綴り。英語では e を省いて cafe と書くことも多いです。</li></ul><strong>英文法:</strong><br>\"Welcome to + 場所\" で「～へようこそ」。店員がお客を迎えるときの決まり文句です。",
+      "audioUrl": "/audio/vince_vl1.mp3"
+    },
+    {
+      "id": "vince_vl2",
+      "quote": "Master of maggots.",
+      "translation": "ウジ虫どもの支配者さ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>maggot は「ウジ（ハエの幼虫）」。人をののしる言葉としても使われます。</li><li>master of ～ は「～の達人」「～を従える者」。master と maggots で m の音を重ねた頭韻になっています。</li></ul><strong>英文法:</strong><br>主語と be動詞（I am the）を省いて、名詞だけで言い切る形です。決めゼリフでよく使われます。",
+      "audioUrl": "/audio/vince_vl2.mp3"
+    },
+    {
+      "id": "vince_vl3",
+      "quote": "Careful, you'll upset the bugs.",
+      "translation": "気をつけて。虫たちの機嫌を損ねるよ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>upset は動詞で「動揺させる」「怒らせる」。形容詞の upset（動揺している）と同じ形です。</li><li>攻撃されたのに自分の心配ではなく、虫の心配をしているのがヴィンスらしいところです。</li></ul><strong>英文法:</strong><br>\"Careful\" は \"Be careful\" の省略です。\"you'll\" は \"you will\" の短縮形で、「（このままだと）～することになる」という予測を表します。",
+      "audioUrl": "/audio/vince_vl3.mp3"
+    },
+    {
+      "id": "vince_vl4",
+      "quote": "Don't let the brawl bugs bite.",
+      "translation": "ブロスタの虫に噛まれないようにね。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>寝る前の決まり文句 \"Good night, sleep tight, don't let the bedbugs bite.\"（おやすみ、ぐっすり寝てね、トコジラミに噛まれないように）の bedbugs を brawl bugs に差し替えています。</li><li>倒した相手に「おやすみ」を言っているような、皮肉の効いたセリフです。</li></ul><strong>英文法:</strong><br>\"let + 目的語 + 動詞の原形\" で「（目的語）に～させる」。\"Don't let ～ bite\" で「～に噛ませるな」→「～に噛まれないように」となります。",
+      "audioUrl": "/audio/vince_vl4.mp3"
+    },
+    {
+      "id": "vince_vl5",
+      "quote": "Closing time.",
+      "translation": "閉店時間だ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>カフェの店主らしく、やられた場面を「本日の営業終了」にたとえています。</li><li>closing time は店やバーの「閉店時間」。</li></ul><strong>英文法:</strong><br>\"It's closing time.\" の It's を省いた形です。\"time to ～\" ではなく名詞の closing time をそのまま使っています。",
+      "audioUrl": "/audio/vince_vl5.mp3"
+    },
+    {
+      "id": "vince_vl6",
+      "quote": "Larva latte to go.",
+      "translation": "幼虫ラテ、テイクアウトで。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>larva は「幼虫」。複数形は larvae（ラーヴィー）という不規則な形になります。</li><li>to go は「持ち帰りで」。お店で \"For here or to go?\"（店内ですか、お持ち帰りですか？）と聞かれる、アメリカ英語の定番です。</li></ul><strong>英文法:</strong><br>\"to go\" は不定詞が名詞を後ろから説明する形で、「持って行くための（ラテ）」という意味になります。イギリス英語では takeaway と言います。",
+      "audioUrl": "/audio/vince_vl6.mp3"
+    },
+    {
+      "id": "vince_vl7",
+      "quote": "Magnificent metamorphosis.",
+      "translation": "見事な変態だ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>metamorphosis は、イモムシがさなぎを経て蝶になるような「変態」。物語や人の「劇的な変身」にも使えます。</li><li>magnificent と metamorphosis で m の頭韻です。幼虫を蛾に変えるヴィンスの能力そのものを指しています。</li></ul><strong>英文法:</strong><br>形容詞 + 名詞だけで言い切る形です。日本語の「変態」には別の意味もありますが、生物学では幼虫から成虫への変化を指す正式な用語です。",
+      "audioUrl": "/audio/vince_vl7.mp3"
+    },
+    {
+      "id": "vince_vl8",
+      "quote": "I saved you a seat, near the beetles.",
+      "translation": "席を取っておいたよ。カブトムシのそばにね。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>beetle は「甲虫」。カブトムシやテントウムシなど、硬い羽を持つ虫の総称です。</li><li>親切なカフェ店員のふりをして、虫だらけの席に案内しようとしています。</li></ul><strong>英文法:</strong><br>\"save + 人 + 物\" で「（人）のために（物）を取っておく」。目的語を2つとる形（第4文型）で、\"save a seat for you\" と言い換えられます。",
+      "audioUrl": "/audio/vince_vl8.mp3"
+    },
+    {
+      "id": "vince_vl9",
+      "quote": "One hundred stars from the millipedes.",
+      "translation": "ヤスデたちから星100個の評価をもらったよ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>millipede は「ヤスデ」。milli（1000）+ pede（足）で「千本足」という意味の言葉です。</li><li>店の口コミの「星5つ」ならぬ「星100個」。足が多い客だから星も多い、という冗談です。</li></ul><strong>英文法:</strong><br>\"from + 人\" で「～から（もらった）」と出どころを表します。動詞を省いて、ニュースの見出しのように言っています。<br><br><strong>🧠豆知識:</strong><br>ムカデは centipede（centi = 100）、ヤスデは millipede（milli = 1000）。実際の足の数はどちらもそこまで多くありません。",
+      "audioUrl": "/audio/vince_vl9.mp3"
+    },
+    {
+      "id": "vince_vl10",
+      "quote": "Please, the spiders are napping.",
+      "translation": "お願い、クモたちがお昼寝中なんだ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>nap は「うたた寝」「昼寝」。take a nap（昼寝をする）の形でよく使います。</li><li>攻撃してくる相手を「静かにして」とたしなめる、店員のような言い方です。</li></ul><strong>英文法:</strong><br>\"are napping\" は現在進行形で「今まさに昼寝している最中」を表します。",
+      "audioUrl": "/audio/vince_vl10.mp3"
+    },
+    {
+      "id": "vince_vl11",
+      "quote": "Table's free now.",
+      "translation": "テーブルが空いたよ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>free は「空いている」。席や時間が空いているときに使います（Are you free tomorrow? で「明日ひま？」）。</li><li>倒した相手がいなくなって「席が空いた」と、飲食店の言い回しで表しています。</li></ul><strong>英文法:</strong><br>\"Table's\" は \"The table is\" の短縮形です。話し言葉では冠詞 The も落ちることがあります。",
+      "audioUrl": "/audio/vince_vl11.mp3"
+    },
+    {
+      "id": "vince_vl12",
+      "quote": "I'll see myself out.",
+      "translation": "見送りは結構、自分で帰るよ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>\"I'll see myself out.\" は「お見送りなしで帰ります」という決まり文句。気まずいことを言ったあとに冗談で使うことも多い言い方です。</li><li>やられた場面を、店を静かに去るお客のように言っています。</li></ul><strong>英文法:</strong><br>\"see + 人 + out\" で「（人）を玄関まで見送る」。目的語が自分（myself）なので「自分で自分を見送る」→「勝手に帰る」となります。",
+      "audioUrl": "/audio/vince_vl12.mp3"
+    },
+    {
+      "id": "vince_vl13",
+      "quote": "One doppio.",
+      "translation": "ドッピオをひとつ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>doppio はイタリア語で「ダブル」。カフェではエスプレッソのダブルショットを指します。</li><li>別のセリフ「Mocha, Doppio, behave.」では、ヴィンスが連れている虫の名前としても出てきます。コーヒーを出すのか虫を飛ばすのか、どちらにも取れる言い方です。</li></ul><strong>英文法:</strong><br>\"One + 名詞\" で「～をひとつ」。カフェで注文するときと同じ、とても短い言い方です。",
+      "audioUrl": "/audio/vince_vl13.mp3"
+    },
+    {
+      "id": "vince_vl14",
+      "quote": "From grub to glory.",
+      "translation": "幼虫から栄光へ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>grub は「（甲虫などの）幼虫」。くだけた英語では「食べ物」という意味もあります。</li><li>\"from rags to riches\"（ぼろ着から大金持ちへ）のような「どん底から頂点へ」を表す定番の型です。grub と glory で g の頭韻にもなっています。</li></ul><strong>英文法:</strong><br>\"from A to B\" で「A から B へ」と変化を表します。",
+      "audioUrl": "/audio/vince_vl14.mp3"
+    },
+    {
+      "id": "vince_vl15",
+      "quote": "Mocha, Doppio, behave.",
+      "translation": "モカ、ドッピオ、お行儀よくね。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>Mocha も Doppio もコーヒーの種類で、ここではヴィンスの虫たちの名前です。</li><li>behave は「行儀よくする」。子どもやペットに向かって \"Behave!\" と言うのが定番です。</li></ul><strong>英文法:</strong><br>名前で呼びかけてから命令文を続ける形です。behave は目的語なしで「お行儀よくする」という意味になります。",
+      "audioUrl": "/audio/vince_vl15.mp3"
+    },
+    {
+      "id": "vince_vl16",
+      "quote": "King of crawlies!",
+      "translation": "這い虫の王さ！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>crawlies は creepy-crawlies（這い回る虫）を縮めた言い方です。</li><li>別のセリフの「Master of maggots.」と同じく、虫の頂点に立つ自分を誇っています。</li></ul><strong>英文法:</strong><br>\"King of + 名詞の複数形\" で「～の王」。主語と be動詞を省いた言い切りの形です。",
+      "audioUrl": "/audio/vince_vl16.mp3"
+    },
+    {
+      "id": "vince_vl17",
+      "quote": "Like moth to flame, I won't forget your name.",
+      "translation": "炎に寄る蛾のように、君の名前は忘れないよ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>\"like a moth to a flame\" は「蛾が炎に引き寄せられるように」。危ないとわかっていても抗えずに惹かれる様子を表す慣用句です。</li><li>flame と name で韻を踏んでいます。攻撃してきた相手を「覚えておくぞ」と脅しているセリフです。</li></ul><strong>英文法:</strong><br>\"won't\" は \"will not\" の短縮形で、「絶対に～しない」という強い意志を表します。",
+      "audioUrl": "/audio/vince_vl17.mp3"
+    },
+    {
+      "id": "vince_vl18",
+      "quote": "Oh, you made a big mess.",
+      "translation": "おや、ずいぶん散らかしてくれたね。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>make a mess は「散らかす」「めちゃくちゃにする」。</li><li>倒した相手の後片付けを気にしているような、カフェ店主らしい言い方です。</li></ul><strong>英文法:</strong><br>\"made\" は make の過去形です。\"a big mess\" で「ひどい散らかりよう」となります。",
+      "audioUrl": "/audio/vince_vl18.mp3"
+    },
+    {
+      "id": "vince_vl19",
+      "quote": "The maggots will feast tonight.",
+      "translation": "今夜はウジ虫たちのごちそうだ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>feast は名詞で「ごちそう」「宴会」、動詞で「ごちそうを食べる」。ここは動詞です。</li><li>やられた自分が虫のエサになる、というブラックユーモアです。</li></ul><strong>英文法:</strong><br>\"will + 動詞の原形\" で未来を表します。tonight は「今夜」という副詞なので前置詞は要りません。",
+      "audioUrl": "/audio/vince_vl19.mp3"
+    },
+    {
+      "id": "vince_vl20",
+      "quote": "House blend.",
+      "translation": "ハウスブレンドだよ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>house blend は、その店オリジナルのブレンドコーヒーのこと。</li><li>house は「店の」「自家製の」という意味でも使われ、house wine（ハウスワイン）、house special（店の看板料理）などと言います。</li></ul><strong>英文法:</strong><br>名詞だけで言い切る形です。お客にコーヒーを出すように攻撃しています。",
+      "audioUrl": "/audio/vince_vl20.mp3"
+    },
+    {
+      "id": "vince_vl21",
+      "quote": "Beautiful, aren't they?",
+      "translation": "美しいだろう？",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>they はヴィンスが育てた蛾たちを指しています。</li><li>必殺技で蛾を放ちながら、うっとりと見とれているセリフです。</li></ul><strong>英文法:</strong><br>\"～, aren't they?\" は付加疑問文で「～だよね？」と同意を求める形です。前の文が肯定（They are beautiful）なので、後ろは否定の aren't になります。",
+      "audioUrl": "/audio/vince_vl21.mp3"
+    },
+    {
+      "id": "vince_vl22",
+      "quote": "Do say hello. They won't.",
+      "translation": "ぜひ挨拶してあげて。向こうは返さないけど。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>虫たちに挨拶してほしいと言いながら、虫は返事をしない、という冗談です。</li><li>客を虫に紹介しようとする、少し不気味な店主のおもてなしです。</li></ul><strong>英文法:</strong><br>\"Do say hello.\" の do は強調で、「ぜひ～して」という意味を足します。\"They won't.\" は \"They won't say hello.\" の後ろを省いた形です。",
+      "audioUrl": "/audio/vince_vl22.mp3"
+    },
+    {
+      "id": "vince_vl23",
+      "quote": "The hive has spoken.",
+      "translation": "群れの意思は示された。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>hive は「ハチの巣」。そこから「みんなが同じ考えで動く集団」という意味でも使われます（hive mind = 集団思考）。</li><li>選挙などで使う \"The people have spoken.\"（民意は示された）のもじりです。</li></ul><strong>英文法:</strong><br>\"have spoken\" は現在完了で、「（もう）意思表示した、結論は出た」という結果を表します。",
+      "audioUrl": "/audio/vince_vl23.mp3"
+    },
+    {
+      "id": "vince_vl24",
+      "quote": "Oh! Interesting color.",
+      "translation": "おっ！ 面白い色だね。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>ダメージを受けた場面なので、自分の体から出たものの色を面白がっている、とも読めます。痛みより色に興味を持つ不気味さが出ています。</li><li>color はアメリカ式の綴り。イギリス式では colour と書きます。</li></ul><strong>英文法:</strong><br>\"Interesting color.\" は \"That's an interesting color.\" の主語・動詞・冠詞を省いた形です。",
+      "audioUrl": "/audio/vince_vl24.mp3"
+    },
+    {
+      "id": "vince_vl25",
+      "quote": "Please, leave a tip.",
+      "translation": "チップを置いていってね。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>tip は飲食店などで払う「心付け」。leave a tip で「チップを置いていく」。</li><li>倒した相手に「お会計」を求めているような、店員目線のジョークです。</li></ul><strong>英文法:</strong><br>\"Please, + 命令文\" で「～してください」。カンマを入れると、少し間を取った丁寧な言い方になります。<br><br><strong>🧠豆知識:</strong><br>アメリカではレストランで代金の15〜20%ほどのチップを払うのが一般的です。",
+      "audioUrl": "/audio/vince_vl25.mp3"
+    },
+    {
+      "id": "vince_vl26",
+      "quote": "Time to molt.",
+      "translation": "脱皮の時間だ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>molt は「脱皮する」「羽が生え変わる」。イギリス英語では moult と綴ります。</li><li>やられた場面を、虫が古い殻を脱ぐことにたとえています。</li></ul><strong>英文法:</strong><br>\"Time to + 動詞の原形\" は \"It's time to ～\" の省略で、「～する時間だ」という意味です。",
+      "audioUrl": "/audio/vince_vl26.mp3"
+    },
+    {
+      "id": "vince_vl27",
+      "quote": "Maggot matcha.",
+      "translation": "ウジ虫抹茶。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>matcha は日本語の「抹茶」がそのまま英語になった言葉で、海外のカフェでも定番メニューです。</li><li>maggot と matcha で m の頭韻。カフェのメニュー名のように虫を出しています。</li></ul><strong>英文法:</strong><br>名詞 + 名詞で「～入りの…」という意味を作っています。英語では名詞を前に置いて、後ろの名詞を説明できます。",
+      "audioUrl": "/audio/vince_vl27.mp3"
+    },
+    {
+      "id": "vince_vl28",
+      "quote": "Flutter free, and full of glee.",
+      "translation": "自由に羽ばたき、喜びいっぱいに。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>flutter は「（羽を）パタパタさせる」。蝶や蛾の羽ばたきにぴったりの動詞です。</li><li>glee は「大喜び」。free と glee で韻を踏んでいます。</li></ul><strong>英文法:</strong><br>\"full of ～\" で「～でいっぱい」。\"Flutter free\" は形容詞 free を副詞のように使って「自由に羽ばたく」と言っています。",
+      "audioUrl": "/audio/vince_vl28.mp3"
+    },
+    {
+      "id": "vince_vl29",
+      "quote": "The coffee's just incidental.",
+      "translation": "コーヒーはついでなんだ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>incidental は「付随的な」「おまけの」。本当の目当ては虫のほうだ、とほのめかしています。</li><li>カフェの店主なのに「コーヒーはおまけ」と言うところに、ヴィンスの本性が見えます。</li></ul><strong>英文法:</strong><br>\"coffee's\" は \"coffee is\" の短縮形。just は「ただの」「単に」と意味を弱める副詞です。",
+      "audioUrl": "/audio/vince_vl29.mp3"
+    },
+    {
+      "id": "vince_vl30",
+      "quote": "Leading the infestation, so proud.",
+      "translation": "大発生の先頭に立てて、誇らしいよ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>infestation は害虫などの「大発生」「はびこり」。ふつうは困ったことに使う言葉を、ヴィンスは誇らしげに使っています。</li><li>試合でリードしている自分を「害虫の大群の先頭」にたとえています。</li></ul><strong>英文法:</strong><br>\"Leading ～\" は分詞構文に近い形で、「～を率いていて」。\"so proud\" は \"I'm so proud\" の省略です。",
+      "audioUrl": "/audio/vince_vl30.mp3"
+    },
+    {
+      "id": "vince_vl31",
+      "quote": "I don't mind pain, I mind the mess.",
+      "translation": "痛いのは平気。散らかるのが嫌なんだ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>mind は動詞で「嫌がる」「気にする」。\"Do you mind ～?\"（～してもいいですか？）の mind と同じです。</li><li>痛みより汚れを気にする、きれい好きな店主らしい一言です。</li></ul><strong>英文法:</strong><br>\"I don't mind A, I mind B\" で「A は気にしないが、B は気にする」と対比させています。",
+      "audioUrl": "/audio/vince_vl31.mp3"
+    },
+    {
+      "id": "vince_vl32",
+      "quote": "The bugs have been expecting you.",
+      "translation": "虫たちが君をお待ちかねだったよ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>映画の悪役が主人公を迎えるときの \"We've been expecting you.\"（お待ちしていましたよ）の型です。</li><li>倒した相手を、虫のエサとして待っていたかのような不気味な言い方です。</li></ul><strong>英文法:</strong><br>\"have been expecting\" は現在完了進行形で、「ずっと待っていた」という、過去から今まで続いている動作を表します。",
+      "audioUrl": "/audio/vince_vl32.mp3"
+    },
+    {
+      "id": "vince_vl33",
+      "quote": "The cocoon calls my name.",
+      "translation": "繭が僕の名前を呼んでる。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>cocoon は「繭」。イモムシがさなぎになるときに作るものです。</li><li>やられた場面を、繭に入って生まれ変わる準備にたとえています。</li></ul><strong>英文法:</strong><br>\"call one's name\" で「（人の）名前を呼ぶ」。現在形 calls で「今まさに呼んでいる」という感覚を出しています。",
+      "audioUrl": "/audio/vince_vl33.mp3"
+    },
+    {
+      "id": "vince_vl34",
+      "quote": "Medium mothy mocha.",
+      "translation": "ミディアムサイズの、蛾入りモカ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>mothy は moth（蛾）に -y をつけて「蛾っぽい」「蛾入りの」という形容詞にしたものです。</li><li>medium、mothy、mocha で m の音を3つ重ねた頭韻です。</li></ul><strong>英文法:</strong><br>カフェの注文は「サイズ → 中身 → 種類」の順に並べるのが自然です（a large iced latte など）。",
+      "audioUrl": "/audio/vince_vl34.mp3"
+    },
+    {
+      "id": "vince_vl35",
+      "quote": "From hungry caterpillar to voracious butterfly!",
+      "translation": "腹ぺこイモムシから、食いしん坊の蝶へ！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>voracious は「がつがつ食べる」「貪欲な」。hungry よりずっと強い言葉です。</li><li>hungry caterpillar は、絵本『はらぺこあおむし』を思わせる言い方です。</li></ul><strong>英文法:</strong><br>\"from A to B\" で変化を表します。A と B に同じ形（形容詞 + 名詞）を並べて対にしています。<br><br><strong>🧠豆知識:</strong><br>絵本『はらぺこあおむし』の英語の題名は \"The Very Hungry Caterpillar\"（エリック・カール作）です。",
+      "audioUrl": "/audio/vince_vl35.mp3"
+    },
+    {
+      "id": "vince_vl36",
+      "quote": "The beans are fresh, the bugs are fresher.",
+      "translation": "豆は新鮮、虫はもっと新鮮だよ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>beans はコーヒー豆のこと。</li><li>普通の店なら豆の新鮮さを自慢するところを、虫のほうが新鮮だと言うのが笑いどころです。</li></ul><strong>英文法:</strong><br>\"fresher\" は fresh の比較級です。A is ～, B is ～er の形で、2つを並べて比べています。",
+      "audioUrl": "/audio/vince_vl36.mp3"
+    },
+    {
+      "id": "vince_vl37",
+      "quote": "Bugs are beautiful.",
+      "translation": "虫は美しい。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>ヴィンスの価値観がいちばん素直に出たセリフです。</li><li>bug は「虫」の口語。プログラムの「バグ」もこの言葉から来ています。</li></ul><strong>英文法:</strong><br>\"Bugs\" と無冠詞の複数形にすると、「虫というもの全般」を表します（Dogs are cute. と同じ形）。",
+      "audioUrl": "/audio/vince_vl37.mp3"
+    },
+    {
+      "id": "vince_vl38",
+      "quote": "Watch your steps around here.",
+      "translation": "このあたりは足元に気をつけてね。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>\"Watch your step.\" は「足元に注意」という決まり文句です。ここでは steps と複数になっています。</li><li>床に虫がいるかもしれないから、という含みのある注意です。</li></ul><strong>英文法:</strong><br>\"watch\" は「じっと見る」だけでなく、「気をつける」という意味でも使います（Watch out! = 気をつけて！）。",
+      "audioUrl": "/audio/vince_vl38.mp3"
+    },
+    {
+      "id": "vince_vl39",
+      "quote": "You are my special customer.",
+      "translation": "君は僕の特別なお客さんだ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>倒した相手を「特別なお客」と呼ぶ皮肉です。特別扱いの中身は、虫のエサかもしれません。</li><li>customer は店の「客」。家に招く客は guest と言います。</li></ul><strong>英文法:</strong><br>\"my special customer\" のように、所有格 + 形容詞 + 名詞の順に並べます。",
+      "audioUrl": "/audio/vince_vl39.mp3"
+    },
+    {
+      "id": "vince_vl40",
+      "quote": "First I brawl, now I crawl.",
+      "translation": "さっきは戦い、今は這いつくばる。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>brawl（乱闘する）と crawl（這う）で韻を踏んでいます。</li><li>やられて地面を這うことを、虫になぞらえた自虐です。</li></ul><strong>英文法:</strong><br>\"First ～, now ～\" で「最初は～、今は～」と、時間の流れを対比させる形です。",
+      "audioUrl": "/audio/vince_vl40.mp3"
+    },
+    {
+      "id": "vince_vl41",
+      "quote": "Cup of crawlies.",
+      "translation": "這い虫を一杯どうぞ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>\"a cup of coffee\"（コーヒー一杯）の coffee を crawlies（這い回る虫）に差し替えています。</li><li>虫入りのカップを投げつける攻撃にぴったりです。</li></ul><strong>英文法:</strong><br>\"Cup of ～\" は \"A cup of ～\" の冠詞を省いた形です。",
+      "audioUrl": "/audio/vince_vl41.mp3"
+    },
+    {
+      "id": "vince_vl42",
+      "quote": "Time to wing it.",
+      "translation": "ぶっつけ本番だ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>wing it は「準備なしでやる」「その場でなんとかする」というイディオムです。</li><li>wing は「羽」でもあるので、蛾が飛び立つ必殺技とかけたダジャレになっています。</li></ul><strong>英文法:</strong><br>\"Time to + 動詞の原形\" で「～する時間だ」。it は特定のものを指さない、漠然とした状況を表します。",
+      "audioUrl": "/audio/vince_vl42.mp3"
+    },
+    {
+      "id": "vince_vl43",
+      "quote": "Oh, you found a bug in your latte. Lucky you.",
+      "translation": "おや、ラテに虫が入ってた？ ラッキーだね。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>普通は苦情になる「飲み物に虫」を、ヴィンスは幸運だと言います。</li><li>bug はプログラムの不具合（バグ）という意味もあるので、「バグを見つけた」とも聞こえます。</li></ul><strong>英文法:</strong><br>\"Lucky you.\" は「よかったね」という決まり文句。素直にうらやむときにも、皮肉を言うときにも使います。",
+      "audioUrl": "/audio/vince_vl43.mp3"
+    },
+    {
+      "id": "vince_vl44",
+      "quote": "I might creep, I might crawl, but trust me, I do know how to brawl.",
+      "translation": "忍び寄りもするし、這いもする。でも信じて、戦い方はちゃんと知ってる。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>creep は「忍び寄る」、crawl は「這う」。どちらも虫の動きを表す動詞です。</li><li>crawl と brawl で韻を踏んでいます。</li></ul><strong>英文法:</strong><br>\"I do know\" の do は強調で、「本当に知っている」という意味を足します。\"how to + 動詞の原形\" で「～のしかた」です。",
+      "audioUrl": "/audio/vince_vl44.mp3"
+    },
+    {
+      "id": "vince_vl45",
+      "quote": "Left some larvae, right where you're standing.",
+      "translation": "幼虫を置いといたよ。ちょうど君が立ってるところに。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>larvae は larva（幼虫）の複数形です。</li><li>攻撃された仕返しに、相手の足元に虫を仕込んでいた、という脅しです。</li></ul><strong>英文法:</strong><br>\"Left\" は \"I left\" の主語を省いた形です。\"right where ～\" で「ちょうど～の場所に」。right は「まさに」と場所を強めます。",
+      "audioUrl": "/audio/vince_vl45.mp3"
+    },
+    {
+      "id": "vince_vl46",
+      "quote": "Complaints go into a suggestion jar. It's the one full of larvae.",
+      "translation": "苦情はご意見箱にどうぞ。幼虫がぎっしり入ってるやつね。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>suggestion box（ご意見箱）を jar（びん）にしています。中身は幼虫なので、苦情を入れる気はなくなります。</li><li>倒した相手に「文句があるならどうぞ」と言いつつ、手を入れたくない仕掛けを用意しています。</li></ul><strong>英文法:</strong><br>\"the one\" は前に出た名詞（jar）の言い換えです。\"full of ～\" は後ろから the one を説明しています。",
+      "audioUrl": "/audio/vince_vl46.mp3"
+    },
+    {
+      "id": "vince_vl47",
+      "quote": "Caught in a woeful web of wickedness.",
+      "translation": "悲惨な悪の網にかかってしまった。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>woeful（悲惨な）、web（クモの巣、網）、wickedness（邪悪さ）で w の音を重ねた頭韻です。</li><li>虫を操るヴィンスが、最後はクモの巣にかかった虫のようになっています。</li></ul><strong>英文法:</strong><br>\"Caught\" は \"I was caught\" の省略で、受動態の過去分詞だけが残った形です。",
+      "audioUrl": "/audio/vince_vl47.mp3"
+    },
+    {
+      "id": "vince_vl48",
+      "quote": "Six legs, two sugars.",
+      "translation": "足6本、砂糖2つで。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>two sugars は「砂糖2杯（2つ）」。コーヒーの注文で \"Two sugars, please.\" と言います。</li><li>six legs は「足6本」、つまり昆虫のこと。コーヒーの注文のように虫入りのカップを出しています。</li></ul><strong>英文法:</strong><br>数 + 名詞の複数形を並べて、注文票のように短く言っています。sugar は本来数えられませんが、「スプーン1杯分」「角砂糖1個」の意味では数えます。<br><br><strong>🧠豆知識:</strong><br>昆虫は足が6本。クモは足が8本なので、生物学では昆虫に入りません。",
+      "audioUrl": "/audio/vince_vl48.mp3"
+    },
+    {
+      "id": "vince_vl49",
+      "quote": "From grub to glam.",
+      "translation": "幼虫から、華やかな姿へ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>glam は glamorous（華やかな、魅惑的な）を縮めた口語です。</li><li>別のセリフ「From grub to glory.」と同じ型で、こちらは見た目の華やかさを強調しています。</li></ul><strong>英文法:</strong><br>\"from A to B\" で変化を表します。A と B を g で始まる短い語にそろえて、リズムを作っています。",
+      "audioUrl": "/audio/vince_vl49.mp3"
+    },
+    {
+      "id": "vince_vl50",
+      "quote": "Your table is ready. Near the hive...",
+      "translation": "お席のご用意ができました。巣の近くに……。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>\"Your table is ready.\" はレストランで客を呼ぶときの決まり文句です。</li><li>最後に「巣の近く」と付け足して、ていねいな接客が一気に不気味になります。</li></ul><strong>英文法:</strong><br>\"Near the hive\" は場所を補足する前置詞句です。前の文と切り離して、あとから付け足しています。",
+      "audioUrl": "/audio/vince_vl50.mp3"
+    },
+    {
+      "id": "vince_vl51",
+      "quote": "Bug Stars? Oh, yes, please.",
+      "translation": "バグ・スターズ？ ああ、ぜひとも。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>Brawl Stars（ブロスタ）の Brawl を Bug に替えた言葉遊びです。</li><li>虫好きのヴィンスにとっては、虫だらけのブロスタこそ理想、というジョークです。</li></ul><strong>英文法:</strong><br>\"Oh, yes, please.\" は「ええ、ぜひ」という、勧めを喜んで受けるときの決まった言い方です。",
+      "audioUrl": "/audio/vince_vl51.mp3"
+    },
+    {
+      "id": "vince_vl52",
+      "quote": "Eensy weensy spider crawled up the Brawler's back.",
+      "translation": "ちっちゃなクモさん、ブロウラーの背中をのぼってく。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>英語の童謡 \"The Itsy Bitsy Spider\"（地域によっては \"Eensy Weensy Spider\"）のもじりです。</li><li>原曲では雨どいをのぼるクモを、倒した相手の背中をのぼるクモに変えています。</li></ul><strong>英文法:</strong><br>\"crawled up ～\" で「～を這いのぼった」。up が「上へ」という方向を表しています。<br><br><strong>🧠豆知識:</strong><br>\"The Itsy Bitsy Spider\" は、手遊びをしながら歌う英語圏の定番の童謡です。eensy weensy も itsy bitsy も「ちっちゃな」という幼児語です。",
+      "audioUrl": "/audio/vince_vl52.mp3"
+    },
+    {
+      "id": "vince_vl53",
+      "quote": "Enjoy.",
+      "translation": "ごゆっくりどうぞ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>店員が料理や飲み物を出すときに言う \"Enjoy.\" です。</li><li>攻撃の一言としては、むしろ不気味なほど丁寧です。</li></ul><strong>英文法:</strong><br>\"Enjoy\" は本来「～を楽しむ」と目的語をとる動詞ですが、接客では目的語なしで「どうぞお楽しみください」と使います。",
+      "audioUrl": "/audio/vince_vl53.mp3"
+    },
+    {
+      "id": "vince_vl54",
+      "quote": "The prettiest pain.",
+      "translation": "いちばん美しい痛み。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>必殺技で蛾が舞う様子を、美しくて痛いものとして表しています。</li><li>pretty（きれいな）と pain（痛み）という、普通は並ばない言葉の組み合わせです。</li></ul><strong>英文法:</strong><br>\"prettiest\" は pretty の最上級です。最上級の前には the がつきます。",
+      "audioUrl": "/audio/vince_vl54.mp3"
+    },
+    {
+      "id": "vince_vl55",
+      "quote": "We've got a lovely corner. Very damp.",
+      "translation": "すてきな隅の席がありますよ。じめじめしてて。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>damp は「湿っぽい」「じめじめした」。人には嫌われますが、虫には好まれる環境です。</li><li>lovely corner と言っておいて、最後の一言で台無しにしています。</li></ul><strong>英文法:</strong><br>\"We've got ～\" は \"We have ～\" の口語的な言い方で、「～がございます」という意味です。",
+      "audioUrl": "/audio/vince_vl55.mp3"
+    },
+    {
+      "id": "vince_vl56",
+      "quote": "Keeping it creepy and crawly.",
+      "translation": "不気味に這いずって、いつも通りに。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>creepy-crawly（這い回る虫、ぞわぞわする）を creepy and crawly と分けて言っています。</li><li>\"Keep it real.\"（自分らしくいこう）のような \"Keep it + 形容詞\" の決まった形です。</li></ul><strong>英文法:</strong><br>\"keep + 目的語 + 形容詞\" で「（目的語）を～の状態に保つ」。it は漠然と「この状況」を指しています。",
+      "audioUrl": "/audio/vince_vl56.mp3"
+    },
+    {
+      "id": "vince_vl57",
+      "quote": "They don't like loud customers.",
+      "translation": "あの子たちは騒がしいお客が嫌いなんだ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>they はヴィンスの虫たちのこと。倒した相手を「うるさい客」として片付けています。</li><li>loud は「声が大きい」「騒々しい」。</li></ul><strong>英文法:</strong><br>\"don't like + 名詞\" で「～が好きではない」。customers と複数形にして「騒がしい客全般」を表しています。",
+      "audioUrl": "/audio/vince_vl57.mp3"
+    },
+    {
+      "id": "vince_vl58",
+      "quote": "Roach ristretto.",
+      "translation": "ゴキブリ・リストレット。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>roach は cockroach（ゴキブリ）を縮めた口語です。</li><li>ristretto はイタリア語で「制限された」という意味で、少ないお湯で抽出した濃いエスプレッソのこと。roach と ristretto で r の頭韻です。</li></ul><strong>英文法:</strong><br>名詞 + 名詞で「～入りの…」というメニュー名を作っています。",
+      "audioUrl": "/audio/vince_vl58.mp3"
+    },
+    {
+      "id": "vince_vl59",
+      "quote": "Caterpillar, final form!",
+      "translation": "イモムシ、最終形態！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>final form は、ゲームやアニメでキャラクターが変身した「最終形態」を表す言葉です。</li><li>必殺技でイモムシを成長させる様子を、ボスの変身のように言っています。</li></ul><strong>英文法:</strong><br>呼びかけ（Caterpillar）のあとに、名詞句（final form）を続けた形です。",
+      "audioUrl": "/audio/vince_vl59.mp3"
+    },
+    {
+      "id": "vince_vl60",
+      "quote": "This blend has a nice body. Several, actually.",
+      "translation": "このブレンドはしっかりしたボディがある。いくつもね。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>body はコーヒーの「コク」「飲みごたえ」を表す言葉で、\"This coffee has a nice body.\" のように使います。</li><li>そこに body（体）の意味を重ねて、「虫の体がいくつも入っている」というブラックジョークにしています。</li></ul><strong>英文法:</strong><br>\"Several, actually.\" は \"Several bodies, actually.\" の名詞を省いた形です。actually は「実は」と、意外な事実を付け足すときに使います。",
+      "audioUrl": "/audio/vince_vl60.mp3"
+    },
+    {
+      "id": "vince_vl61",
+      "quote": "Java nice day.",
+      "translation": "よい一日を、ジャバでね。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>\"Have a nice day.\"（よい一日を）を、似た音の Java に替えたダジャレです。</li><li>Java はコーヒーの俗称で、コーヒーの産地のジャワ島から来ています。</li></ul><strong>英文法:</strong><br>本来は \"Have a nice day.\" という命令文の形で、別れ際のあいさつとして使われます。",
+      "audioUrl": "/audio/vince_vl61.mp3"
+    },
+    {
+      "id": "vince_vl62",
+      "quote": "Centipede cappuccino!",
+      "translation": "ムカデ・カプチーノ！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>centipede は「ムカデ」。centi（100）+ pede（足）で「百本足」です。</li><li>centipede と cappuccino で、最初の音をそろえています。</li></ul><strong>英文法:</strong><br>名詞 + 名詞のメニュー名です。centi- は centimeter（センチメートル）の centi と同じで「100分の1」「100」を表します。",
+      "audioUrl": "/audio/vince_vl62.mp3"
+    },
+    {
+      "id": "vince_vl63",
+      "quote": "Witness the wings of wonder!",
+      "translation": "驚異の翼を見よ！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>witness は「目撃する」「立ち会う」。see より大げさで、重大な出来事に使います。</li><li>witness、wings、wonder で w の音を重ねた頭韻です。</li></ul><strong>英文法:</strong><br>動詞の原形で始まる命令文です。\"the wings of wonder\" は「驚きの翼」と、of で性質を表しています。",
+      "audioUrl": "/audio/vince_vl63.mp3"
+    },
+    {
+      "id": "vince_vl64",
+      "quote": "We serve it black, like the widow.",
+      "translation": "ブラックでお出しします。後家グモみたいにね。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>black widow は「クロゴケグモ」。毒を持つクモの名前です。</li><li>コーヒーの「ブラック」と、クモの名前の black を重ねています。</li></ul><strong>英文法:</strong><br>\"serve it black\" は「（コーヒーを）ブラックで出す」。\"serve + 目的語 + 形容詞\" で「（目的語）を～の状態で出す」という形です。",
+      "audioUrl": "/audio/vince_vl64.mp3"
+    },
+    {
+      "id": "vince_vl65",
+      "quote": "Ant-astic affogato.",
+      "translation": "アリっぱれなアフォガート。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>Ant-astic は fantastic（すばらしい）の fan を ant（アリ）に替えた造語です。</li><li>affogato はイタリア語で「溺れた」という意味で、アイスにエスプレッソをかけたデザートのこと。アリが溺れている、とも取れる名前です。</li></ul><strong>英文法:</strong><br>形容詞 + 名詞のメニュー名です。-astic を残すことで、元の fantastic がすぐに思い浮かぶ造語になっています。",
+      "audioUrl": "/audio/vince_vl65.mp3"
+    },
+    {
+      "id": "vince_vl66",
+      "quote": "Fly on the wings of love.",
+      "translation": "愛の翼に乗って飛んでいけ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>\"on the wings of ～\" は「～の翼に乗って」。夢や希望、愛などに運ばれる様子を表す詩的な言い方です。</li><li>必殺技で蛾を送り出すときの、うっとりしたセリフです。</li></ul><strong>英文法:</strong><br>\"Fly\" で始まる命令文です。on は「～に乗って」という手段を表しています。",
+      "audioUrl": "/audio/vince_vl66.mp3"
+    },
+    {
+      "id": "vince_vl67",
+      "quote": "Mocha, maggots and mayhem.",
+      "translation": "モカと、ウジ虫と、大混乱を。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>mayhem は「大混乱」「騒乱」。</li><li>mocha、maggots、mayhem と m の音を3つ並べた頭韻で、カフェ・虫・戦いというヴィンスの要素をまとめています。</li></ul><strong>英文法:</strong><br>3つの名詞を \"A, B and C\" の形で並べています。最後の and の前のカンマは省くこともあります。",
+      "audioUrl": "/audio/vince_vl67.mp3"
+    },
+    {
+      "id": "vince_vl68",
+      "quote": "Grub grind, extra foam.",
+      "translation": "幼虫挽き、泡多めで。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>grind は「（コーヒー豆を）挽く」。名詞では「挽き具合」を表します（coarse grind = 粗挽き）。</li><li>extra foam は「泡多め」。カフェで細かく注文する客の言い方をまねています。</li></ul><strong>英文法:</strong><br>\"extra + 名詞\" で「～多め」。注文で使う便利な形です（extra cheese = チーズ多め）。",
+      "audioUrl": "/audio/vince_vl68.mp3"
+    },
+    {
+      "id": "vince_vl69",
+      "quote": "Oh, don't be shy. You can pet them.",
+      "translation": "遠慮しないで。なでてもいいよ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>pet は動詞で「（動物を）なでる」。名詞の「ペット」と同じ形です。</li><li>虫をなでるよう勧めるところに、ヴィンスの虫への愛情と不気味さが出ています。</li></ul><strong>英文法:</strong><br>\"Don't be shy.\" は「遠慮しないで」という決まり文句です。be shy で「恥ずかしがる」となります。",
+      "audioUrl": "/audio/vince_vl69.mp3"
+    }
+  ]
+}
