@@ -34,9 +34,11 @@ const rawIndex = original.replace(/全\d+キャラ/g, `全${files.length}キャ�
 // キャラページの型紙からは自動生成リンク集を外す（各ページに二重で入らないように）
 // キャラページの型紙からは、トップページ用の canonical を外す
 // （残すと「このページの正式URLはトップです」と92ページ全部が宣言してしまう）
+// サイト名の構造化データ（WebSite）もトップページ専用なので外す
 const template = rawIndex
   .replace(LINKS_RE, "")
-  .replace(/\s*<link rel="canonical"[^>]*>/, "");
+  .replace(/\s*<link rel="canonical"[^>]*>/, "")
+  .replace(/\s*<!-- サイト名を Google に伝える[^>]*-->\s*<script type="application\/ld\+json">[^<]*<\/script>/, "");
 const all = files.map((f) => ({
   id: f.replace(/\.json$/, ""),
   data: JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), "utf8")),
@@ -71,8 +73,12 @@ function replaceOnce(html, pattern, replacement, label) {
 // ---- 1ページ分を組み立てる ----
 function buildPage({ id, data }) {
   const vls = Array.isArray(data.voicelines) ? data.voicelines : [];
-  const title = `【ボイス付き】${data.name}（${data.nameEn}）の英語セリフ全${vls.length}個｜和訳・解説｜Lexie`;
-  const desc = `ブロスタの${data.name}（${data.nameEn}）の英語ボイス全${vls.length}セリフを、音声・日本語訳・英語解説つきで掲載。代表セリフ「${stripTags(data.quote)}」の意味も解説。`;
+  // 検索結果に出るタイトル。括弧や数字を詰め込むと読みにくく、Google に書き換えられやすいので
+  // 「○○のセリフ一覧」を先頭に置いた短い形にする（英語名・セリフ数は説明文と h1 に残す）
+  const title = `${data.name}のセリフ一覧・和訳｜ブロスタ英語ボイス - Lexie`;
+  const desc = vls.length
+    ? `ブロスタ「${data.name}」（${data.nameEn}）の英語セリフ全${vls.length}個を、ボイス再生・日本語訳・解説つきで紹介。代表セリフ「${stripTags(data.quote)}」の意味もわかります。`
+    : `ブロスタ「${data.name}」（${data.nameEn}）のボイスページ。英語のセリフは準備中です。ほかのキャラのセリフは音声・日本語訳・解説つきで読めます。`;
   const url = `${SITE}/brawler/${id}/`;
 
   let html = template;

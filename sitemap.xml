@@ -487,6 +487,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://brawl-lexie.vercel.app/brawler/rey/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://brawl-lexie.vercel.app/brawler/rico/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
@@ -494,6 +500,12 @@
   </url>
   <url>
     <loc>https://brawl-lexie.vercel.app/brawler/rosa/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://brawl-lexie.vercel.app/brawler/ruby/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -560,6 +572,18 @@
   </url>
   <url>
     <loc>https://brawl-lexie.vercel.app/brawler/trunk/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://brawl-lexie.vercel.app/brawler/vince/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://brawl-lexie.vercel.app/brawler/wendy/</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

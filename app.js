@@ -302,6 +302,7 @@
           document
             .querySelector('[data-target="home"]')
             .classList.add("active");
+          loadPickupDetails();
         } else if (pageName === "lessons") {
           document.getElementById("lessons").classList.remove("hidden");
           document
@@ -1037,11 +1038,8 @@
 
       // 代表セリフ（キャッチフレーズ）と同じ文のセリフに音声があれば、その音声URLを返す
       function findQuoteAudio(b) {
-        const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-        const q = norm(b.quote);
-        if (!q) return "";
-        const hit = (b.voicelines || []).find((l) => l.audioUrl && norm(l.quote) === q);
-        return hit ? hit.audioUrl : "";
+        const hit = findQuoteLine(b);
+        return hit && hit.audioUrl ? hit.audioUrl : "";
       }
 
       function displayBrawlerDetail(b) {
@@ -1705,6 +1703,16 @@
             (!r || b.rarity === r) &&
             (!ro || b.role === ro)
         );
+        // 検索・絞り込み中はピックアップを畳んで、結果がすぐ下に見えるようにする
+        const isSearching = !!(rawQuery || r || ro);
+        const hero = document.getElementById("hero");
+        if (hero) hero.classList.toggle("is-searching", !!rawQuery);
+        const gridHeading = document.getElementById("grid-heading");
+        if (gridHeading) {
+          gridHeading.textContent = isSearching
+            ? `検索結果（${filteredBrawlers.length}キャラ）`
+            : "全キャラ一覧";
+        }
         const grid = document.getElementById("brawler-grid");
         const noRes = document.getElementById("no-results");
         grid.innerHTML = "";
@@ -1715,6 +1723,119 @@
             grid.appendChild(createBrawlerCard(b))
           );
         }
+      }
+
+      // ----------------------------------------------------
+      // 5b. ホームのピックアップ（新キャラ・定番キャラ）
+      // ----------------------------------------------------
+      // 新キャラは brawlers-index.json の末尾（＝追加した順）から、セリフのあるキャラを自動で選ぶ。
+      // キャラを追加すれば手で直さなくても入れ替わる。
+      const PICKUP_NEW_COUNT = 4;
+      // 定番キャラは手で選ぶ（差し替えるときはここの fileId を書き換える）
+      const PICKUP_STAPLE_IDS = ["shelly", "colt", "el-primo", "leon", "crow", "mortis", "edgar", "bull"];
+
+      function getPickupNew() {
+        const source = typeof brawlers !== "undefined" ? brawlers : [];
+        return source
+          .filter((b) => (b.voicelineIds || []).length > 0)
+          .slice(-PICKUP_NEW_COUNT)
+          .reverse();
+      }
+
+      // 代表セリフと同じ文のセリフを探す（和訳と音声を出すため）
+      function findQuoteLine(b) {
+        const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const q = norm(b.quote);
+        if (!q) return null;
+        return (b.voicelines || []).find((l) => norm(l.quote) === q) || null;
+      }
+
+      function renderHomePickup() {
+        const newBox = document.getElementById("pickup-new");
+        const stapleBox = document.getElementById("pickup-staples");
+        if (!newBox || !stapleBox) return;
+        const source = typeof brawlers !== "undefined" ? brawlers : [];
+
+        newBox.innerHTML = getPickupNew()
+          .map((b) => {
+            const img = b.iconUrl || `https://placehold.co/96x96?text=${b.name}`;
+            return `<div class="pickup-card" data-brawler-id="${b.fileId}">
+              <a class="pickup-card-link" href="/brawler/${b.fileId}/">
+                <img class="pickup-card-icon" src="${img}" alt="${b.name}" width="88" height="88" loading="eager">
+                <div class="pickup-card-body">
+                  <div class="pickup-card-name">${b.name}<span class="pickup-new-badge">NEW</span></div>
+                  <p class="pickup-card-quote">"${b.quote}"</p>
+                  <p class="pickup-card-jp"></p>
+                </div>
+              </a>
+              <div class="pickup-card-actions">
+                <button type="button" class="pickup-play-btn" disabled>▶ 聞く</button>
+                <a class="pickup-more-link" href="/brawler/${b.fileId}/">全${(b.voicelineIds || []).length}セリフ →</a>
+              </div>
+            </div>`;
+          })
+          .join("");
+
+        stapleBox.innerHTML = PICKUP_STAPLE_IDS
+          .map((id) => source.find((b) => b.fileId === id))
+          .filter(Boolean)
+          .map((b) => {
+            const img = b.iconUrl || `https://placehold.co/64x64?text=${b.name}`;
+            return `<a class="pickup-staple" href="/brawler/${b.fileId}/" data-brawler-id="${b.fileId}">
+              <img src="${img}" alt="" width="60" height="60" loading="lazy">
+              <span>${b.name}</span>
+            </a>`;
+          })
+          .join("");
+
+        // どこから開かれたかを GA4 に残す（ピックアップの効果を測るため）
+        document.querySelectorAll("#home-pickup a[href^='/brawler/']").forEach((a) => {
+          a.addEventListener("click", () => {
+            const card = a.closest("[data-brawler-id]");
+            const b = source.find((x) => card && x.fileId === card.dataset.brawlerId);
+            if (b && typeof gtag === "function") {
+              gtag("event", "view_brawler", { brawler: b.name, from: "home_pickup" });
+            }
+          });
+        });
+
+        if (!document.getElementById("hero").classList.contains("hidden")) {
+          loadPickupDetails();
+        }
+      }
+
+      // 新キャラのセリフデータを読んで、和訳と「▶ 聞く」を出す（ホームを開いたときだけ）
+      //   何度呼んでもよい（まだ埋まっていないカードだけを埋める）
+      function loadPickupDetails() {
+        getPickupNew().forEach((b) => {
+          const card = document.querySelector(`.pickup-card[data-brawler-id="${b.fileId}"]`);
+          if (!card || card.dataset.filled) return;
+          prefetchBrawlerData(b);
+          const done = b.voicelines ? Promise.resolve() : b.fetchPromise || Promise.resolve();
+          done.then(() => {
+            const line = findQuoteLine(b);
+            if (!line || card.dataset.filled) return;
+            card.dataset.filled = "1";
+            card.querySelector(".pickup-card-jp").innerHTML = line.translation || "";
+            const btn = card.querySelector(".pickup-play-btn");
+            if (!line.audioUrl) return;
+            btn.disabled = false;
+            btn.onclick = () => {
+              isSequentialPlaying = false;
+              if (currentAudio) currentAudio.pause();
+              currentAudio = new Audio(line.audioUrl);
+              currentAudio.playbackRate = playbackRate;
+              currentAudio.onerror = () => {
+                btn.disabled = true;
+                btn.textContent = "音声準備中";
+              };
+              currentAudio.play().catch(() => {});
+              if (typeof gtag === "function") {
+                gtag("event", "pickup_play", { brawler: b.name });
+              }
+            };
+          });
+        });
       }
 
       // ----------------------------------------------------
@@ -1832,6 +1953,7 @@
         migrateMemorizeHard();
         initBrawlerObserver();
         loadBrawlersIndex().then(() => {
+          renderHomePickup();
           filterBrawlers();
           const currentActiveLink = document.querySelector('.nav-link.active');
           if (currentActiveLink && currentActiveLink.dataset.target === 'favorites') {
