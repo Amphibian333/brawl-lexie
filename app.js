@@ -43,7 +43,13 @@
         btn.textContent = "音声準備中";
         btn.title = "公式の音声がまだ公開されていません";
         const item = btn.closest(".voiceline-item");
-        if (item) item.classList.add("audio-pending-item");
+        if (item) {
+          item.classList.add("audio-pending-item");
+          // お手本の音声が無いと聞き比べられないので、録音ボタンも隠す
+          const recBtn = item.querySelector(".rec-toggle-btn");
+          if (recBtn) recBtn.hidden = true;
+          if (recState.item === item) closeRecPanel();
+        }
       }
 
       // 指定した URL の再生ボタンをすべて「音声準備中」にする
@@ -259,6 +265,8 @@
       function switchPage(pageName) {
         // ★追加：ページを切り替える瞬間、強制的に一番上に戻す！
         window.scrollTo(0, 0);
+        // 録音中ならマイクを止めて、録音パネルを閉じる
+        closeRecPanel();
 
         // すべてのセクションを一旦隠す
         const sections = [
@@ -557,6 +565,7 @@
       }
 
       async function renderDeckDetail(deckId) {
+        closeRecPanel();
         const deck = getDecks().find(d => d.id === deckId);
         if (!deck) return;
         const detailView = document.getElementById('deck-detail-view');
@@ -620,6 +629,7 @@
                   </div>
                   <div class="voiceline-actions">
                     <button class="voiceline-play-btn" data-audio-src="${track.audioUrl || ''}" ${!track.audioUrl ? 'disabled' : ''}>再生 ▶</button>
+                    ${track.audioUrl ? renderRecToggleButton(track.audioUrl) : ''}
                     <button class="deck-remove-btn" data-id="${track.id}" data-deck="${deck.id}" style="border:1px solid var(--border-color); background:none; color:var(--text-tertiary); padding:5px 9px; border-radius:6px; cursor:pointer; font-size:0.85em;" title="単語帳から削除">✕</button>
                   </div>
                 </div>
@@ -701,11 +711,15 @@
           };
         });
 
+        // 🎤 録音して聞き比べ
+        bindRecToggleButtons(document.getElementById('deck-voiceline-container'));
+
         // ✕ セリフ削除
         document.querySelectorAll('.deck-remove-btn').forEach(btn => {
           btn.onclick = () => {
             removeFromDeck(btn.dataset.deck, btn.dataset.id);
             const item = document.getElementById(`dvl-${btn.dataset.id}`);
+            if (item && recState.item === item) closeRecPanel();
             if (item) item.remove();
             const updated = getDecks().find(d => d.id === deck.id);
             if (updated && updated.voicelineIds.length === 0) renderDeckDetail(deck.id);
@@ -1022,6 +1036,7 @@
       }
 
       function displayBrawlerDetail(b) {
+        closeRecPanel();
         const lines = b.voicelines || [];
         const valid = lines.filter((l) => l.audioUrl);
         const img = b.iconUrl || `https://placehold.co/120x120?text=${b.name}`;
@@ -1082,7 +1097,9 @@
                       l.audioUrl || ""
                     }" ${
                     !l.audioUrl ? "disabled" : ""
-                  }>再生 ▶</button><button class="voiceline-toggle" data-target="${
+                  }>再生 ▶</button>${
+                    l.audioUrl ? renderRecToggleButton(l.audioUrl) : ""
+                  }<button class="voiceline-toggle" data-target="${
                     l.id
                   }">解説 ▼</button><button class="add-to-deck-btn${getVoicelineDecks(l.id).length > 0 ? ' in-deck' : ''}" data-id="${l.id}" title="単語帳に追加">＋</button></div>
                   </div>
@@ -1184,6 +1201,7 @@
         });
 
         bindSpeedButtons();
+        bindRecToggleButtons(document.getElementById("voiceline-list-container"));
 
         document.querySelectorAll(".back-to-list-button").forEach((btn) => {
           btn.onclick = () => {
@@ -1224,6 +1242,289 @@
         bindFontSizeButtons();
         setFontSize(fontSize);
       }
+
+      // ----------------------------------------------------
+      // 4b. 録音比較（自分の発音を録音して、キャラの音声と聞き比べる）
+      // ----------------------------------------------------
+      // 録音はブラウザの中だけで扱う。サーバーには送らず、保存もしない
+      // （パネルを閉じる・ページを移動すると消える）。
+      // 一度に開けるパネルは1つだけ。状態はすべて recState にまとめる。
+      const REC_MAX_SEC = 10; // 1回の録音の上限（セリフは長くても数秒なので十分）
+      const recState = {
+        item: null,        // パネルを開いているセリフの .voiceline-item
+        panel: null,       // パネル要素
+        audioUrl: "",      // お手本（キャラ）の音声URL
+        stream: null,      // マイクの入力
+        mediaRecorder: null,
+        chunks: [],
+        ownUrl: "",        // 自分の録音（blob: URL）
+        ownAudio: null,
+        timerId: null,
+        startedAt: 0,
+        requestId: 0,      // マイク許可待ちの間にパネルが閉じられた時の判定用
+        chainId: 0,        // 「続けて聞く」の途中で別の操作をした時に止める用
+      };
+
+      // このブラウザで録音できるか（アプリ内ブラウザや http では使えないことがある）
+      function canRecord() {
+        return (
+          window.isSecureContext !== false &&
+          !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) &&
+          typeof window.MediaRecorder !== "undefined"
+        );
+      }
+
+      // 録音形式を選ぶ（Chrome は webm、iPhone の Safari は mp4）
+      function pickRecMimeType() {
+        if (typeof MediaRecorder.isTypeSupported !== "function") return "";
+        const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+        return types.find((t) => MediaRecorder.isTypeSupported(t)) || "";
+      }
+
+      // セリフ行に置く「🎤 録音」ボタンのHTML
+      function renderRecToggleButton(audioUrl) {
+        return `<button class="rec-toggle-btn" data-audio-src="${audioUrl}" title="自分の声を録音して聞き比べる">🎤 録音</button>`;
+      }
+
+      // コンテナ内の「🎤 録音」ボタンを配線
+      function bindRecToggleButtons(container) {
+        if (!container) return;
+        container.querySelectorAll(".rec-toggle-btn").forEach((btn) => {
+          btn.onclick = (e) => {
+            e.stopPropagation();
+            const item = btn.closest(".voiceline-item");
+            if (!item) return;
+            if (recState.item === item) closeRecPanel();
+            else openRecPanel(item, btn.dataset.audioSrc);
+          };
+        });
+      }
+
+      // パネルを開く（別のセリフで開いていたら、そちらは閉じる）
+      function openRecPanel(item, audioUrl) {
+        closeRecPanel();
+        const panel = document.createElement("div");
+        panel.className = "rec-panel";
+        if (canRecord()) {
+          panel.innerHTML = `
+            <div class="rec-controls">
+              <button type="button" class="rec-btn rec-record-btn">● 録音</button>
+              <button type="button" class="rec-btn rec-char-btn">▶ お手本</button>
+              <button type="button" class="rec-btn rec-own-btn" disabled>▶ 自分</button>
+              <button type="button" class="rec-btn rec-compare-btn" disabled>⇄ 続けて聞く</button>
+            </div>
+            <p class="rec-status" aria-live="polite">お手本を聞いてから「● 録音」を押して、まねして言ってみよう（最長${REC_MAX_SEC}秒）</p>`;
+        } else {
+          panel.innerHTML = `<p class="rec-status rec-status-error">このブラウザでは録音が使えません。TikTokなどのアプリ内ブラウザで開いている場合は、Safari や Chrome で開き直してください。</p>`;
+        }
+        const main = item.querySelector(".voiceline-main");
+        if (main) main.after(panel);
+        else item.appendChild(panel);
+
+        recState.item = item;
+        recState.panel = panel;
+        recState.audioUrl = audioUrl;
+        const toggle = item.querySelector(".rec-toggle-btn");
+        if (toggle) toggle.classList.add("active");
+
+        if (!canRecord()) return;
+        panel.querySelector(".rec-record-btn").onclick = () => {
+          if (recState.mediaRecorder && recState.mediaRecorder.state === "recording") stopRecording();
+          else startRecording();
+        };
+        panel.querySelector(".rec-char-btn").onclick = () => {
+          recState.chainId++;
+          playRecCharacter();
+        };
+        panel.querySelector(".rec-own-btn").onclick = () => {
+          recState.chainId++;
+          playRecOwn();
+        };
+        panel.querySelector(".rec-compare-btn").onclick = () => {
+          // お手本 → 自分 の順に続けて流す
+          const id = ++recState.chainId;
+          playRecCharacter(() => {
+            if (id === recState.chainId) setTimeout(() => { if (id === recState.chainId) playRecOwn(); }, 300);
+          });
+        };
+      }
+
+      // パネルを閉じて、マイク・録音データを片付ける
+      function closeRecPanel() {
+        if (!recState.panel && !recState.stream) return;
+        recState.requestId++;
+        recState.chainId++;
+        stopRecTimer();
+        if (recState.mediaRecorder && recState.mediaRecorder.state !== "inactive") {
+          recState.mediaRecorder.onstop = null; // 閉じる時は録音結果を捨てる
+          try { recState.mediaRecorder.stop(); } catch (e) { /* 無視 */ }
+        }
+        releaseRecStream();
+        if (recState.ownAudio) recState.ownAudio.pause();
+        if (recState.ownUrl) URL.revokeObjectURL(recState.ownUrl);
+        if (recState.item) {
+          const toggle = recState.item.querySelector(".rec-toggle-btn");
+          if (toggle) toggle.classList.remove("active");
+        }
+        if (recState.panel) recState.panel.remove();
+        Object.assign(recState, {
+          item: null, panel: null, audioUrl: "", mediaRecorder: null, chunks: [],
+          ownUrl: "", ownAudio: null,
+        });
+      }
+
+      // マイクを解放する（ブラウザの「マイク使用中」表示を消すため、録音のたびに止める）
+      function releaseRecStream() {
+        if (recState.stream) recState.stream.getTracks().forEach((t) => t.stop());
+        recState.stream = null;
+      }
+
+      function setRecStatus(text, isError) {
+        if (!recState.panel) return;
+        const el = recState.panel.querySelector(".rec-status");
+        if (!el) return;
+        el.textContent = text;
+        el.classList.toggle("rec-status-error", !!isError);
+      }
+
+      async function startRecording() {
+        const panel = recState.panel;
+        if (!panel) return;
+        // 録音中にキャラの音声が鳴っていると一緒に録れてしまうので止める
+        stopAllPlayback();
+        recState.chainId++;
+        if (recState.ownAudio) recState.ownAudio.pause();
+
+        const reqId = ++recState.requestId;
+        setRecStatus("マイクの許可を待っています…");
+        let stream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        } catch (err) {
+          if (reqId !== recState.requestId) return;
+          const name = err && err.name;
+          if (name === "NotAllowedError" || name === "SecurityError") {
+            setRecStatus("マイクが許可されていません。ブラウザの設定でこのサイトのマイクを許可してから、もう一度押してください。", true);
+          } else if (name === "NotFoundError" || name === "OverconstrainedError") {
+            setRecStatus("マイクが見つかりませんでした。マイクがつながっているか確かめてください。", true);
+          } else {
+            setRecStatus("録音を始められませんでした。ほかのアプリがマイクを使っていないか確かめてください。", true);
+          }
+          return;
+        }
+        // 許可を待っている間にパネルが閉じられた／別の操作がされた
+        if (reqId !== recState.requestId || recState.panel !== panel) {
+          stream.getTracks().forEach((t) => t.stop());
+          return;
+        }
+        recState.stream = stream;
+
+        let mr;
+        try {
+          const mimeType = pickRecMimeType();
+          mr = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+        } catch (e) {
+          releaseRecStream();
+          setRecStatus("このブラウザでは録音が使えません。Safari や Chrome で開き直してください。", true);
+          return;
+        }
+        recState.mediaRecorder = mr;
+        recState.chunks = [];
+        mr.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) recState.chunks.push(e.data);
+        };
+        mr.onstop = () => finishRecording(mr);
+        mr.start();
+
+        // 見た目を「録音中」にする
+        recState.startedAt = Date.now();
+        const recBtn = panel.querySelector(".rec-record-btn");
+        recBtn.textContent = "■ 停止";
+        recBtn.classList.add("recording");
+        panel.querySelector(".rec-char-btn").disabled = true;
+        panel.querySelector(".rec-own-btn").disabled = true;
+        panel.querySelector(".rec-compare-btn").disabled = true;
+        updateRecTimer();
+        recState.timerId = setInterval(updateRecTimer, 200);
+      }
+
+      function updateRecTimer() {
+        const sec = (Date.now() - recState.startedAt) / 1000;
+        if (sec >= REC_MAX_SEC) {
+          stopRecording();
+          return;
+        }
+        setRecStatus(`録音中… ${Math.floor(sec)}秒 / ${REC_MAX_SEC}秒（言い終わったら「■ 停止」）`);
+      }
+
+      function stopRecTimer() {
+        if (recState.timerId) clearInterval(recState.timerId);
+        recState.timerId = null;
+      }
+
+      function stopRecording() {
+        stopRecTimer();
+        const mr = recState.mediaRecorder;
+        if (mr && mr.state !== "inactive") mr.stop(); // → finishRecording
+      }
+
+      // 録音が止まったら、聞き直せる形にする
+      function finishRecording(mr) {
+        releaseRecStream();
+        const panel = recState.panel;
+        if (!panel || recState.mediaRecorder !== mr) return;
+        const recBtn = panel.querySelector(".rec-record-btn");
+        recBtn.textContent = "● 録り直す";
+        recBtn.classList.remove("recording");
+        panel.querySelector(".rec-char-btn").disabled = false;
+
+        const type = mr.mimeType || (recState.chunks[0] && recState.chunks[0].type) || "audio/webm";
+        const blob = new Blob(recState.chunks, { type });
+        recState.chunks = [];
+        if (blob.size === 0) {
+          setRecStatus("うまく録音できませんでした。もう一度「● 録音」を押してください。", true);
+          recBtn.textContent = "● 録音";
+          // 前の録音があれば、それはそのまま聞けるようにしておく
+          panel.querySelector(".rec-own-btn").disabled = !recState.ownUrl;
+          panel.querySelector(".rec-compare-btn").disabled = !recState.ownUrl;
+          return;
+        }
+        if (recState.ownUrl) URL.revokeObjectURL(recState.ownUrl);
+        recState.ownUrl = URL.createObjectURL(blob);
+        recState.ownAudio = null;
+        panel.querySelector(".rec-own-btn").disabled = false;
+        panel.querySelector(".rec-compare-btn").disabled = false;
+        setRecStatus("録音できました。「⇄ 続けて聞く」でお手本 → 自分の順に流れます。録音はこの端末の中だけで、どこにも送られません。");
+      }
+
+      // お手本（キャラの音声）を流す。再生速度の設定はそのまま使う
+      function playRecCharacter(onEnded) {
+        const url = recState.audioUrl;
+        if (!url) return;
+        if (recState.ownAudio) recState.ownAudio.pause();
+        isSequentialPlaying = false;
+        if (currentAudio) currentAudio.pause();
+        currentAudio = new Audio(url);
+        currentAudio.playbackRate = playbackRate;
+        currentAudio.onerror = () => markAudioMissing(url);
+        if (onEnded) currentAudio.onended = onEnded;
+        currentAudio.play().catch(() => {});
+        updatePlayerUI();
+      }
+
+      // 自分の録音を流す（速度はいつも1倍）
+      function playRecOwn() {
+        if (!recState.ownUrl) return;
+        if (currentAudio) currentAudio.pause();
+        if (!recState.ownAudio) recState.ownAudio = new Audio(recState.ownUrl);
+        const a = recState.ownAudio;
+        a.pause();
+        a.currentTime = 0;
+        a.play().catch(() => setRecStatus("録音を再生できませんでした。もう一度録り直してみてください。", true));
+      }
+
+      // ページを離れる時もマイクを確実に止める
+      window.addEventListener("pagehide", closeRecPanel);
 
       // ----------------------------------------------------
       // 5. プレイヤー制御（既存の機能）
