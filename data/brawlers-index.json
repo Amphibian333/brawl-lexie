@@ -1737,7 +1737,7 @@
     "nameEn": "Berry",
     "rarity": "hyper-rare",
     "role": "support",
-    "quote": "＃現在は音声対応しておりません　We don't make mistakes, just happy little accidents.",
+    "quote": "We don't make mistakes, just happy little accidents.",
     "iconUrl": "https://i.imgur.com/OaefVVd.png",
     "fileId": "berry",
     "voicelineIds": [
@@ -2921,7 +2921,7 @@
     "nameEn": "Clancy",
     "rarity": "ultra-rare",
     "role": "damage-dealer",
-    "quote": "※クランシーは公式がまだ音声パックを出していないので音声は対応していません。Living the lobster life!",
+    "quote": "Living the lobster life!",
     "iconUrl": "https://i.imgur.com/Ku3VSW5.png",
     "fileId": "clancy",
     "voicelineIds": [
@@ -3063,7 +3063,7 @@
     "nameEn": "Lumi",
     "rarity": "ultra-rare",
     "role": "damage-dealer",
-    "quote": "※ルミは公式がまだ音声パックを出していないので音声は対応していません。Serving blast beats and broken teeth!",
+    "quote": "Serving blast beats and broken teeth!",
     "iconUrl": "https://i.imgur.com/Rul8olu.png",
     "fileId": "lumi",
     "voicelineIds": [

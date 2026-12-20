@@ -1035,9 +1035,19 @@
         return card;
       }
 
+      // 代表セリフ（キャッチフレーズ）と同じ文のセリフに音声があれば、その音声URLを返す
+      function findQuoteAudio(b) {
+        const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const q = norm(b.quote);
+        if (!q) return "";
+        const hit = (b.voicelines || []).find((l) => l.audioUrl && norm(l.quote) === q);
+        return hit ? hit.audioUrl : "";
+      }
+
       function displayBrawlerDetail(b) {
         closeRecPanel();
         const lines = b.voicelines || [];
+        const quoteAudio = findQuoteAudio(b);
         const valid = lines.filter((l) => l.audioUrl);
         const img = b.iconUrl || `https://placehold.co/120x120?text=${b.name}`;
         const favVoicelines = getVoicelineFavorites();
@@ -1056,7 +1066,11 @@
               )}</span><span class="role">${getRoleText(b.role)}</span></div>
               <div class="brawler-detail-primary-quote"><p class="quote-text">"${
                 b.quote
-              }"</p></div>
+              }"</p>${
+                quoteAudio
+                  ? `<button class="voiceline-play-btn quote-play-btn" data-audio-src="${quoteAudio}" title="このセリフを聞く">▶ 聞く</button>`
+                  : ""
+              }</div>
             </div>
             <div class="brawler-detail-right">
               <div class="detail-actions-box">
