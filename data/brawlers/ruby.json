@@ -495,6 +495,342 @@
       "translation": "安物のスーツみたいに、あっさり折れたわね。",
       "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>fold like a cheap suit は「あっさり降参する」「簡単に崩れる」という慣用句です。</li><li>fold はポーカーで「勝負を降りる」という意味でもあり、カード使いのルビーにぴったりです。</li></ul><strong>英文法:</strong><br>\"Folded\" は \"You folded\" の主語を省いた形です。\"like ～\" で「～のように」とたとえています。",
       "audioUrl": "/audio/ruby_vl70.mp3"
+    },
+    {
+      "id": "ruby_vl71",
+      "quote": "Oh mon roi! A gift of life!",
+      "translation": "ああ、私の王！ 命の贈り物よ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>mon roi はフランス語で「私の王」。レイのことです。</li><li>後半の \"A gift of life!\" は英語です。フランス語と英語を混ぜて話すのが、ルビーの特徴です。</li><li>レイを回復させた時のセリフです。</li></ul><strong>英語にすると:</strong><br>\"Oh, my king! A gift of life!\"<br>a gift of ～ で「～という贈り物」。この of は「中身」を表し、a gift of love（愛の贈り物）のようにも使えます。",
+      "audioUrl": "/audio/ruby_vl71.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl72",
+      "quote": "Straight to the ban list. Adieu.",
+      "translation": "即、禁止リスト行き。さようなら。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>英語の \"Straight to the ban list.\"（即、禁止リスト行き）に、フランス語の adieu（さようなら）を付けた形です。</li><li>adieu は、もう会わない相手への重い別れの言葉。倒した相手への捨てぜりふにぴったりです。</li></ul><strong>英語にすると:</strong><br>\"Straight to the ban list. Farewell.\"<br>straight to ～ で「まっすぐ～へ」。動詞を省いて勢いを出しています。farewell は bye より改まった「さらば」です。",
+      "audioUrl": "/audio/ruby_vl72.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl73",
+      "quote": "Trèfle !",
+      "translation": "クラブ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>trèfle はトランプのクラブ（♣）。もとは植物のクローバーの意味です。</li><li>攻撃の時に、トランプのマークを叫びながらカードを投げます。</li></ul><strong>英語にすると:</strong><br>\"Clubs!\"<br>トランプのマークは英語で clubs / spades / hearts / diamonds。the ace of clubs（クラブのエース）のように、ふつうは複数形で言います。<br><br><strong>🧠豆知識:</strong><br>マークの呼び方は国ごとに違い、フランス語はクローバーの形から trèfle と呼びます。",
+      "audioUrl": "/audio/ruby_vl73.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl74",
+      "quote": "Tempête de cartes !",
+      "translation": "カードの嵐よ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>tempête は「嵐」、de cartes は「カードの」。必殺技でカードをばらまく様子です。</li></ul><strong>英語にすると:</strong><br>\"Card storm!\"<br>英語では名詞を前に置いて card storm（カードの嵐）と言えます。名詞が形容詞のように前から説明する形です。",
+      "audioUrl": "/audio/ruby_vl74.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl75",
+      "quote": "Adieu.",
+      "translation": "さようなら。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>adieu は à Dieu（神のもとへ）から来た言葉で、もう会わない相手への別れです。</li><li>倒した相手にかける、短くて冷たい一言です。</li></ul><strong>英語にすると:</strong><br>\"Farewell.\"<br>farewell は fare（暮らす）＋ well（よく）で「元気でね」が元の意味。今は「さらば」という改まった別れに使います。",
+      "audioUrl": "/audio/ruby_vl75.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl76",
+      "quote": "Pique !",
+      "translation": "スペード！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>pique はトランプのスペード（♠）。もとは「槍（やり）」の意味で、マークの形が槍の先に似ています。</li></ul><strong>英語にすると:</strong><br>\"Spades!\"<br>spade はもともと「シャベル」の意味です。英語では call a spade a spade（はっきり物を言う）という言い回しもあります。",
+      "audioUrl": "/audio/ruby_vl76.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl77",
+      "quote": "Je mélange, je disperse !",
+      "translation": "切って、ばらまくわ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>mélanger は「混ぜる」で、トランプでは「シャッフルする」。disperser は「散らす」です。</li><li>必殺技でカードをまき散らす時のセリフです。</li></ul><strong>英語にすると:</strong><br>\"I shuffle, I scatter!\"<br>現在形で、目の前の動作を実況しています。shuffle は日本語の「シャッフル」と同じ単語です。",
+      "audioUrl": "/audio/ruby_vl77.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl78",
+      "quote": "Coeur !",
+      "translation": "ハート！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>cœur は「心臓・心」。トランプのハート（♥）です。</li></ul><strong>英語にすると:</strong><br>\"Hearts!\"<br>heart は「心」のほかに「中心・核心」の意味もあり、the heart of the city（街の中心）のように使います。<br><br><strong>🧠豆知識:</strong><br>フランス語の恋の歌によく出る mon cœur（私の心＝愛しい人）の cœur です。",
+      "audioUrl": "/audio/ruby_vl78.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl79",
+      "quote": "Ne bouge pas, je donne !",
+      "translation": "動かないで、配るわよ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>bouger は「動く」。ne … pas ではさんで否定の命令になります。</li><li>donner は「与える」で、トランプでは「カードを配る」の意味です。</li></ul><strong>英語にすると:</strong><br>\"Don't move, I'm dealing!\"<br>deal はトランプで「配る」。配る人が dealer（ディーラー）です。Don't ＋動詞の原形で「～しないで」。",
+      "audioUrl": "/audio/ruby_vl79.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl80",
+      "quote": "Ils jouent, nous régnons.",
+      "translation": "彼らは遊び、私たちは君臨するの。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>régner は「君臨する・支配する」。英語の reign と同じ語源です。</li><li>リードしている場面で、相手は遊んでいるだけだと見下しています。</li></ul><strong>英語にすると:</strong><br>\"They play, we reign.\"<br>主語と動詞だけの短い文を2つ並べて、対比させています。reign の g は発音しません（レイン）。",
+      "audioUrl": "/audio/ruby_vl80.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl81",
+      "quote": "Carreau, chéri !",
+      "translation": "ダイヤよ、ダーリン！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>carreau はトランプのダイヤ（♦）。もとは「四角いタイル」の意味です。</li><li>chéri は「愛しい人」。男性への呼びかけで、レイに向けた言葉です。</li></ul><strong>英語にすると:</strong><br>\"Diamonds, darling!\"<br>darling は親しい相手への呼びかけです。diamonds と darling で、d の音がそろっています。",
+      "audioUrl": "/audio/ruby_vl81.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl82",
+      "quote": "Plusieurs cartes, une leçon.",
+      "translation": "カードはたくさん、教訓はひとつよ。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>plusieurs は「いくつもの」、leçon は「教訓・授業」です。</li><li>大量のカードで、相手に「思い知らせる」という意味です。</li></ul><strong>英語にすると:</strong><br>\"Many cards, one lesson.\"<br>many と one を並べて対比させています。teach someone a lesson で「人を懲らしめる」という言い方もあります。",
+      "audioUrl": "/audio/ruby_vl82.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl83",
+      "quote": "L'ennui est ma seule faiblesse.",
+      "translation": "退屈だけが私の弱点よ。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>ennui は「退屈」、faiblesse は「弱さ・弱点」です。</li><li>リードしている場面で、「負ける心配はない、怖いのは退屈だけ」と余裕を見せています。</li></ul><strong>英語にすると:</strong><br>\"Boredom is my only weakness.\"<br>only を名詞の前に置くと「唯一の」。weakness は weak（弱い）＋ -ness で名詞になった形です。<br><br><strong>🧠豆知識:</strong><br>ennui は英語にも「倦怠（けんたい）」の意味でそのまま入っていて、日本語の「アンニュイ」もここから来ています。",
+      "audioUrl": "/audio/ruby_vl83.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl84",
+      "quote": "As !",
+      "translation": "エース！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>as はトランプのエース。最後の s も発音して「アス」と読みます。</li></ul><strong>英語にすると:</strong><br>\"Ace!\"<br>ace は「エース」のほかに「達人」の意味もあります。an ace up one's sleeve（袖の中のエース）は「隠し持った切り札」です。",
+      "audioUrl": "/audio/ruby_vl84.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl85",
+      "quote": "Débrouillez-vous !",
+      "translation": "あとは自分でなんとかしなさい！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>se débrouiller は「自分でなんとかする」。命令形で、突き放す言い方です。</li><li>vous を使った命令で、女王らしく上から言っています。</li></ul><strong>英語にすると:</strong><br>\"Figure it out yourselves!\"<br>figure out は「（答えや方法を）考え出す」。figure it out の it は、目の前の困った状況を指します。",
+      "audioUrl": "/audio/ruby_vl85.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl86",
+      "quote": "Regarde-nous, mon roi !",
+      "translation": "私たちを見て、私の王！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>regarder は「見る」。命令形のあとに nous（私たちを）をハイフンでつなぎます。</li><li>英語のセリフ \"Oh, look at us! Perfect symmetry!\"（ああ、私たちを見て！ 完璧な対称よ！）と同じく、リードしている場面のセリフです。</li></ul><strong>英語にすると:</strong><br>\"Look at us, my king!\"<br>look at ～ で「～を見る」。us は we の目的格です。",
+      "audioUrl": "/audio/ruby_vl86.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl87",
+      "quote": "Donne !",
+      "translation": "配るわ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>donner の命令形で、トランプでは「配れ」の意味です。攻撃の掛け声として使っています。</li></ul><strong>英語にすると:</strong><br>\"Deal!\"<br>deal は「配る」のほかに「取引」の意味もあり、It's a deal.（それで決まりだ）のように使います。",
+      "audioUrl": "/audio/ruby_vl87.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl88",
+      "quote": "Mmmh, gagner me va si bien !",
+      "translation": "んー、勝つのって、私によく似合うわ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>aller bien à ～ は「～に似合う」。服が似合う時の表現を、勝つことに使っています。</li></ul><strong>英語にすると:</strong><br>\"Mmm, winning suits me so well!\"<br>suit は動詞で「似合う」。That dress suits you.（そのドレス似合ってるね）と同じ使い方です。winning は動名詞で「勝つこと」。",
+      "audioUrl": "/audio/ruby_vl88.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl89",
+      "quote": "La reine va se coucher !",
+      "translation": "女王は降りるわ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>se coucher は「寝る」。ポーカーでは「勝負を降りる」の意味になります。</li><li>英語のセリフ \"The queen folds.\"（女王は降りるわ）のフランス語版で、やられた時のセリフです。</li></ul><strong>英語にすると:</strong><br>\"The queen is going to fold!\"<br>be going to ＋動詞で「これから～する」。fold は「折りたたむ」で、ポーカーでは手札を伏せて「降りる」ことです。",
+      "audioUrl": "/audio/ruby_vl89.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl90",
+      "quote": "Coupe !",
+      "translation": "カット！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>couper は「切る」。トランプでは、山札を2つに分けて上下を入れ替える「カット」のことです。</li></ul><strong>英語にすると:</strong><br>\"Cut!\"<br>cut the deck で「山札をカットする」。cut は過去形も過去分詞も cut のままです。",
+      "audioUrl": "/audio/ruby_vl90.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl91",
+      "quote": "Oh, comme c'est impoli.",
+      "translation": "まあ、なんて失礼なの。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>comme c'est ～ で「なんて～なの」。impoli は「失礼な」で、poli（礼儀正しい）の反対です。</li><li>ダメージを受けた時のセリフです。</li></ul><strong>英語にすると:</strong><br>\"Oh, how rude.\"<br>How ＋形容詞 で「なんて～なの」という感嘆の言い方になります。rude と impolite はどちらも「失礼な」です。",
+      "audioUrl": "/audio/ruby_vl91.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl92",
+      "quote": "Mon roi, ne pleure pas.",
+      "translation": "私の王、泣かないで。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>pleurer は「泣く」。ne … pas ではさんで否定の命令です。</li><li>やられた時に、レイを気づかうセリフです。</li></ul><strong>英語にすると:</strong><br>\"My king, don't cry.\"<br>Don't ＋動詞の原形で「～しないで」。",
+      "audioUrl": "/audio/ruby_vl92.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl93",
+      "quote": "Le pays des jouets s'ennuyait de sa reine !",
+      "translation": "トイランドは、女王がいなくて寂しかったのよ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>英語のセリフ \"Toyland missed its queen.\"（トイランドは、女王がいなくて寂しかったでしょう）のフランス語版です。</li><li>le pays des jouets は「おもちゃの国」＝トイランド。s'ennuyer de ～ は「～がいなくて寂しい」です。</li></ul><strong>英語にすると:</strong><br>\"Toyland missed its queen!\"<br>miss は「いなくて寂しく思う」。I miss you. の miss です。",
+      "audioUrl": "/audio/ruby_vl93.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl94",
+      "quote": "Interdit, pour de bon.",
+      "translation": "永久に禁止よ。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>interdit は「禁止された」、pour de bon は「本当に・永久に」です。</li><li>カードゲームの「禁止カード」になぞらえて、倒した相手に言っています。</li></ul><strong>英語にすると:</strong><br>\"Banned, for good.\"<br>for good は「永久に・きっぱり」。I quit for good.（きっぱりやめた）のように使います。",
+      "audioUrl": "/audio/ruby_vl94.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl95",
+      "quote": "Toujours à toi !",
+      "translation": "ずっとあなたのものよ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>toujours は「いつも・ずっと」、à toi は「あなたのもの」。やられた時の、レイへの言葉です。</li></ul><strong>英語にすると:</strong><br>\"Forever yours!\"<br>手紙の結びにも使われる決まり文句です。yours は「あなたのもの」。",
+      "audioUrl": "/audio/ruby_vl95.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl96",
+      "quote": "Ah ah ah! D'abord les règles, ensuite l'amour.",
+      "translation": "ふふふ！ まずはルール、恋はそのあとよ。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>d'abord は「まず」、ensuite は「次に」。順番を言う決まった組み合わせです。</li><li>登場の場面で、勝負の前に甘い言葉はなし、と言っています。</li></ul><strong>英語にすると:</strong><br>\"First the rules, then love.\"<br>first …, then … で順番を表します。動詞のない短い形で、きっぱりした印象になります。",
+      "audioUrl": "/audio/ruby_vl96.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl97",
+      "quote": "Une égratignure, rien du tout.",
+      "translation": "かすり傷よ、なんでもないわ。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>égratignure は「ひっかき傷」、rien du tout は「全然なんでもない」です。</li><li>英語のセリフ \"A scratch, like a lover's nail.\"（かすり傷ね、恋人の爪みたいな）と同じく、ダメージを受けても強がる場面です。</li></ul><strong>英語にすると:</strong><br>\"Just a scratch, nothing at all.\"<br>just は「ただの」。nothing at all で「まったく何でもない」と強めています。",
+      "audioUrl": "/audio/ruby_vl97.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl98",
+      "quote": "Le croupier gagne, toujours !",
+      "translation": "ディーラーの勝ちよ、いつもね！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>croupier はカジノでカードを配る人（ディーラー）です。</li><li>英語のセリフ \"Dealer wins, always.\" のフランス語版です。</li></ul><strong>英語にすると:</strong><br>\"The dealer wins, always!\"<br>英語でも croupier という単語がそのまま使われます。always を最後に置いて「いつもね」と念を押しています。<br><br><strong>🧠豆知識:</strong><br>カジノには \"The house always wins.\"（胴元は必ず勝つ）という格言があり、それと重なるセリフです。",
+      "audioUrl": "/audio/ruby_vl98.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl99",
+      "quote": "Venge-moi, lentement.",
+      "translation": "私の仇（かたき）を取って、ゆっくりとね。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>venger は「仇を取る」。命令形のあとに moi（私の）をハイフンでつなぎます。</li><li>lentement は「ゆっくりと」。相手をじっくり苦しめて、という怖い一言です。</li></ul><strong>英語にすると:</strong><br>\"Avenge me, slowly.\"<br>avenge は「（人の）仇を討つ」。映画「アベンジャーズ（The Avengers）」の avenge です。",
+      "audioUrl": "/audio/ruby_vl99.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl100",
+      "quote": "Je suis le croupier, tu es la mise.",
+      "translation": "私がディーラーで、あなたは賭け金よ。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>mise は「賭け金」。相手を「取られる側」として見ています。</li></ul><strong>英語にすると:</strong><br>\"I'm the dealer, you're the stake.\"<br>stake は「賭け金」。at stake で「（賭けられて）危うくなっている」という意味になります。",
+      "audioUrl": "/audio/ruby_vl100.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl101",
+      "quote": "Ils ont touché la reine, quel culot !",
+      "translation": "女王に触れるなんて、なんて図々しいの！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>culot は「図々しさ」。quel culot ! で「なんて図々しい！」です。</li></ul><strong>英語にすると:</strong><br>\"They touched the queen, the nerve!\"<br>the nerve! は「よくもまあ！」とあきれる決まり文句です。nerve は「神経」のほかに「図太さ」の意味があります。",
+      "audioUrl": "/audio/ruby_vl101.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl102",
+      "quote": "Pique, trèfle, la fin.",
+      "translation": "スペード、クラブ、おしまい。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>トランプのマークを2つ並べて、最後に la fin（終わり）で締めています。</li></ul><strong>英語にすると:</strong><br>\"Spades, clubs, the end.\"<br>名詞を3つ並べるだけで、テンポよく勝負を終わらせています。",
+      "audioUrl": "/audio/ruby_vl102.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl103",
+      "quote": "Je m'éteins, mon roi.",
+      "translation": "私は消えていくわ、私の王。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>s'éteindre は「（火や明かりが）消える」。命が消えていくことのたとえです。</li></ul><strong>英語にすると:</strong><br>\"I'm fading, my king.\"<br>fade は「（色・光・音が）だんだん消える」。現在進行形で「消えつつある」という意味です。",
+      "audioUrl": "/audio/ruby_vl103.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl104",
+      "quote": "Jeu équitable, ou adieu.",
+      "translation": "正々堂々と勝負よ。さもなくば、さようなら。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>jeu équitable は「公正な勝負（フェアプレー）」です。</li></ul><strong>英語にすると:</strong><br>\"Fair play, or farewell.\"<br>～, or … で「～か、さもなくば…」。fair と farewell で f の音をそろえています。",
+      "audioUrl": "/audio/ruby_vl104.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl105",
+      "quote": "Oh, ça pique! J'adore.",
+      "translation": "あら、チクッとする！ たまらないわ。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>piquer は「刺す・チクチクする」。トランプのスペード（pique）と同じつづりで、言葉遊びになっています。</li></ul><strong>英語にすると:</strong><br>\"Oh, that stings! I love it.\"<br>sting は「（針などが）刺す、ヒリヒリする」。蜂（bee）が刺す時にも使います。",
+      "audioUrl": "/audio/ruby_vl105.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl106",
+      "quote": "Mmmh, t'es flou. Comme c'est gracieux.",
+      "translation": "んー、あなた、ぼやけてるわ。なんて優雅なの。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>flou は「ぼやけた」。倒した相手が消えていく様子です。t'es は tu es（あなたは～だ）の話し言葉です。</li></ul><strong>英語にすると:</strong><br>\"Mmm, you're blurry. How graceful.\"<br>How ＋形容詞で「なんて～なの」。graceful は「優雅な」で、grace（優雅さ）に -ful が付いた形です。",
+      "audioUrl": "/audio/ruby_vl106.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl107",
+      "quote": "Mon roi, leur problème.",
+      "translation": "私の王、あとは向こうの問題よ。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>leur は「彼らの」。勝負がどうなろうと「困るのは相手のほう」と余裕を見せる、登場のセリフです。</li></ul><strong>英語にすると:</strong><br>\"My king, their problem.\"<br>That's their problem.（それは向こうの問題だ）を短くした言い方です。",
+      "audioUrl": "/audio/ruby_vl107.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl108",
+      "quote": "Mmmh, dure, vraiment.",
+      "translation": "んー、なかなか手ごわいわね。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>dur は「硬い・厳しい」。ダメージを受けて、相手を少しだけ認めています。</li></ul><strong>英語にすると:</strong><br>\"Mmm, tough, really.\"<br>tough は「手ごわい・きつい」。tough は「タフ」と読み、gh を f の音で発音します。",
+      "audioUrl": "/audio/ruby_vl108.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl109",
+      "quote": "Trompé? Puni, parfait !",
+      "translation": "ズルした？ 罰を受けたわね、完璧！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>trompé は「だまされた」、puni は「罰せられた」。ズルをした相手にお仕置きをした、という意味です。</li></ul><strong>英語にすると:</strong><br>\"Deceived? Punished. Perfect!\"<br>deceived と punished は過去分詞で、「だまされた」「罰せられた」という受け身の意味です。",
+      "audioUrl": "/audio/ruby_vl109.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl110",
+      "quote": "Les roses ont des épines, moi aussi.",
+      "translation": "バラにはトゲがある。私にもね。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>épine は「トゲ」、moi aussi は「私も」です。</li></ul><strong>英語にすると:</strong><br>\"Roses have thorns, and so do I.\"<br>so do I で「私もそうだ」。前の文の動詞（have）を do で受けています。<br><br><strong>🧠豆知識:</strong><br>英語には \"Every rose has its thorn.\"（どのバラにもトゲがある）という言い回しがあります。",
+      "audioUrl": "/audio/ruby_vl110.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl111",
+      "quote": "Ils marquent, je récolte.",
+      "translation": "向こうが点を入れて、私が刈り取るの。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>marquer は「点を取る」、récolter は「収穫する」。相手の得点ごと奪い取る、という意味です。</li></ul><strong>英語にすると:</strong><br>\"They score, I reap.\"<br>reap は「刈り取る」。You reap what you sow.（まいた種は自分で刈り取る）ということわざの reap です。",
+      "audioUrl": "/audio/ruby_vl111.mp3",
+      "lang": "fr"
+    },
+    {
+      "id": "ruby_vl112",
+      "quote": "Passion, punition, poésie.",
+      "translation": "情熱、罰、そして詩。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>3つとも p で始まる言葉を並べた、語呂のいいセリフです。</li></ul><strong>英語にすると:</strong><br>\"Passion, punishment, poetry.\"<br>英語にしても3語とも p で始まります。同じ音で始まる言葉を並べるのを「頭韻（alliteration）」と言います。",
+      "audioUrl": "/audio/ruby_vl112.mp3",
+      "lang": "fr"
     }
   ]
 }

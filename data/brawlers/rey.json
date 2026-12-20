@@ -425,6 +425,182 @@
       "translation": "ロックオン。愛にな。",
       "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>lock on は「（目標に）照準を合わせる」。</li><li>敵を狙うことと、ルビーに夢中なことをかけた、少しキザなセリフです。</li></ul><strong>英文法:</strong><br>\"lock on to ～\" で「～に照準を合わせる」。カンマで区切って、to love を付け足しのように言っています。",
       "audioUrl": "/audio/rey_vl60.mp3"
+    },
+    {
+      "id": "rey_vl61",
+      "quote": "¡Jaque!",
+      "translation": "チェック！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>jaque はチェスの「王手（チェック）」です。攻撃の時の掛け声です。</li></ul><strong>英語にすると:</strong><br>\"Check!\"<br>チェスで王手をかける時の掛け声です。<br><br><strong>🧠豆知識:</strong><br>jaque も英語の check も、ペルシャ語の shāh（王）から来た言葉です。chess（チェス）という名前も同じ語源です。",
+      "audioUrl": "/audio/rey_vl61.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl62",
+      "quote": "¡Toma!",
+      "translation": "くらえ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>tomar は「取る」。命令形の ¡toma! は「ほら、受け取れ！」から「くらえ！」の意味で使われます。</li></ul><strong>英語にすると:</strong><br>\"Take that!\"<br>Take that! は攻撃する時の決まった言い方です。that は「この一撃」を指します。",
+      "audioUrl": "/audio/rey_vl62.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl63",
+      "quote": "¡Que me quiten lo bailao'!",
+      "translation": "楽しんだ分は、誰にも奪えないさ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>スペインの決まり文句です。lo bailao は lo bailado（踊ったこと）を話し言葉で縮めた形です。</li><li>「踊って楽しんだことは取り上げられない」＝負けても後悔はない、という意味で、やられた時のセリフです。</li></ul><strong>英語にすると:</strong><br>\"No one can take away the fun I've had!\"<br>take away は「取り上げる」。the fun I've had は「私が味わった楽しさ」で、I've had が後ろから fun を説明しています。",
+      "audioUrl": "/audio/rey_vl63.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl64",
+      "quote": "¡Tierra trágame!",
+      "translation": "穴があったら入りたい！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>直訳は「大地よ、俺を飲み込んでくれ」。恥ずかしい時に使うスペイン語の決まり文句です。</li></ul><strong>英語にすると:</strong><br>\"I wish the ground would swallow me up!\"<br>I wish ＋過去形 で「～ならいいのに」（実際とは違うことを願う形）。英語にも同じ発想の言い回しがあります。",
+      "audioUrl": "/audio/rey_vl64.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl65",
+      "quote": "¡Uh, se acabó!",
+      "translation": "うっ、終わった！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>acabarse は「終わる」。se acabó で「もう終わりだ」です。</li></ul><strong>英語にすると:</strong><br>\"Ugh, it's over!\"<br>over は形容詞で「終わった」。The game is over.（ゲーム終了）の over です。",
+      "audioUrl": "/audio/rey_vl65.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl66",
+      "quote": "¡El que parte y reparte, se lleva la mejor parte!",
+      "translation": "切り分ける役が、一番いいところを取るのさ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>スペインのことわざで、「分ける人が一番得をする」という意味です。</li><li>parte、reparte、parte と同じ音をくり返して、リズムよく言っています。リードしている場面のセリフです。</li></ul><strong>英語にすると:</strong><br>\"Whoever cuts the cake gets the best slice!\"<br>whoever は「～する人は誰でも」。whoever ～ の部分がまとめて主語になっています。",
+      "audioUrl": "/audio/rey_vl66.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl67",
+      "quote": "¡Sarna con gusto no pica!",
+      "translation": "好きでやってることなら、痛くもかゆくもない！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>直訳は「好きでかかった疥癬（かいせん）はかゆくない」。好きでする苦労はつらくない、ということわざです。</li><li>ダメージを受けても平気だと強がるセリフです。</li></ul><strong>英語にすると:</strong><br>\"If you enjoy it, it doesn't hurt!\"<br>If ～, … で「もし～なら…」。hurt は「痛む」という意味の動詞です。",
+      "audioUrl": "/audio/rey_vl67.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl68",
+      "quote": "¡Genio y figura, hasta la sepultura!",
+      "translation": "性分は、墓に入るまで変わらないさ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>ことわざで、直訳は「気性と姿は墓まで」。人の性格は一生変わらない、という意味です。</li><li>figura と sepultura で語尾の音をそろえています。やられた時のセリフです。</li></ul><strong>英語にすると:</strong><br>\"A leopard can't change its spots!\"<br>英語の似たことわざで、直訳は「ヒョウは自分の斑点を変えられない」。性格は変わらない、という意味です。",
+      "audioUrl": "/audio/rey_vl68.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl69",
+      "quote": "¡Jaque, y mate!",
+      "translation": "チェック、そしてメイト！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>jaque mate は「チェックメイト（詰み）」。間に y（そして）を入れて、ためを作っています。</li></ul><strong>英語にすると:</strong><br>\"Check, and mate!\"<br>checkmate の mate は、ペルシャ語で「王は動けない」という意味の言葉から来たと言われています。",
+      "audioUrl": "/audio/rey_vl69.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl70",
+      "quote": "¡Que me entierren con la reina!",
+      "translation": "俺を女王と一緒に埋めてくれ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>enterrar は「埋める・埋葬する」。que ＋動詞で「～してくれ」という願いを表します。</li><li>やられた時の、ルビーへの思いがにじむセリフです。</li></ul><strong>英語にすると:</strong><br>\"Bury me with the queen!\"<br>命令文の形ですが、ここでは「～してくれ」という願いです。bury は「ベリー」と読みます。",
+      "audioUrl": "/audio/rey_vl70.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl71",
+      "quote": "¡Por mi reina!",
+      "translation": "我が女王のために！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>reina は「女王」。英語のセリフ \"For Ruby!\"（ルビーのために！）と同じ気持ちのセリフです。</li></ul><strong>英語にすると:</strong><br>\"For my queen!\"<br>for は「～のために」。For the king!（王のために！）は物語でよく聞く掛け声です。",
+      "audioUrl": "/audio/rey_vl71.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl72",
+      "quote": "¡Aquí te pillo, aquí te mato!",
+      "translation": "見つけたら、その場で仕留める！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>直訳は「ここで捕まえて、ここで仕留める」。チャンスを逃さず、すぐ動くという決まり文句です。</li></ul><strong>英語にすると:</strong><br>\"Strike while the iron is hot!\"<br>英語の似たことわざで「鉄は熱いうちに打て」。while は「～している間に」です。",
+      "audioUrl": "/audio/rey_vl72.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl73",
+      "quote": "¡A por ellos, que son pocos y cobardes!",
+      "translation": "かかれ！ 敵は少ないし、臆病者だ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>スペインで、ふざけ半分に使われる突撃の掛け声です。cobarde は「臆病者」。</li></ul><strong>英語にすると:</strong><br>\"Get them, they're few and cowards!\"<br>few は「少ない（数）」。a few（少しある）と違い、few だけだと「少ししかない」という意味になります。",
+      "audioUrl": "/audio/rey_vl73.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl74",
+      "quote": "¡Que empiece la función!",
+      "translation": "ショーの始まりだ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>función は「上演・ショー」。登場の時のセリフです。</li></ul><strong>英語にすると:</strong><br>\"Let the show begin!\"<br>Let ＋人やもの＋動詞の原形 で「～させよう」。Let the games begin!（試合開始だ！）も同じ形です。",
+      "audioUrl": "/audio/rey_vl74.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl75",
+      "quote": "¡A Rey muerto, Rey puesto!",
+      "translation": "王が倒れても、すぐ次の王が立つ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>ことわざで、直訳は「死んだ王には、新しい王」。誰かがいなくなっても、すぐ代わりが現れるという意味です。</li><li>rey（王）は彼の名前 Rey と同じ単語。自分の名前が入ったことわざで、言葉遊びをしています。</li></ul><strong>英語にすると:</strong><br>\"The king is dead, long live the king!\"<br>英語にも同じ発想の決まり文句があります。long live ～ は「～万歳」です。",
+      "audioUrl": "/audio/rey_vl75.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl76",
+      "quote": "¡Fuego a discreción!",
+      "translation": "撃ちまくれ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>軍隊の号令で「各自の判断で撃て」という意味です。</li></ul><strong>英語にすると:</strong><br>\"Fire at will!\"<br>at will は「自由に・好きなように」。この will は「意志」という名詞です。",
+      "audioUrl": "/audio/rey_vl76.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl77",
+      "quote": "Tanto monta, monta tanto.",
+      "translation": "どちらも同じだけ偉いのさ。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>スペインの古い言い回しで、「どちらも同じ重さ」という意味です。</li><li>15世紀のイサベル女王とフェルナンド王が「二人は対等」という意味で使った言葉だと言われています。王と女王、つまりレイとルビーにかけたセリフです。</li></ul><strong>英語にすると:</strong><br>\"One is worth as much as the other.\"<br>as much as ～ で「～と同じだけ」。worth は「～の価値がある」です。",
+      "audioUrl": "/audio/rey_vl77.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl78",
+      "quote": "¡El que la hace, la paga!",
+      "translation": "やったことの報いは、受けてもらう！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>ことわざで、「悪いことをした者は、その代償を払う」という意味です。</li></ul><strong>英語にすると:</strong><br>\"You reap what you sow!\"<br>英語の似たことわざで「まいた種は自分で刈り取る」。what は「～すること・もの」です。",
+      "audioUrl": "/audio/rey_vl78.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl79",
+      "quote": "¡Se acabó lo que se daba!",
+      "translation": "お楽しみはここまでだ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>決まり文句で、直訳は「出していたものは終わり」。もうおしまい、という意味です。</li></ul><strong>英語にすると:</strong><br>\"The party's over!\"<br>party's は party is の短縮形。楽しい時間の終わりを告げる決まった言い方です。",
+      "audioUrl": "/audio/rey_vl79.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl80",
+      "quote": "¡Pieza tocada, pieza jugada!",
+      "translation": "触った駒は、動かしてもらうぜ！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>チェスのルール「触った駒は動かさなければならない」を言っています。</li></ul><strong>英語にすると:</strong><br>\"Touch-move!\"<br>英語ではこのルールを touch-move と呼びます。",
+      "audioUrl": "/audio/rey_vl80.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl81",
+      "quote": "A otra cosa, mariposa.",
+      "translation": "はい、次いってみよう！",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>直訳は「別のことへ、蝶々さん」。cosa と mariposa の語尾をそろえた、話題を変える時の軽い決まり文句です。</li></ul><strong>英語にすると:</strong><br>\"Moving on!\"<br>move on は「次に進む」。Let's move on.（次に行こう）のようにも使います。",
+      "audioUrl": "/audio/rey_vl81.mp3",
+      "lang": "es"
+    },
+    {
+      "id": "rey_vl82",
+      "quote": "Quien juega con fuego, se quema.",
+      "translation": "火遊びをする者は、やけどするのさ。",
+      "explanation": "<strong>このセリフのポイント:</strong><br><ul><li>ことわざで、危ないことに手を出すと痛い目にあう、という意味です。</li></ul><strong>英語にすると:</strong><br>\"If you play with fire, you get burned.\"<br>英語にも同じことわざがあります。get burned は「やけどする」で、get ＋過去分詞で「～される」の意味です。",
+      "audioUrl": "/audio/rey_vl82.mp3",
+      "lang": "es"
     }
   ]
 }

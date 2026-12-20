@@ -2119,6 +2119,8 @@
       }
       function filterForMode(pool, mode) {
         let filtered = pool.filter(item => !isInterjectionOnly(item.voiceline.quote));
+        // 英語クイズなので、英語以外のセリフ（lang が付いたもの）は出題しない
+        filtered = filtered.filter(item => !item.voiceline.lang || item.voiceline.lang === 'en');
         if (mode === 'translation_jp' || mode === 'translation_en') {
           filtered = filtered.filter(item => item.voiceline.translation && item.voiceline.translation.trim().length > 0);
         }
