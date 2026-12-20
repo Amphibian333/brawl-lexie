@@ -1246,6 +1246,10 @@
       }
       .rec-toggle-btn:hover,
       .rec-toggle-btn.active { border-color: var(--accent-primary); color: var(--accent-primary); }
+      /* スマホ幅では「🎤」だけにして、＋ボタンが2行目に落ちないようにする */
+      @media (max-width: 420px) {
+        .rec-toggle-label { display: none; }
+      }
 
       /* 録音比較：開いたときにセリフの下に出るパネル */
       .rec-panel {

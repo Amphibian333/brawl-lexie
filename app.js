@@ -1283,7 +1283,7 @@
 
       // セリフ行に置く「🎤 録音」ボタンのHTML
       function renderRecToggleButton(audioUrl) {
-        return `<button class="rec-toggle-btn" data-audio-src="${audioUrl}" title="自分の声を録音して聞き比べる">🎤 録音</button>`;
+        return `<button class="rec-toggle-btn" data-audio-src="${audioUrl}" title="自分の声を録音して聞き比べる" aria-label="録音して聞き比べる">🎤<span class="rec-toggle-label"> 録音</span></button>`;
       }
 
       // コンテナ内の「🎤 録音」ボタンを配線
