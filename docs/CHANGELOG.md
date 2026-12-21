@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-21 ホスティングを Vercel から Cloudflare Pages へ（fix/move-to-cloudflare、未公開）
+
+Vercel の Hobby プランの上限（fair use）を超えてチームごと停止され、本番が 402（DEPLOYMENT_DISABLED）になったため。オーナーの判断「クラウドフレアで行こう」（Vercel Pro には課金しない）。
+
+- 新しい本番URL（予定）: https://brawl-lexie.pages.dev/ 。Cloudflare 側で別の名前が割り当てられたら、`generate-pages.js` と `generate-ko-pages.js` の `SITE` を直して `node generate-pages.js` を回し直す
+- 書き換え: canonical・og:url・hreflang・構造化データ・サイトマップ（202 URL）・robots.txt の Sitemap 行を新URLに。`index.html`・`about.html`・2つの生成スクリプトの `SITE` を直し、全ページを再生成（中身の変更はURLだけ）
+- `_headers` を追加: `vercel.json` の headers と同じセキュリティヘッダー（マイクは自サイトだけ許可）を Cloudflare Pages でも返す
+- `vercel.json` は残す（Vercel の停止が解けたら、旧URLから新URLへの転送だけにする予定）
+- README の本番URL・ホスティングの記述を更新。CLAUDE.md の本番URLはオーナー確認後に直す
+- 旧URL（vercel.app）はしばらく開けないまま。TikTok のプロフィールのリンクと Search Console は新URLに差し替えが必要
+
 ## 2026-12-20 韓国語版 /ko/ 候補（feat/ko-pages、未公開）
 
 オーナーの判断「韓国語で始めて」（全キャラ、データは data/i18n/ko/ の別ファイル、日本語データには触らない）に対応。v3.14（feat/catchup-home-seo）の上に積んだ別ブランチ。
