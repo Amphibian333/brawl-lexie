@@ -1,0 +1,18 @@
+{
+  "voicelines": {
+    "sprout_vl1": "자연.",
+    "sprout_vl2": "작업 완료. 좋은 하루 되세요.",
+    "sprout_vl3": "장애물.",
+    "sprout_vl4": "비료 주는 중.",
+    "sprout_vl5": "도크로 복귀 중.",
+    "sprout_vl6": "심는 중.",
+    "sprout_vl7": "나무가 좋아요.",
+    "sprout_vl8": "오류.",
+    "sprout_vl9": "작업. 완료.",
+    "sprout_vl10": "프로그래밍 오류.",
+    "sprout_vl11": "꽃.",
+    "sprout_vl12": "안녕하세요.",
+    "sprout_vl13": "경로. 확보.",
+    "sprout_vl14": "임무 개시."
+  }
+}

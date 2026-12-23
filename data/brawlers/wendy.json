@@ -1,0 +1,325 @@
+{
+  "name": "ウェンディ",
+  "nameEn": "Wendy",
+  "rarity": "ultra-rare",
+  "role": "support",
+  "quote": "Good vibes only!",
+  "iconUrl": "/icons/wendy.png",
+  "voicelines": [
+    {
+      "id": "wendy_vl1",
+      "quote": "Windstock's online, and ready to rock!",
+      "translation": "ウィンドストック、起動完了。ロックする準備はできてるよ！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>Windstock は wind（風）と、1969年の伝説的な野外音楽フェス Woodstock（ウッドストック）をかけた名前です。</li><li>online は「稼働中」「オンラインになった」。機械やシステムが動き出したことを表します。</li></ul><strong>英文法:</strong><br>\"Windstock's\" は \"Windstock is\" の短縮形です。\"ready to + 動詞の原形\" で「～する準備ができている」となります。<br><br><strong>🧠豆知識:</strong><br>ウッドストックは、愛と平和を掲げたヒッピー文化の象徴とされるフェスです。ウェンディのセリフには、この時代の言葉がたくさん出てきます。",
+      "audioUrl": "/audio/wendy_vl1.mp3"
+    },
+    {
+      "id": "wendy_vl2",
+      "quote": "Manifesting winning? Na na na, I engineered it!",
+      "translation": "勝ちを引き寄せたって？ ちがうちがう、私が設計したの！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>manifest は「（願いを）引き寄せる」。強く願えば実現するという、SNS でよく見るスピリチュアルな言い方です。</li><li>ウェンディはそれを否定して、engineer（設計する、仕組む）と言い直しています。ヒッピー風でも、中身は理系のエンジニアです。</li></ul><strong>英文法:</strong><br>\"Na na na\" は \"No no no\" をくだけて言ったもの。engineer は名詞（技術者）だけでなく、動詞で「計画的に作り出す」という意味にもなります。",
+      "audioUrl": "/audio/wendy_vl2.mp3"
+    },
+    {
+      "id": "wendy_vl3",
+      "quote": "Bad karma vibes.",
+      "translation": "悪いカルマの気配がする。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>karma は「業（ごう）」。「良い行いには良い報い、悪い行いには悪い報い」という考え方です。</li><li>vibes は vibe（雰囲気、ノリ）の複数形で、ヒッピー文化から広まった言葉です。</li></ul><strong>英文法:</strong><br>名詞を3つ重ねて言い切っています。bad karma が vibes を説明する形です。",
+      "audioUrl": "/audio/wendy_vl3.mp3"
+    },
+    {
+      "id": "wendy_vl4",
+      "quote": "Good vibes only!",
+      "translation": "いいバイブスだけでいこう！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>\"Good vibes only.\" は「前向きな雰囲気だけで」という定番のフレーズで、Tシャツや SNS でもよく見かけます。</li><li>倒した相手を「悪いバイブス」として追い出した、とも取れます。</li></ul><strong>英文法:</strong><br>名詞 + only で「～だけ」。\"Members only\"（会員限定）と同じ形です。",
+      "audioUrl": "/audio/wendy_vl4.mp3"
+    },
+    {
+      "id": "wendy_vl5",
+      "quote": "This was just a bad trip.",
+      "translation": "今のは、ただの悪い体験だったわ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>bad trip は「嫌な旅」のほか、60年代の若者言葉で「最悪の体験」という意味もある言い方です。</li><li>やられたことを深刻に受け止めず、「ただの悪い体験」で流しています。</li></ul><strong>英文法:</strong><br>\"This was just ～\" の just は「ただの」「単なる」と意味を弱めています。",
+      "audioUrl": "/audio/wendy_vl5.mp3"
+    },
+    {
+      "id": "wendy_vl6",
+      "quote": "Borrow my breeze!",
+      "translation": "私の風、使って！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>breeze は「そよ風」。風力発電の装置を置くウェンディらしい言葉です。</li><li>必殺技で味方を守る装置を出すときのセリフで、「私の風を貸してあげる」という気前のよさが出ています。</li></ul><strong>英文法:</strong><br>borrow は「借りる」。\"Borrow my ～\" は相手に向けた命令文なので、「私の～を借りて」→「使って」という意味になります。",
+      "audioUrl": "/audio/wendy_vl6.mp3"
+    },
+    {
+      "id": "wendy_vl7",
+      "quote": "Solar flower power vibe check.",
+      "translation": "太陽と花のパワーで、バイブスチェック。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>flower power は60年代のヒッピーが掲げた「花の力（愛と平和）」というスローガンです。</li><li>vibe check は「ノリの確認」という最近の若者言葉。古い言葉と新しい言葉を混ぜるのがウェンディらしさです。</li></ul><strong>英文法:</strong><br>名詞を4つ重ねた形です。英語では名詞を前に置いて、後ろの名詞を次々に説明できます。",
+      "audioUrl": "/audio/wendy_vl7.mp3"
+    },
+    {
+      "id": "wendy_vl8",
+      "quote": "Low-key feeling groovy.",
+      "translation": "ちょっと、いい感じかも。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>low-key は「控えめに」「ひそかに」という若者言葉。\"I low-key like it.\"（実はちょっと好き）のように使います。</li><li>groovy は60年代の「イカしてる」「ノリがいい」。新旧のスラングを組み合わせています。</li></ul><strong>英文法:</strong><br>\"Low-key feeling groovy.\" は \"I'm low-key feeling groovy.\" の主語と be動詞を省いた形です。<br><br><strong>🧠豆知識:</strong><br>\"Feelin' Groovy\" は、サイモン＆ガーファンクルの1966年の曲「59番街橋の歌」の副題としても知られる言い回しです。",
+      "audioUrl": "/audio/wendy_vl8.mp3"
+    },
+    {
+      "id": "wendy_vl9",
+      "quote": "Not groovy!",
+      "translation": "イケてない！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>groovy（イカしてる）を not で打ち消して、痛みへの不満を表しています。</li><li>別のセリフ「Low-key feeling groovy.」と対になる言い方です。</li></ul><strong>英文法:</strong><br>形容詞の前に Not を置くだけで「～じゃない」と短く言えます。",
+      "audioUrl": "/audio/wendy_vl9.mp3"
+    },
+    {
+      "id": "wendy_vl10",
+      "quote": "Flower child goes full send.",
+      "translation": "フラワーチャイルド、全力でいくよ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>flower child は「ヒッピー」の別名。花を身につけて平和を訴えた若者たちのことです。</li><li>full send は「全力でやる」「ためらわずに突っ込む」という最近のスラングです。</li></ul><strong>英文法:</strong><br>\"goes\" は三人称単数の現在形。自分のことを flower child と三人称で呼んでいます。",
+      "audioUrl": "/audio/wendy_vl10.mp3"
+    },
+    {
+      "id": "wendy_vl11",
+      "quote": "It's the cycle of life.",
+      "translation": "これも命の循環よ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>やられた自分を、自然の中で命がめぐることにたとえて受け入れています。</li><li>cycle は「循環」「周期」。自転車の bicycle（2つの輪）にも入っている言葉です。</li></ul><strong>英文法:</strong><br>\"It's the ～\" で「それは～だ」と言い切る形です。the cycle of life で「命の循環」というひとつの考え方を指しています。",
+      "audioUrl": "/audio/wendy_vl11.mp3"
+    },
+    {
+      "id": "wendy_vl12",
+      "quote": "Join the shield train!",
+      "translation": "シールドの列車に乗って！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>\"Join the ～ train\" は「～の流れに乗ろう」という言い方で、hype train（盛り上がりの流れ）などと使います。</li><li>必殺技で味方を守るシールドの装置を出すときに、仲間を呼び込むセリフです。</li></ul><strong>英文法:</strong><br>動詞の原形で始まる命令文です。join は「加わる」で、後ろに直接名詞を置きます（join の後に in は要りません）。",
+      "audioUrl": "/audio/wendy_vl12.mp3"
+    },
+    {
+      "id": "wendy_vl13",
+      "quote": "Groovy boots and solid roots!",
+      "translation": "イカしたブーツに、しっかりした根っこ！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>boots と roots で韻を踏んでいます。</li><li>roots は「植物の根」のほかに「ルーツ（自分の原点）」という意味もあり、自然派のウェンディらしい言葉です。</li></ul><strong>英文法:</strong><br>形容詞 + 名詞を and でつないだ、スローガンのような形です。",
+      "audioUrl": "/audio/wendy_vl13.mp3"
+    },
+    {
+      "id": "wendy_vl14",
+      "quote": "Taking the wind-powered W.",
+      "translation": "風の力で、勝ちをいただき。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>W は win（勝ち）の頭文字で、ゲームでよく使うスラングです。負けは L（loss）と言います。</li><li>wind-powered は「風力の」。再生可能エネルギーを推すウェンディの決まり文句です。</li></ul><strong>英文法:</strong><br>\"take the W\" で「勝ちを取る」。名詞の前に -powered をつけると「～を動力にした」という形容詞になります（solar-powered = 太陽光で動く）。",
+      "audioUrl": "/audio/wendy_vl14.mp3"
+    },
+    {
+      "id": "wendy_vl15",
+      "quote": "Negative energy detected!",
+      "translation": "負のエネルギーを検知！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>negative energy は「悪い気」「ネガティブな雰囲気」。スピリチュアルな言い方と、機械の警報のような言い方を合わせています。</li><li>攻撃されたことを「マイナスのエネルギーが来た」と表しています。</li></ul><strong>英文法:</strong><br>\"detected\" は過去分詞で、\"Negative energy is detected.\" を短くしたものです。警告表示のような言い方です。",
+      "audioUrl": "/audio/wendy_vl15.mp3"
+    },
+    {
+      "id": "wendy_vl16",
+      "quote": "NPC energy emission, net zero.",
+      "translation": "NPC っぽいオーラの排出量、実質ゼロ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>NPC energy は、ゲームの NPC（プレイヤーが操作しないキャラ）のように主体性がない人を指すスラングです。</li><li>emission（排出）や net zero（実質ゼロ）は、温室効果ガスの話で使う言葉です。倒した相手を「排出ゼロにした」と環境用語で言っています。</li></ul><strong>英文法:</strong><br>名詞を重ねて報告書の見出しのように言い、カンマのあとに結果を置いています。",
+      "audioUrl": "/audio/wendy_vl16.mp3"
+    },
+    {
+      "id": "wendy_vl17",
+      "quote": "Wow, look at all those colors!",
+      "translation": "わあ、見て、こんなにたくさんの色！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>やられた瞬間に、目の前がカラフルに見えている様子です。60年代のサイケデリックな雰囲気を思わせます。</li><li>all those colors で「あの色の数々」。those が目の前に広がる色を指しています。</li></ul><strong>英文法:</strong><br>\"look at ～\" で「～を見て」。\"all those + 名詞の複数形\" は驚きや感動を込めるときによく使います。",
+      "audioUrl": "/audio/wendy_vl17.mp3"
+    },
+    {
+      "id": "wendy_vl18",
+      "quote": "Catch my flow!",
+      "translation": "私の流れに乗って！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>flow は「流れ」。ラップでは歌い回しのリズムを指し、「ノリ」に近い意味でも使います。</li><li>風を送るウェンディが、自分の風の流れに乗ってと呼びかけています。</li></ul><strong>英文法:</strong><br>\"catch\" は「捕まえる」のほか、「（流れ・波などに）乗る」という意味もあります（catch a wave = 波に乗る）。",
+      "audioUrl": "/audio/wendy_vl18.mp3"
+    },
+    {
+      "id": "wendy_vl19",
+      "quote": "Powered by renewable energy.",
+      "translation": "再生可能エネルギーで動いてます。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>renewable energy は太陽光や風力などの「再生可能エネルギー」。</li><li>製品の表示のような言い方で、自分を環境にやさしい機械のように紹介しています。</li></ul><strong>英文法:</strong><br>\"powered by ～\" は受動態の過去分詞で「～によって動く」。\"I'm powered by ～\" の主語と be動詞を省いた形です。",
+      "audioUrl": "/audio/wendy_vl19.mp3"
+    },
+    {
+      "id": "wendy_vl20",
+      "quote": "Representing the renewable revolution.",
+      "translation": "再エネ革命を代表してるよ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>represent は「代表する」。スポーツやラップでは「地元や仲間を背負って戦う」という意味でよく使われます。</li><li>renewable と revolution で r の頭韻です。</li></ul><strong>英文法:</strong><br>\"Representing ～\" は \"I'm representing ～\" の省略で、今まさにしていることを表す進行形です。",
+      "audioUrl": "/audio/wendy_vl20.mp3"
+    },
+    {
+      "id": "wendy_vl21",
+      "quote": "Felt that in my chakras.",
+      "translation": "チャクラに響いたわ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>chakra（チャクラ）は、ヨガで体の中にあるとされるエネルギーの中心のこと。サンスクリット語から来た言葉です。</li><li>痛みを「チャクラに響いた」と、ヨガやスピリチュアルの言葉で言っています。</li></ul><strong>英文法:</strong><br>\"Felt that\" は \"I felt that\" の主語を省いた形です。\"feel ～ in ...\" で「…に～を感じる」となります。",
+      "audioUrl": "/audio/wendy_vl21.mp3"
+    },
+    {
+      "id": "wendy_vl22",
+      "quote": "Easy breezy.",
+      "translation": "楽勝、楽勝。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>easy breezy は「すごく簡単」という、韻を踏んだ決まった言い方です。</li><li>breezy は breeze（そよ風）の形容詞でもあり、風を操るウェンディにぴったりです。</li></ul><strong>英文法:</strong><br>韻を踏む言葉を2つ重ねる形は英語によくあります（okey-dokey、easy-peasy など）。",
+      "audioUrl": "/audio/wendy_vl22.mp3"
+    },
+    {
+      "id": "wendy_vl23",
+      "quote": "Peace out, besties!",
+      "translation": "じゃあね、みんな！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>peace out は「じゃあね」という軽い別れのあいさつで、ピースサインを出しながら言うイメージです。</li><li>besties は best friends（親友）を縮めた言い方。敵も味方も besties と呼ぶ、ウェンディの人なつっこさが出ています。</li></ul><strong>英文法:</strong><br>動詞 + out の形で「～して去る」を表しています。besties は呼びかけで、文の最後に置かれています。",
+      "audioUrl": "/audio/wendy_vl23.mp3"
+    },
+    {
+      "id": "wendy_vl24",
+      "quote": "Bubble up, besties!",
+      "translation": "みんな、バリアに入って！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>bubble は「泡」。ここではシールドの丸いバリアを指しています。</li><li>別のセリフ「Peace out, besties!」と同じく、仲間を besties と呼んでいます。</li></ul><strong>英文法:</strong><br>\"Bubble up\" は bubble を動詞にした言い方で、「泡に包まれて」という呼びかけになっています。",
+      "audioUrl": "/audio/wendy_vl24.mp3"
+    },
+    {
+      "id": "wendy_vl25",
+      "quote": "Ready to grow, glow, and put on a show, baby.",
+      "translation": "育って、輝いて、ショーを見せる準備はできてるわ、ベイビー。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>grow、glow、show で韻を踏んでいます。</li><li>put on a show は「ショーを見せる」「派手に見せつける」。</li></ul><strong>英文法:</strong><br>\"Ready to A, B, and C\" で「A、B、C をする準備ができている」。3つの動詞を並べてリズムを作っています。",
+      "audioUrl": "/audio/wendy_vl25.mp3"
+    },
+    {
+      "id": "wendy_vl26",
+      "quote": "Take that, big nanotech.",
+      "translation": "思い知った？ ナノテクの巨大企業さん。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>\"Take that!\" は相手に一撃を加えたときの「どうだ！」「思い知ったか！」です。</li><li>big nanotech は、巨大IT企業を Big Tech、巨大石油企業を Big Oil と呼ぶ言い方をまねたものです。ナノテクノロジーで力を持つ企業を、ウェンディは敵視しています。</li></ul><strong>英文法:</strong><br>\"big + 業界名\" で「その業界を牛耳る大企業群」という批判的な言い方になります。",
+      "audioUrl": "/audio/wendy_vl26.mp3"
+    },
+    {
+      "id": "wendy_vl27",
+      "quote": "Stress test passed, eugh, barely.",
+      "translation": "耐久テスト合格……うえっ、ギリギリね。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>stress test は機械や製品に負荷をかけて壊れないか調べる「耐久試験」。エンジニアらしい言い方です。</li><li>barely は「かろうじて」「ギリギリで」。</li></ul><strong>英文法:</strong><br>\"Stress test passed\" は \"The stress test was passed\" を短くしたものです。\"eugh\" は嫌なものを感じたときの声です。",
+      "audioUrl": "/audio/wendy_vl27.mp3"
+    },
+    {
+      "id": "wendy_vl28",
+      "quote": "Your aura needed a reboot.",
+      "translation": "あなたのオーラ、再起動が必要だったのよ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>aura は「オーラ」「雰囲気」、reboot は「（コンピューターの）再起動」。スピリチュアルな言葉と IT の言葉を混ぜています。</li><li>倒した相手に「リセットしてあげた」と言っているセリフです。</li></ul><strong>英文法:</strong><br>\"needed\" は過去形。「（倒される前の）あなたのオーラには再起動が必要だった」と、過去を振り返る言い方です。",
+      "audioUrl": "/audio/wendy_vl28.mp3"
+    },
+    {
+      "id": "wendy_vl29",
+      "quote": "Entering the fourth dimension.",
+      "translation": "四次元に突入するわ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>やられて消えていく様子を、別の次元へ行くことにたとえています。</li><li>dimension は「次元」。the fourth dimension（四次元）は、時間を4つ目の次元とする考え方でも使われます。</li></ul><strong>英文法:</strong><br>\"Entering ～\" は \"I'm entering ～\" の省略です。序数（fourth）の前には the がつきます。",
+      "audioUrl": "/audio/wendy_vl29.mp3"
+    },
+    {
+      "id": "wendy_vl30",
+      "quote": "Dome sweet dome!",
+      "translation": "ドーム・スイート・ドーム！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>「わが家が一番」という意味の \"Home sweet home.\" の home を dome に替えています。</li><li>必殺技で張るドーム型のシールドを、居心地のいいわが家にたとえています。</li></ul><strong>英文法:</strong><br>\"Home sweet home\" は語順が特殊な決まり文句です。形容詞 sweet が名詞の後ろに来ています。",
+      "audioUrl": "/audio/wendy_vl30.mp3"
+    },
+    {
+      "id": "wendy_vl31",
+      "quote": "It's the age of Aquarius, baby.",
+      "translation": "水瓶座の時代よ、ベイビー。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>the age of Aquarius（水瓶座の時代）は、占星術で「愛と平和と自由の新しい時代」とされたもので、60年代のヒッピー文化の合言葉でした。</li><li>開始時のセリフとして、「新しい時代の始まり」を宣言しています。</li></ul><strong>英文法:</strong><br>\"It's the age of ～\" で「～の時代だ」。age は「年齢」のほかに「時代」という意味もあります。<br><br><strong>🧠豆知識:</strong><br>ミュージカル『ヘアー』の曲「アクエリアス」で広く知られるようになった言葉です。",
+      "audioUrl": "/audio/wendy_vl31.mp3"
+    },
+    {
+      "id": "wendy_vl32",
+      "quote": "Zero emission, infinite ambition!",
+      "translation": "排出はゼロ、野望は無限！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>emission（排出）と ambition（野望）で韻を踏んでいます。</li><li>環境への負担は最小限、でも勝ちたい気持ちは最大限、というウェンディの決意です。</li></ul><strong>英文法:</strong><br>形容詞 + 名詞のペアを2つ並べて、対句にしています。",
+      "audioUrl": "/audio/wendy_vl32.mp3"
+    },
+    {
+      "id": "wendy_vl33",
+      "quote": "Nama, stay away!",
+      "translation": "ナマ、ステイ・アウェイ！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>ヨガのあいさつ「ナマステ（Namaste）」の後半を、stay away（近づかないで）に替えたダジャレです。</li><li>攻撃してくる相手に、ヨガ風のあいさつで「寄らないで」と言っています。</li></ul><strong>英文法:</strong><br>\"stay away\" は「離れていて」「近づかないで」という命令文です。away が「離れて」という方向を表しています。",
+      "audioUrl": "/audio/wendy_vl33.mp3"
+    },
+    {
+      "id": "wendy_vl34",
+      "quote": "Reducing the carbon footprint.",
+      "translation": "二酸化炭素の排出量を削減中。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>carbon footprint は、人や製品がどれだけ二酸化炭素を出しているかを表す言葉です。</li><li>倒した相手を「排出量を減らした」と環境用語で言う、ブラックユーモアです。</li></ul><strong>英文法:</strong><br>\"Reducing ～\" は \"I'm reducing ～\" の省略で、進行形です。",
+      "audioUrl": "/audio/wendy_vl34.mp3"
+    },
+    {
+      "id": "wendy_vl35",
+      "quote": "I quit Evil Tech to do this?",
+      "translation": "こんなことをするために、Evil Tech を辞めたっていうの？",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>セリフから、ウェンディはもともと Evil Tech（直訳すると「悪のテクノロジー」）という名前の組織にいたことがうかがえます。</li><li>やられたときに「転職して損した？」とぼやいている、少し笑えるセリフです。</li></ul><strong>英文法:</strong><br>\"quit\" は過去形も過去分詞も quit のまま。\"to do this\" は目的を表す不定詞で「これをするために」です。",
+      "audioUrl": "/audio/wendy_vl35.mp3"
+    },
+    {
+      "id": "wendy_vl36",
+      "quote": "Windstock systems, online!",
+      "translation": "ウィンドストック・システム、起動！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>開始時のセリフ「Windstock's online, and ready to rock!」と同じく、システム名を名乗って起動を告げています。</li><li>systems と複数にすることで、大がかりな装置を動かしているような響きになります。</li></ul><strong>英文法:</strong><br>\"online\" はここでは形容詞で「稼働中の」。be動詞を省いて、アナウンスのように短く言っています。",
+      "audioUrl": "/audio/wendy_vl36.mp3"
+    },
+    {
+      "id": "wendy_vl37",
+      "quote": "Green energy, only. Leave your nanotech at the door.",
+      "translation": "グリーンエネルギー限定。ナノテクは入口に置いてきて。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>green energy は環境にやさしいエネルギーのこと。only を後ろに置いて「～のみ」と店の張り紙のように言っています。</li><li>\"leave ～ at the door\" は「～を持ち込まない」という決まった言い方で、「悪い気分は入口に置いていけ」のようにも使います。</li></ul><strong>英文法:</strong><br>\"Leave\" で始まる命令文です。at the door で「入口で」と場所を表しています。",
+      "audioUrl": "/audio/wendy_vl37.mp3"
+    },
+    {
+      "id": "wendy_vl38",
+      "quote": "Number one, with a clean conscience.",
+      "translation": "1位よ。しかも、やましいところはひとつもなし。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>clean conscience は「やましくない心」「良心に恥じない」。</li><li>clean energy（クリーンエネルギー）とかけて、勝ち方もクリーンだと言っています。</li></ul><strong>英文法:</strong><br>\"with + 名詞\" で「～を持って」「～の状態で」と、付け足しの説明をしています。",
+      "audioUrl": "/audio/wendy_vl38.mp3"
+    },
+    {
+      "id": "wendy_vl39",
+      "quote": "Got to trim the weeds.",
+      "translation": "雑草は刈らないとね。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>trim は「（形を整えるように）刈る」、weeds は「雑草」。</li><li>倒した相手を雑草にたとえた、自然派らしくも少し怖い言い方です。</li></ul><strong>英文法:</strong><br>\"Got to\" は \"I've got to\" の省略で、have to と同じく「～しなければならない」。口語では gotta とも言います。",
+      "audioUrl": "/audio/wendy_vl39.mp3"
+    },
+    {
+      "id": "wendy_vl40",
+      "quote": "That was so not organic.",
+      "translation": "今のは全然オーガニックじゃなかったわ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>organic は「有機の」「自然な」。不自然でひどい攻撃だった、と文句を言っています。</li><li>\"so not ～\" は「まったく～じゃない」という口語の強調です。</li></ul><strong>英文法:</strong><br>本来は \"not so organic\"（それほど自然じゃない）ですが、\"so not organic\" と語順を変えると「全然自然じゃない」と意味が強くなります。",
+      "audioUrl": "/audio/wendy_vl40.mp3"
+    },
+    {
+      "id": "wendy_vl41",
+      "quote": "Community shield, online!",
+      "translation": "コミュニティ・シールド、起動！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>community は「地域社会」「共同体」。community garden（地域の共同菜園）のように、みんなで分け合うものに使います。</li><li>味方みんなを守るシールドを、地域のための施設のように呼んでいます。</li></ul><strong>英文法:</strong><br>be動詞を省いて、システムのアナウンスのように言っています。",
+      "audioUrl": "/audio/wendy_vl41.mp3"
+    },
+    {
+      "id": "wendy_vl42",
+      "quote": "So far ahead, left my ego behind.",
+      "translation": "先に行きすぎて、エゴを置いてきちゃった。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>ego は「自我」「うぬぼれ」。リードしていても威張らない、と言っています。</li><li>「先に進みすぎて何かを置き去りにした」という言い方を、ego に当てはめたジョークです。</li></ul><strong>英文法:</strong><br>\"leave ～ behind\" で「～を置き去りにする」。\"left my ego behind\" は \"I left my ego behind\" の主語を省いた形です。",
+      "audioUrl": "/audio/wendy_vl42.mp3"
+    },
+    {
+      "id": "wendy_vl43",
+      "quote": "You were destined to be fossil fuel.",
+      "translation": "あなたは化石燃料になる運命だったのよ。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>fossil fuel（化石燃料）は石油や石炭のこと。大昔の生き物が変化してできたものです。</li><li>倒した相手を「化石」扱いする、環境派ならではのきつい皮肉です。</li></ul><strong>英文法:</strong><br>\"be destined to + 動詞の原形\" で「～する運命にある」。destiny（運命）の形容詞形です。",
+      "audioUrl": "/audio/wendy_vl43.mp3"
+    },
+    {
+      "id": "wendy_vl44",
+      "quote": "Generating good vibrations!",
+      "translation": "いいバイブレーション、発電中！",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>generate は「生み出す」「発電する」。風力発電の装置を出すウェンディらしい動詞です。</li><li>vibrations は「振動」。good vibes（いい雰囲気）の元になった言葉でもあります。</li></ul><strong>英文法:</strong><br>\"Generating ～\" は \"I'm generating ～\" の省略です。<br><br><strong>🧠豆知識:</strong><br>\"Good Vibrations\" は、アメリカのバンド、ザ・ビーチ・ボーイズの1966年のヒット曲の題名でもあります。",
+      "audioUrl": "/audio/wendy_vl44.mp3"
+    },
+    {
+      "id": "wendy_vl45",
+      "quote": "Windstock access, revoked.",
+      "translation": "ウィンドストックへのアクセス権、剥奪。",
+      "explanation": "<strong>この英文でのポイント:</strong><br><ul><li>revoke は「（権利や許可を）取り消す」。システムの管理者のような言い方です。</li><li>倒した相手を、自分のフェス（Windstock）から締め出したという意味になります。</li></ul><strong>英文法:</strong><br>\"access, revoked\" は \"Your access is revoked.\" を短くしたもので、受動態の過去分詞だけが残っています。",
+      "audioUrl": "/audio/wendy_vl45.mp3"
+    }
+  ]
+}
