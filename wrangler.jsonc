@@ -1,0 +1,17 @@
+// Cloudflare Workers（静的アセットだけのサイト）の設定。
+// Workers Builds が main への push ごとに `npx wrangler deploy` でこの設定のまま公開する。
+// 公開しないファイルは .assetsignore に書く。
+{
+  "name": "brawl-lexie",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": ".",
+    // /brawler/rico/ → brawler/rico/index.html、/about.html → /about に寄せる（既定の動き）
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  // ブランチごとのプレビュー（npx wrangler preview）に必要。中身は空でよい
+  "previews": {}
+}

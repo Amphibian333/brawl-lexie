@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://brawl-lexie.vercel.app/sitemap.xml
+Sitemap: https://brawl-lexie.lexievoice.workers.dev/sitemap.xml

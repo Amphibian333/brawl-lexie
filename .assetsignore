@@ -1,0 +1,20 @@
+# Cloudflare にアップロードしない（＝サイトとして公開しない）ファイル。書き方は .gitignore と同じ
+# Git・ビルド・ホスティングの設定
+.git
+.gitignore
+.gitattributes
+.assetsignore
+.wrangler
+node_modules
+wrangler.jsonc
+package.json
+package-lock.json
+bun.lock
+bun.lockb
+vercel.json
+# 開発用のメモ・スクリプト（サイトからは読まない）
+*.md
+docs/
+tmp/
+generate-pages.js
+generate-ko-pages.js

@@ -3,3 +3,4 @@ Claude outputs/
 node_modules/
 *.bak
 tmp/
+.wrangler/
