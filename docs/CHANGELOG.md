@@ -4,8 +4,8 @@
 
 Vercel の Hobby プランの上限（fair use）を超えてチームごと停止され、本番が 402（DEPLOYMENT_DISABLED）になったため。オーナーの判断「クラウドフレアで行こう」（Vercel Pro には課金しない）。2026-12-23 にオーナーが Cloudflare（Google ログインのアカウント）で Worker「brawl-lexie」を作り、GitHub の main とつないだ（Workers Builds。静的ファイルへのリクエストは無料・無制限）。
 
-- 新しい本番URL: https://brawl-lexie.lexievoice.workers.dev/ （`lexievoice` はアカウントの workers.dev サブドメイン。最初に自動で付いた名前にオーナーの名前の一部が入っていたため、2026-12-23 にオーナーが変更。独自ドメインに変えるときは `generate-pages.js` と `generate-ko-pages.js` の `SITE` を直して `node generate-pages.js`）
-- `wrangler.jsonc` を追加: Worker 名・静的アセットのフォルダ（リポジトリ直下）・`html_handling: auto-trailing-slash` を固定。これが無いと毎回のビルドで wrangler が設定を自動生成していた
+- 新しい本番URL: https://brawl-lexie.lexievoice.workers.dev/ （`lexievoice` はアカウントの workers.dev サブドメイン。2026-12-23 にオーナーが設定。独自ドメインに変えるときは `generate-pages.js` と `generate-ko-pages.js` の `SITE` を直して `node generate-pages.js`）
+- `wrangler.jsonc` を追加: Worker 名・静的アセットのフォルダ（リポジトリ直下）・`html_handling: auto-trailing-slash`・ブランチプレビュー用の `previews`（空でも必須）を固定。これが無いと毎回のビルドで wrangler が設定を自動生成していた
 - `.assetsignore` を追加: CLAUDE.md・README などの .md、docs/、tmp/、生成スクリプト、package.json、各種設定ファイルをサイトとして公開しない（Vercel では公開されていた）
 - `_headers` を追加: `vercel.json` の headers と同じセキュリティヘッダー（マイクは自サイトだけ許可）。このファイル自体は公開されない
 - 書き換え: canonical・og:url・hreflang・構造化データ・サイトマップ（202 URL）・robots.txt の Sitemap 行を新URLに。Cloudflare では `/about.html` が `/about` に 307 で転送されるため、about の canonical とサイトマップの about / privacy は拡張子なしに（リンクは `.html` のままでも転送で開ける）
