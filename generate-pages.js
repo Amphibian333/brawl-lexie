@@ -10,7 +10,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const SITE = "https://brawl-lexie.pages.dev";
+const SITE = "https://brawl-lexie.osa-dde.workers.dev";
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, "data", "brawlers");
 const OUT_DIR = path.join(ROOT, "brawler");
@@ -421,8 +421,8 @@ const urls = [
   ...listed
     .filter((b) => koReady.has(b.id))
     .map((b) => ({ loc: `${SITE}/ko/brawler/${b.id}/`, priority: "0.6", changefreq: "weekly" })),
-  { loc: `${SITE}/about.html`, priority: "0.5", changefreq: "monthly" },
-  { loc: `${SITE}/privacy.html`, priority: "0.3", changefreq: "yearly" },
+  { loc: `${SITE}/about`, priority: "0.5", changefreq: "monthly" },
+  { loc: `${SITE}/privacy`, priority: "0.3", changefreq: "yearly" },
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

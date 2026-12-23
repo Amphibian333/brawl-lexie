@@ -2,7 +2,7 @@
 
 > **あのキャラ、何て言ってるの？**　音声再生＆和訳で、ブロスタ英語をもっと楽しく。
 
-[![サイトを開く](https://img.shields.io/badge/▶%20Live%20Demo-brawl--lexie.pages.dev-00d1ff?style=for-the-badge)](https://brawl-lexie.pages.dev/)
+[![サイトを開く](https://img.shields.io/badge/▶%20Live%20Demo-brawl--lexie.osa--dde.workers.dev-00d1ff?style=for-the-badge)](https://brawl-lexie.osa-dde.workers.dev/)
 
 ---
 
@@ -12,7 +12,7 @@
 
 「あのキャラクターが試合中に何を喋っているのか知りたい」というブロスタプレイヤーの疑問を、音声付きで解決します。
 
-- 🌐 本番URL: **https://brawl-lexie.pages.dev/**
+- 🌐 本番URL: **https://brawl-lexie.osa-dde.workers.dev/**
 - 👤 制作: [Amphibian333](https://github.com/Amphibian333)（あんふぃ）
 - 📱 TikTok: [@bion329](https://www.tiktok.com/@bion329)
 
@@ -50,7 +50,7 @@
 ```
 HTML / CSS / Vanilla JavaScript
 ├── フレームワーク : なし（ゼロ依存）
-├── ホスティング  : Cloudflare Pages（mainブランチへのmergeで自動デプロイ。2026-12 に Vercel から移行）
+├── ホスティング  : Cloudflare Workers の静的アセット（mainブランチへのmergeで自動デプロイ。2026-12 に Vercel から移行。設定は wrangler.jsonc）
 ├── データ        : brawlers.js（91キャラの全セリフデータ）
 ├── 分析          : Google Analytics 4
 └── ビルドツール  : なし（index.htmlをそのままブラウザで開ける）
@@ -80,13 +80,13 @@ start index.html         # Windows
 このリポジトリは **main / develop / feature** の3層ブランチ構成で運用しています。
 
 ```
-main          ← 本番。merge = Cloudflare Pages 即デプロイ
+main          ← 本番。merge = Cloudflare 即デプロイ
  └─ develop   ← 統合ブランチ
      └─ feat/xxx, fix/xxx, docs/xxx ...  ← 作業ブランチ
 ```
 
 1. `develop` からフィーチャーブランチを切る
-2. 実装 → push → **Cloudflare Pages のプレビューURL** で動作確認
+2. 実装 → push → **Cloudflare のプレビューURL**（GitHub の PR / コミットのチェック欄に出る） で動作確認
 3. `develop` に向けて PR を作成、レビュー後 merge
 4. 機能が一定量貯まったら `develop → main` の大型 PR でリリース
 
@@ -115,8 +115,8 @@ main          ← 本番。merge = Cloudflare Pages 即デプロイ
 
 **Lexie** is a fan-made web app for Brawl Stars players who want to understand what their favorite characters are saying. It features audio playback of all 91 characters' voice lines with Japanese translations, grammar notes, and study tools like a memorization mode and playback speed control.
 
-- 🌐 **Live Demo**: https://brawl-lexie.pages.dev/
+- 🌐 **Live Demo**: https://brawl-lexie.osa-dde.workers.dev/
 - 🛠 **Stack**: Vanilla HTML/CSS/JS — no frameworks, no build step
-- 🚀 **Hosting**: Cloudflare Pages (auto-deploy from `main` branch)
+- 🚀 **Hosting**: Cloudflare Workers static assets (auto-deploy from `main` branch)
 
 > This is an unofficial fan project and is not affiliated with or endorsed by Supercell.

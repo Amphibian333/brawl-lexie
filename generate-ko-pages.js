@@ -9,7 +9,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const SITE = "https://brawl-lexie.pages.dev";
+const SITE = "https://brawl-lexie.osa-dde.workers.dev";
 const ROOT = __dirname;
 const DATA_DIR = path.join(ROOT, "data", "brawlers");
 const KO_DIR = path.join(ROOT, "data", "i18n", "ko");

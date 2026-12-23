@@ -1,4 +1,4 @@
-# Cloudflare Pages 用のレスポンスヘッダー（vercel.json の headers と同じ内容）
+# Cloudflare（Workers の静的アセット）用のレスポンスヘッダー（vercel.json の headers と同じ内容）
 # マイクは自サイトだけ許可（録音・発音チェックに必要）
 /*
   X-Content-Type-Options: nosniff
