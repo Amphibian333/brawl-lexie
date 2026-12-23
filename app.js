@@ -712,7 +712,7 @@
           };
         });
 
-        // 🎤 録音して聞き比べ
+        // 🎤 録音
         bindRecToggleButtons(document.getElementById('deck-voiceline-container'));
 
         // ✕ セリフ削除
@@ -1256,12 +1256,17 @@
       }
 
       // ----------------------------------------------------
-      // 4b. 録音比較（自分の発音を録音して、キャラの音声と聞き比べる）
+      // 4b. 録音（自分の声を録音して聞き返す）
       // ----------------------------------------------------
       // 録音はブラウザの中だけで扱う。サーバーには送らず、保存もしない
       // （パネルを閉じる・ページを移動すると消える）。
       // 一度に開けるパネルは1つだけ。状態はすべて recState にまとめる。
+      // 「⇄ 続けて聞く」（お手本→自分の自動再生）は、うまく動かない端末があったため 2026-12 に外した。
       const REC_MAX_SEC = 10; // 1回の録音の上限（セリフは長くても数秒なので十分）
+      // 音質: ブラウザの通話向けの加工（エコー除去・ノイズ除去・音量の自動調整）を切って、声をそのまま録る。
+      // オンのままだと電話のようなこもった音になりやすい。録音中はお手本の音声を止めるので、エコーの心配はない。
+      const REC_AUDIO_CONSTRAINTS = { echoCancellation: false, noiseSuppression: false, autoGainControl: false };
+      const REC_BITS_PER_SEC = 128000; // ブラウザ任せより高めのビットレートで録る
       const recState = {
         item: null,        // パネルを開いているセリフの .voiceline-item
         panel: null,       // パネル要素
@@ -1274,7 +1279,6 @@
         timerId: null,
         startedAt: 0,
         requestId: 0,      // マイク許可待ちの間にパネルが閉じられた時の判定用
-        chainId: 0,        // 「続けて聞く」の途中で別の操作をした時に止める用
       };
 
       // このブラウザで録音できるか（アプリ内ブラウザや http では使えないことがある）
@@ -1295,7 +1299,7 @@
 
       // セリフ行に置く「🎤 録音」ボタンのHTML
       function renderRecToggleButton(audioUrl) {
-        return `<button class="rec-toggle-btn" data-audio-src="${audioUrl}" title="自分の声を録音して聞き比べる" aria-label="録音して聞き比べる">🎤<span class="rec-toggle-label"> 録音</span></button>`;
+        return `<button class="rec-toggle-btn" data-audio-src="${audioUrl}" title="自分の声を録音して聞き返す" aria-label="録音して聞き返す">🎤<span class="rec-toggle-label"> 録音</span></button>`;
       }
 
       // コンテナ内の「🎤 録音」ボタンを配線
@@ -1323,7 +1327,6 @@
               <button type="button" class="rec-btn rec-record-btn">● 録音</button>
               <button type="button" class="rec-btn rec-char-btn">▶ お手本</button>
               <button type="button" class="rec-btn rec-own-btn" disabled>▶ 自分</button>
-              <button type="button" class="rec-btn rec-compare-btn" disabled>⇄ 続けて聞く</button>
             </div>
             <p class="rec-status" aria-live="polite">お手本を聞いてから「● 録音」を押して、まねして言ってみよう（最長${REC_MAX_SEC}秒）</p>`;
         } else {
@@ -1344,28 +1347,14 @@
           if (recState.mediaRecorder && recState.mediaRecorder.state === "recording") stopRecording();
           else startRecording();
         };
-        panel.querySelector(".rec-char-btn").onclick = () => {
-          recState.chainId++;
-          playRecCharacter();
-        };
-        panel.querySelector(".rec-own-btn").onclick = () => {
-          recState.chainId++;
-          playRecOwn();
-        };
-        panel.querySelector(".rec-compare-btn").onclick = () => {
-          // お手本 → 自分 の順に続けて流す
-          const id = ++recState.chainId;
-          playRecCharacter(() => {
-            if (id === recState.chainId) setTimeout(() => { if (id === recState.chainId) playRecOwn(); }, 300);
-          });
-        };
+        panel.querySelector(".rec-char-btn").onclick = () => playRecCharacter();
+        panel.querySelector(".rec-own-btn").onclick = () => playRecOwn();
       }
 
       // パネルを閉じて、マイク・録音データを片付ける
       function closeRecPanel() {
         if (!recState.panel && !recState.stream) return;
         recState.requestId++;
-        recState.chainId++;
         stopRecTimer();
         if (recState.mediaRecorder && recState.mediaRecorder.state !== "inactive") {
           recState.mediaRecorder.onstop = null; // 閉じる時は録音結果を捨てる
@@ -1404,14 +1393,13 @@
         if (!panel) return;
         // 録音中にキャラの音声が鳴っていると一緒に録れてしまうので止める
         stopAllPlayback();
-        recState.chainId++;
         if (recState.ownAudio) recState.ownAudio.pause();
 
         const reqId = ++recState.requestId;
         setRecStatus("マイクの許可を待っています…");
         let stream;
         try {
-          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          stream = await navigator.mediaDevices.getUserMedia({ audio: REC_AUDIO_CONSTRAINTS });
         } catch (err) {
           if (reqId !== recState.requestId) return;
           const name = err && err.name;
@@ -1434,7 +1422,12 @@
         let mr;
         try {
           const mimeType = pickRecMimeType();
-          mr = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+          const opts = mimeType ? { mimeType } : {};
+          try {
+            mr = new MediaRecorder(stream, { ...opts, audioBitsPerSecond: REC_BITS_PER_SEC });
+          } catch (e) {
+            mr = new MediaRecorder(stream, opts); // ビットレート指定を受け付けないブラウザ向け
+          }
         } catch (e) {
           releaseRecStream();
           setRecStatus("このブラウザでは録音が使えません。Safari や Chrome で開き直してください。", true);
@@ -1455,7 +1448,6 @@
         recBtn.classList.add("recording");
         panel.querySelector(".rec-char-btn").disabled = true;
         panel.querySelector(".rec-own-btn").disabled = true;
-        panel.querySelector(".rec-compare-btn").disabled = true;
         updateRecTimer();
         recState.timerId = setInterval(updateRecTimer, 200);
       }
@@ -1498,15 +1490,13 @@
           recBtn.textContent = "● 録音";
           // 前の録音があれば、それはそのまま聞けるようにしておく
           panel.querySelector(".rec-own-btn").disabled = !recState.ownUrl;
-          panel.querySelector(".rec-compare-btn").disabled = !recState.ownUrl;
           return;
         }
         if (recState.ownUrl) URL.revokeObjectURL(recState.ownUrl);
         recState.ownUrl = URL.createObjectURL(blob);
         recState.ownAudio = null;
         panel.querySelector(".rec-own-btn").disabled = false;
-        panel.querySelector(".rec-compare-btn").disabled = false;
-        setRecStatus("録音できました。「⇄ 続けて聞く」でお手本 → 自分の順に流れます。録音はこの端末の中だけで、どこにも送られません。");
+        setRecStatus("録音できました。「▶ 自分」で聞き返せます。録音はこの端末の中だけで、どこにも送られません。");
       }
 
       // お手本（キャラの音声）を流す。再生速度の設定はそのまま使う
