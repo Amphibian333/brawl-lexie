@@ -2,7 +2,7 @@
 
 > **あのキャラ、何て言ってるの？**　音声再生＆和訳で、ブロスタ英語をもっと楽しく。
 
-[![サイトを開く](https://img.shields.io/badge/▶%20Live%20Demo-brawl--lexie.osa--dde.workers.dev-00d1ff?style=for-the-badge)](https://brawl-lexie.osa-dde.workers.dev/)
+[![サイトを開く](https://img.shields.io/badge/▶%20Live%20Demo-brawl--lexie.lexievoice.workers.dev-00d1ff?style=for-the-badge)](https://brawl-lexie.lexievoice.workers.dev/)
 
 ---
 
@@ -12,7 +12,7 @@
 
 「あのキャラクターが試合中に何を喋っているのか知りたい」というブロスタプレイヤーの疑問を、音声付きで解決します。
 
-- 🌐 本番URL: **https://brawl-lexie.osa-dde.workers.dev/**
+- 🌐 本番URL: **https://brawl-lexie.lexievoice.workers.dev/**
 - 👤 制作: [Amphibian333](https://github.com/Amphibian333)（あんふぃ）
 - 📱 TikTok: [@bion329](https://www.tiktok.com/@bion329)
 
@@ -115,7 +115,7 @@ main          ← 本番。merge = Cloudflare 即デプロイ
 
 **Lexie** is a fan-made web app for Brawl Stars players who want to understand what their favorite characters are saying. It features audio playback of all 91 characters' voice lines with Japanese translations, grammar notes, and study tools like a memorization mode and playback speed control.
 
-- 🌐 **Live Demo**: https://brawl-lexie.osa-dde.workers.dev/
+- 🌐 **Live Demo**: https://brawl-lexie.lexievoice.workers.dev/
 - 🛠 **Stack**: Vanilla HTML/CSS/JS — no frameworks, no build step
 - 🚀 **Hosting**: Cloudflare Workers static assets (auto-deploy from `main` branch)
 
