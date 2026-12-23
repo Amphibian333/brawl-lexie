@@ -11,5 +11,7 @@
     "not_found_handling": "none"
   },
   "workers_dev": true,
-  "preview_urls": true
+  "preview_urls": true,
+  // ブランチごとのプレビュー（npx wrangler preview）に必要。中身は空でよい
+  "previews": {}
 }
