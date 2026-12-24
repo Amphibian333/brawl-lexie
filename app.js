@@ -989,32 +989,35 @@
         return m[k.toLowerCase().replace(/\s+/g, "-")] || k;
       }
 
+      // 全キャラ一覧・お気に入りのキャラ（アイコン＋名前の小さなタイル。1画面でたくさん見えるよう一覧性を優先）
       function createBrawlerCard(b) {
         const card = document.createElement("a");
-        card.className = "brawler-card";
+        const rarityKey = String(b.rarity || "").toLowerCase().replace(/\s+/g, "-");
+        // レア度はアイコンの縁の色で見せる（文字のバッジは場所を取るので出さない）
+        card.className = "brawler-card rarity-" + rarityKey;
         card.href = "/brawler/" + b.fileId + "/";
-        card.style.display = "block";
         card.style.textDecoration = "none";
         card.style.color = "inherit";
         card.dataset.brawlerId = b.fileId;
+        card.title = `${b.name}（${getRarityText(b.rarity)}・${getRoleText(b.role)}）`;
         const favs = getFavorites();
         const isFav = favs.includes(b.name);
         const img = b.iconUrl || `https://placehold.co/80x80?text=${b.name}`;
+        // 名前が長いキャラ：6〜7文字は少し小さい字で1行に、8文字以上（ラリー＆ローリーなど）は真ん中で2行に分ける
+        const nameLen = [...b.name].length;
+        const half = Math.ceil(nameLen / 2);
+        const nameHtml = nameLen >= 8 ? `${b.name.slice(0, half)}<br>${b.name.slice(half)}` : b.name;
+        const nameClass = nameLen >= 6 && nameLen < 8 ? " is-long" : "";
 
         card.innerHTML = `
-          <button class="fav-btn ${isFav ? "active" : ""}">♥</button>
-          <img src="${img}">
-          <h3>${b.name}</h3>
-          <div class="rarity ${b.rarity
-            .toLowerCase()
-            .replace(/\s+/g, "-")}">${getRarityText(b.rarity)}</div>
-          <div class="role">${getRoleText(b.role)}</div>
-          <div class="quote">"${b.quote}"</div>
+          <button class="fav-btn ${isFav ? "active" : ""}" aria-label="お気に入り">♥</button>
+          <img src="${img}" alt="" width="60" height="60" loading="lazy">
+          <span class="brawler-card-name${nameClass}">${nameHtml}</span>
         `;
 
-        if (brawlerObserver) {
-          brawlerObserver.observe(card);
-        }
+        // 画面に入ったカードのデータ先読み（brawlerObserver）はしない。
+        // タイルが小さくなり一度に何十体も画面に入るため、全キャラ分（約2.4MB）を毎回読み込んでしまう。
+        // 押す直前（マウスを乗せた・指で触れた）の先読みは下で続ける。
 
         const prefetch = () => prefetchBrawlerData(b);
         card.addEventListener("mouseenter", prefetch);
@@ -1726,13 +1729,12 @@
       }
 
       // ----------------------------------------------------
-      // 5b. ホームのピックアップ（新キャラ・定番キャラ）
+      // 5b. ホームのピックアップ（新キャラ）
       // ----------------------------------------------------
       // 新キャラは brawlers-index.json の末尾（＝追加した順）から、セリフのあるキャラを自動で選ぶ。
       // キャラを追加すれば手で直さなくても入れ替わる。
       const PICKUP_NEW_COUNT = 4;
-      // 定番キャラは手で選ぶ（差し替えるときはここの fileId を書き換える）
-      const PICKUP_STAPLE_IDS = ["shelly", "colt", "el-primo", "leon", "crow", "mortis", "edgar", "bull"];
+      // 「定番キャラ」欄は v3.15 でなくした（全キャラ一覧が小さなタイルになり、同じキャラが2回並ぶと見づらいため）
 
       function getPickupNew() {
         const source = typeof brawlers !== "undefined" ? brawlers : [];
@@ -1752,8 +1754,7 @@
 
       function renderHomePickup() {
         const newBox = document.getElementById("pickup-new");
-        const stapleBox = document.getElementById("pickup-staples");
-        if (!newBox || !stapleBox) return;
+        if (!newBox) return;
         const source = typeof brawlers !== "undefined" ? brawlers : [];
 
         newBox.innerHTML = getPickupNew()
@@ -1773,18 +1774,6 @@
                 <a class="pickup-more-link" href="/brawler/${b.fileId}/">全${(b.voicelineIds || []).length}セリフ →</a>
               </div>
             </div>`;
-          })
-          .join("");
-
-        stapleBox.innerHTML = PICKUP_STAPLE_IDS
-          .map((id) => source.find((b) => b.fileId === id))
-          .filter(Boolean)
-          .map((b) => {
-            const img = b.iconUrl || `https://placehold.co/64x64?text=${b.name}`;
-            return `<a class="pickup-staple" href="/brawler/${b.fileId}/" data-brawler-id="${b.fileId}">
-              <img src="${img}" alt="" width="60" height="60" loading="lazy">
-              <span>${b.name}</span>
-            </a>`;
           })
           .join("");
 
