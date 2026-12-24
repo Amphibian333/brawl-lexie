@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-24 旧URL（vercel.app）から新URLへの転送を用意（fix/vercel-redirect、未公開）
+
+Google で「Lexie ブロスタ」と調べると旧URL（brawl-lexie.vercel.app）が出てきて、開くと Vercel の「一時停止中」の画面になる、とオーナーから相談があったため。
+
+- `vercel.json` に `redirects` を追加: 旧URLのすべてのページを、新URL（https://brawl-lexie.lexievoice.workers.dev/）の同じページへ 301（恒久的な転送）で送る。検索エンジンは「引っ越した」と理解して、旧URLの評価を新URLへ引き継ぐ。古いリンクやブックマークから来た人も新サイトに着く
+- Cloudflare 側には影響なし（`vercel.json` は `.assetsignore` で公開しない）
+- 効くのは、Vercel のプロジェクトの一時停止が解けて、この設定が Vercel に配られてから。停止の解除はオーナーの承認後。転送だけなら1回の応答がごく小さいので、上限に再びかかる心配は小さい
+- Search Console はオーナー作業: 新URLのプロパティを追加（GA4 のタグで確認できる）→ サイトマップを送信 → 旧URLのプロパティから「アドレス変更」
+
 ## 2026-12-23 ホスティングを Vercel から Cloudflare Workers へ（fix/move-to-cloudflare、未公開）
 
 Vercel の Hobby プランの上限（fair use）を超えてチームごと停止され、本番が 402（DEPLOYMENT_DISABLED）になったため。オーナーの判断「クラウドフレアで行こう」（Vercel Pro には課金しない）。2026-12-23 にオーナーが Cloudflare（Google ログインのアカウント）で Worker「brawl-lexie」を作り、GitHub の main とつないだ（Workers Builds。静的ファイルへのリクエストは無料・無制限）。
