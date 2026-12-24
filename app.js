@@ -989,7 +989,7 @@
         return m[k.toLowerCase().replace(/\s+/g, "-")] || k;
       }
 
-      // 全キャラ一覧・お気に入りのキャラ（アイコン＋名前の小さなタイル。定番キャラと同じくらいの大きさで一覧性を優先）
+      // 全キャラ一覧・お気に入りのキャラ（アイコン＋名前の小さなタイル。1画面でたくさん見えるよう一覧性を優先）
       function createBrawlerCard(b) {
         const card = document.createElement("a");
         const rarityKey = String(b.rarity || "").toLowerCase().replace(/\s+/g, "-");
@@ -1729,13 +1729,12 @@
       }
 
       // ----------------------------------------------------
-      // 5b. ホームのピックアップ（新キャラ・定番キャラ）
+      // 5b. ホームのピックアップ（新キャラ）
       // ----------------------------------------------------
       // 新キャラは brawlers-index.json の末尾（＝追加した順）から、セリフのあるキャラを自動で選ぶ。
       // キャラを追加すれば手で直さなくても入れ替わる。
       const PICKUP_NEW_COUNT = 4;
-      // 定番キャラは手で選ぶ（差し替えるときはここの fileId を書き換える）
-      const PICKUP_STAPLE_IDS = ["shelly", "colt", "el-primo", "leon", "crow", "mortis", "edgar", "bull"];
+      // 「定番キャラ」欄は v3.15 でなくした（全キャラ一覧が小さなタイルになり、同じキャラが2回並ぶと見づらいため）
 
       function getPickupNew() {
         const source = typeof brawlers !== "undefined" ? brawlers : [];
@@ -1755,8 +1754,7 @@
 
       function renderHomePickup() {
         const newBox = document.getElementById("pickup-new");
-        const stapleBox = document.getElementById("pickup-staples");
-        if (!newBox || !stapleBox) return;
+        if (!newBox) return;
         const source = typeof brawlers !== "undefined" ? brawlers : [];
 
         newBox.innerHTML = getPickupNew()
@@ -1776,18 +1774,6 @@
                 <a class="pickup-more-link" href="/brawler/${b.fileId}/">全${(b.voicelineIds || []).length}セリフ →</a>
               </div>
             </div>`;
-          })
-          .join("");
-
-        stapleBox.innerHTML = PICKUP_STAPLE_IDS
-          .map((id) => source.find((b) => b.fileId === id))
-          .filter(Boolean)
-          .map((b) => {
-            const img = b.iconUrl || `https://placehold.co/64x64?text=${b.name}`;
-            return `<a class="pickup-staple" href="/brawler/${b.fileId}/" data-brawler-id="${b.fileId}">
-              <img src="${img}" alt="" width="60" height="60" loading="lazy">
-              <span>${b.name}</span>
-            </a>`;
           })
           .join("");
 

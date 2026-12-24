@@ -2288,42 +2288,8 @@
         text-decoration: none;
         white-space: nowrap;
       }
-      .pickup-staples {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-      }
-      .pickup-staple {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 4px;
-        width: 76px;
-        padding: 6px 2px;
-        border-radius: 12px;
-        background: var(--hero-search-bg);
-        color: var(--text-primary);
-        text-decoration: none;
-        font-size: 0.78em;
-        font-weight: 700;
-        text-align: center;
-      }
-      .pickup-staple img {
-        width: 56px;
-        height: 56px;
-        border-radius: 50%;
-        object-fit: cover;
-        background: var(--surface-color-light);
-      }
-      .pickup-staple span {
-        max-width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
       @media (hover: hover) {
-        .pickup-card:hover,
-        .pickup-staple:hover {
+        .pickup-card:hover {
           box-shadow: 0 0 0 2px var(--accent-primary);
         }
       }
@@ -2397,24 +2363,6 @@
           scroll-snap-align: start;
           scroll-margin-left: 5.5vw;
         }
-        .pickup-staples {
-          flex-wrap: nowrap;
-          overflow-x: auto;
-          scrollbar-width: none;
-          margin: 0 -5.5vw;
-          padding: 0 5.5vw 4px;
-        }
-        .pickup-staples::-webkit-scrollbar {
-          display: none;
-        }
-        .pickup-staple {
-          flex: 0 0 68px;
-          width: 68px;
-        }
-        .pickup-staple img {
-          width: 48px;
-          height: 48px;
-        }
         .grid-head {
           margin-top: 16px;
         }
@@ -2442,7 +2390,7 @@
 
       /* ===== 全キャラ一覧をアイコン＋名前の小さなタイルに（v3.15）=====
          以前は1体ずつ大きなカード（レア度・役割・代表セリフつき）で、スマホでは1画面に1〜2体しか見えなかった。
-         定番キャラのタイルと同じくらいの大きさにして、1画面でたくさんのキャラが見えるようにする。
+         アイコン＋名前の小さなタイルにして、1画面でたくさんのキャラが見えるようにする（v3.15 で「定番キャラ」欄はなくした）。
          レア度はアイコンの縁の色で見せる。役割と代表セリフはキャラページで見られる（マウスを乗せると名前・レア度・役割が出る）。
          前方の .brawler-card / .fav-btn の指定（!important を含む）を打ち消すため最終行に置く。 */
       .brawler-grid {
