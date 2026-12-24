@@ -2439,3 +2439,101 @@
         color: var(--text-primary);
         text-shadow: 0 0 4px rgba(255, 255, 255, 0.95), 0 0 8px rgba(255, 255, 255, 0.8);
       }
+
+      /* ===== 全キャラ一覧をアイコン＋名前の小さなタイルに（v3.15）=====
+         以前は1体ずつ大きなカード（レア度・役割・代表セリフつき）で、スマホでは1画面に1〜2体しか見えなかった。
+         定番キャラのタイルと同じくらいの大きさにして、1画面でたくさんのキャラが見えるようにする。
+         レア度はアイコンの縁の色で見せる。役割と代表セリフはキャラページで見られる（マウスを乗せると名前・レア度・役割が出る）。
+         前方の .brawler-card / .fav-btn の指定（!important を含む）を打ち消すため最終行に置く。 */
+      .brawler-grid {
+        grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+        gap: 10px;
+      }
+      .brawler-grid .brawler-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 5px;
+        padding: 9px 3px 7px;
+        border-radius: 12px;
+        min-width: 0;
+      }
+      .brawler-grid .brawler-card img {
+        width: 60px;
+        height: 60px;
+        margin: 0;
+        border: 3px solid var(--border-color);
+        background: var(--surface-color-light);
+      }
+      .brawler-card-name {
+        max-width: 100%;
+        font-size: 0.8em;
+        font-weight: 700;
+        line-height: 1.2;
+        color: var(--text-primary);
+        text-align: center;
+        /* 長い名前（ラリー＆ローリーなど）は2行まで */
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        overflow-wrap: anywhere;
+      }
+      .brawler-card-name.is-long {
+        font-size: 0.72em;
+      }
+      @media (hover: hover) {
+        .brawler-grid .brawler-card:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 0 0 2px var(--accent-primary);
+        }
+      }
+      /* レア度＝アイコンの縁の色（色はレア度バッジと同じ） */
+      .brawler-grid .brawler-card.rarity-starting img { border-color: #8b4513; }
+      .brawler-grid .brawler-card.rarity-rare img { border-color: #4caf50; }
+      .brawler-grid .brawler-card.rarity-super-rare img { border-color: #2196f3; }
+      .brawler-grid .brawler-card.rarity-hyper-rare img { border-color: #9c27b0; }
+      .brawler-grid .brawler-card.rarity-ultra-rare img { border-color: #ff5722; }
+      .brawler-grid .brawler-card.rarity-legend-rare img { border-color: #ffd700; }
+      .brawler-grid .brawler-card.rarity-ultra-legend-rare img { border-color: #e52e71; }
+      /* お気に入りの♥はタイルの右上に小さく */
+      .brawler-grid .brawler-card .fav-btn {
+        top: 3px !important;
+        right: 3px !important;
+        width: 26px !important;
+        height: 26px !important;
+        min-width: 26px !important;
+        min-height: 26px !important;
+        font-size: 13px !important;
+        border-width: 1px !important;
+      }
+      @media (max-width: 600px) {
+        .brawler-grid {
+          grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+          gap: 8px;
+        }
+        .brawler-grid .brawler-card {
+          padding: 7px 2px 6px;
+          gap: 4px;
+        }
+        .brawler-grid .brawler-card img {
+          width: 48px;
+          height: 48px;
+          border-width: 2px;
+        }
+        .brawler-card-name {
+          font-size: 0.7em;
+        }
+        .brawler-card-name.is-long {
+          font-size: 0.6em;
+        }
+        .brawler-grid .brawler-card .fav-btn {
+          top: 1px !important;
+          right: 1px !important;
+          width: 22px !important;
+          height: 22px !important;
+          min-width: 22px !important;
+          min-height: 22px !important;
+          font-size: 11px !important;
+        }
+      }

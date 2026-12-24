@@ -989,32 +989,35 @@
         return m[k.toLowerCase().replace(/\s+/g, "-")] || k;
       }
 
+      // 全キャラ一覧・お気に入りのキャラ（アイコン＋名前の小さなタイル。定番キャラと同じくらいの大きさで一覧性を優先）
       function createBrawlerCard(b) {
         const card = document.createElement("a");
-        card.className = "brawler-card";
+        const rarityKey = String(b.rarity || "").toLowerCase().replace(/\s+/g, "-");
+        // レア度はアイコンの縁の色で見せる（文字のバッジは場所を取るので出さない）
+        card.className = "brawler-card rarity-" + rarityKey;
         card.href = "/brawler/" + b.fileId + "/";
-        card.style.display = "block";
         card.style.textDecoration = "none";
         card.style.color = "inherit";
         card.dataset.brawlerId = b.fileId;
+        card.title = `${b.name}（${getRarityText(b.rarity)}・${getRoleText(b.role)}）`;
         const favs = getFavorites();
         const isFav = favs.includes(b.name);
         const img = b.iconUrl || `https://placehold.co/80x80?text=${b.name}`;
+        // 名前が長いキャラ：6〜7文字は少し小さい字で1行に、8文字以上（ラリー＆ローリーなど）は真ん中で2行に分ける
+        const nameLen = [...b.name].length;
+        const half = Math.ceil(nameLen / 2);
+        const nameHtml = nameLen >= 8 ? `${b.name.slice(0, half)}<br>${b.name.slice(half)}` : b.name;
+        const nameClass = nameLen >= 6 && nameLen < 8 ? " is-long" : "";
 
         card.innerHTML = `
-          <button class="fav-btn ${isFav ? "active" : ""}">♥</button>
-          <img src="${img}">
-          <h3>${b.name}</h3>
-          <div class="rarity ${b.rarity
-            .toLowerCase()
-            .replace(/\s+/g, "-")}">${getRarityText(b.rarity)}</div>
-          <div class="role">${getRoleText(b.role)}</div>
-          <div class="quote">"${b.quote}"</div>
+          <button class="fav-btn ${isFav ? "active" : ""}" aria-label="お気に入り">♥</button>
+          <img src="${img}" alt="" width="60" height="60" loading="lazy">
+          <span class="brawler-card-name${nameClass}">${nameHtml}</span>
         `;
 
-        if (brawlerObserver) {
-          brawlerObserver.observe(card);
-        }
+        // 画面に入ったカードのデータ先読み（brawlerObserver）はしない。
+        // タイルが小さくなり一度に何十体も画面に入るため、全キャラ分（約2.4MB）を毎回読み込んでしまう。
+        // 押す直前（マウスを乗せた・指で触れた）の先読みは下で続ける。
 
         const prefetch = () => prefetchBrawlerData(b);
         card.addEventListener("mouseenter", prefetch);
