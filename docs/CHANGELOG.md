@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-27 本番を Vercel の旧URLに戻す（fix/back-to-vercel、未公開）
+
+オーナーの判断「A案でいこう」（Vercel Pro で旧URLを再開し、後で独自ドメインへ一度だけ引っ越す）。Pro への変更後、旧URLが開くことを確認済み。
+
+- 正式URL（canonical・og:url・hreflang・構造化データ・サイトマップ・robots.txt）を https://brawl-lexie.vercel.app に戻して全ページ再生成。Vercel では拡張子なしの `/about` `/privacy` が開けないため、サイトマップと canonical は `.html` 付きに
+- `vercel.json` に音声7日・アイコン1日のブラウザ保存を追加。これまでは毎回サーバーへ確認が飛び、1回のリクエストとして数えられていた。同じ名前のまま音声を差し替えると、見たことのある人には最長7日間、前の音声が流れる
+- Cloudflare（workers.dev）も同じ main から公開され続ける。canonical は旧URLを指すので、検索の評価は旧URLに集まる
+- 独自ドメインに移るときは、`generate-pages.js` と `generate-ko-pages.js` の `SITE`、index.html、about.html を直して再生成する。お気に入り・単語帳・クイズ成績は URL ごとの保存なので、引き継ぎページを先に用意する
+
 ## 2026-12-24 v3.15 全キャラ一覧をコンパクトに＋定番キャラ欄をなくす＋ファビコンを翻訳マークに（feat/compact-brawler-grid）
 
 オーナーの依頼:「全キャラ一覧のアイコンが大きすぎる。定番キャラくらいの小ささなら、キャラが多くても1画面でたくさん見られる」「ドライブの Lexie 素材にあるファビコンを新しいサイトに入れてほしい」。
