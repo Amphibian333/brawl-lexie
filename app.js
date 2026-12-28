@@ -1868,7 +1868,7 @@
         themeToggleButton.id = "theme-toggle-btn";
         document.body.appendChild(themeToggleButton);
         const currentTheme = localStorage.getItem("theme");
-        if (currentTheme === "light") {
+        if (currentTheme !== "dark") {
           document.body.classList.add("light-theme");
           themeToggleButton.innerHTML = "🌙";
         } else {
@@ -1880,6 +1880,7 @@
             ? "light"
             : "dark";
           themeToggleButton.innerHTML = t === "light" ? "🌙" : "☀️";
+          document.documentElement.dataset.theme = t; // burohon.css の明暗
           localStorage.setItem("theme", t);
         };
 
