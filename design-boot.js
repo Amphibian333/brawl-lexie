@@ -22,7 +22,7 @@
   var NAMES = { a: "A しろ", b: "B きいろ", c: "C こん" };
   var asked = new URLSearchParams(location.search).get("design");
   var current = NAMES[asked] ? asked : read("burohon_design");
-  if (!NAMES[current]) current = "a";
+  if (!NAMES[current]) current = "b"; // 12-28 オーナーの仮決定
   root.dataset.design = current;
   save("burohon_design", current);
 
