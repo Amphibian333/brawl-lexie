@@ -326,6 +326,7 @@ html[data-design] #play-all-master-btn {
   border: 0;
   background: var(--play-bg);
   color: var(--play-ink);
+  white-space: nowrap;
   font-size: 15px;
   font-weight: 900;
 }
