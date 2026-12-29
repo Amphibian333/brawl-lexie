@@ -4,7 +4,7 @@
   "rarity": "rare",
   "role": "tank",
   "quote": "Time to bloom!",
-  "iconUrl": "https://i.imgur.com/YloIzPF.png",
+  "iconUrl": "/icons/rosa.webp",
   "voicelines": [
     {
       "id": "rosa_vl1",

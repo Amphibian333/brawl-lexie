@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "support",
   "quote": "I smell suffering, and I like it.",
-  "iconUrl": "https://i.imgur.com/tw0xrDO.png",
+  "iconUrl": "/icons/willow.webp",
   "voicelines": [
     {
       "id": "willow_vl1",

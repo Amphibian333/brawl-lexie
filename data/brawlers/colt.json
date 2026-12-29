@@ -4,7 +4,7 @@
   "rarity": "rare",
   "role": "marksman",
   "quote": "Check out my guns!",
-  "iconUrl": "https://i.imgur.com/NWVslas.png",
+  "iconUrl": "/icons/colt.webp",
   "voicelines": [
     {
       "id": "colt_vl1",

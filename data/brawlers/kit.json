@@ -4,7 +4,7 @@
   "rarity": "legend-rare",
   "role": "support",
   "quote": "Meow!",
-  "iconUrl": "https://i.imgur.com/5QJkniM.png",
+  "iconUrl": "/icons/kit.webp",
   "voicelines": [
     {
       "id": "kit_vl1",

@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "damage-dealer",
   "quote": "Living the lobster life!",
-  "iconUrl": "https://i.imgur.com/Ku3VSW5.png",
+  "iconUrl": "/icons/clancy.webp",
   "voicelines": [
     {
       "id": "clancy_vl1",

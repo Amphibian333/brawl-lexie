@@ -4,7 +4,7 @@
   "rarity": "super-rare",
   "role": "damage-dealer",
   "quote": "Time to get constructive!",
-  "iconUrl": "https://i.imgur.com/ao8Y0vZ.png",
+  "iconUrl": "/icons/jessie.webp",
   "voicelines": [
     {
       "id": "jessie_vl1",

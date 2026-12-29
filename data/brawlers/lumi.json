@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "damage-dealer",
   "quote": "Serving blast beats and broken teeth!",
-  "iconUrl": "https://i.imgur.com/Rul8olu.png",
+  "iconUrl": "/icons/lumi.webp",
   "voicelines": [
     {
       "id": "lumi_vl1",

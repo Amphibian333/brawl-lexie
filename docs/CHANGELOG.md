@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-29 他サイト由来の画像を Supercell 公式素材に差し替え（feat/official-images、未公開）
+
+オーナーの依頼:「現 Lexie の画像の一部は他のサイトからダウンロードしたものなので、公式のものに差し替えてほしい」。
+
+- imgur から読み込んでいた 89 キャラのアイコンを、Supercell Fan Kit（Game Assets）の `Portrait_<名前>` に差し替え。`icons/<id>.webp`（最大 256px、計約1MB）として自分のサイトに置いた
+- 切り抜き位置は前の画像に自動で合わせた。シェリーだけは公式の絵が新しくなっていて、見た目が変わる
+- ブロックとコルトは Fan Kit に新旧2種類あり、前の画像と同じ絵の新しい方を使用。ジェヨンは `Portrait_Jae-Yong`、フィンクスは `Portrait_Finx`
+- 残り 22 キャラ（`icons/*.png`）は Fan Kit の画像と一致することを確認し、そのまま
+- トップの背景は、出どころの分からない合成画像（Adobe Express 製）から Fan Kit のロード画面 `LS_classic` に（`hero-official.webp`）
+- 出典欄の「画像：Gamewith」を「画像：Supercell Fan Kit」に。攻略情報の参考としての Gamewith は残した
+- 確認: ローカルの Chrome（PC・スマホ幅、トップ・シェリー・韓国語トップ）。画像の欠けなし、imgur への読み込みなし
+
 ## 2026-12-27 本番を Vercel の旧URLに戻す（fix/back-to-vercel、未公開）
 
 オーナーの判断「A案でいこう」（Vercel Pro で旧URLを再開し、後で独自ドメインへ一度だけ引っ越す）。Pro への変更後、旧URLが開くことを確認済み。

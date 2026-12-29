@@ -4,7 +4,7 @@
   "rarity": "rare",
   "role": "marksman",
   "quote": "Brock is OP!",
-  "iconUrl": "https://i.imgur.com/b4WwoWY.png",
+  "iconUrl": "/icons/brock.webp",
   "voicelines": [
     {
       "id": "brock_vl1",

@@ -5,7 +5,7 @@
     "rarity": "starting",
     "role": "damage-dealer",
     "quote": "Let's go get 'em!",
-    "iconUrl": "https://i.imgur.com/TgOjtzu.png",
+    "iconUrl": "/icons/shelly.webp",
     "fileId": "shelly",
     "voicelineIds": [
       "shelly_vl1",
@@ -30,7 +30,7 @@
     "rarity": "rare",
     "role": "damage-dealer",
     "quote": "Bear! Attack!",
-    "iconUrl": "https://i.imgur.com/VMoSN9y.png",
+    "iconUrl": "/icons/nita.webp",
     "fileId": "nita",
     "voicelineIds": [
       "nita_v1",
@@ -53,7 +53,7 @@
     "rarity": "rare",
     "role": "marksman",
     "quote": "Check out my guns!",
-    "iconUrl": "https://i.imgur.com/NWVslas.png",
+    "iconUrl": "/icons/colt.webp",
     "fileId": "colt",
     "voicelineIds": [
       "colt_vl1",
@@ -94,7 +94,7 @@
     "rarity": "rare",
     "role": "tank",
     "quote": "Don't mess with the Bull!",
-    "iconUrl": "https://i.imgur.com/xESQplM.png",
+    "iconUrl": "/icons/bull.webp",
     "fileId": "bull",
     "voicelineIds": [
       "bull_vl1",
@@ -123,7 +123,7 @@
     "rarity": "rare",
     "role": "marksman",
     "quote": "Brock is OP!",
-    "iconUrl": "https://i.imgur.com/b4WwoWY.png",
+    "iconUrl": "/icons/brock.webp",
     "fileId": "brock",
     "voicelineIds": [
       "brock_vl1",
@@ -164,7 +164,7 @@
     "rarity": "rare",
     "role": "tank",
     "quote": "El Primo is here!",
-    "iconUrl": "https://i.imgur.com/jBYeNec.png",
+    "iconUrl": "/icons/el-primo.webp",
     "fileId": "el-primo",
     "voicelineIds": [
       "elprimo_vl1",
@@ -197,7 +197,7 @@
     "rarity": "rare",
     "role": "thrower",
     "quote": "Ready to serve!",
-    "iconUrl": "https://i.imgur.com/nbH7MgT.png",
+    "iconUrl": "/icons/barley.webp",
     "fileId": "barley",
     "voicelineIds": [
       "barley_vl1",
@@ -227,7 +227,7 @@
     "rarity": "rare",
     "role": "support",
     "quote": "Poco goes loco!",
-    "iconUrl": "https://i.imgur.com/R8VIQ4p.png",
+    "iconUrl": "/icons/poco.webp",
     "fileId": "poco",
     "voicelineIds": [
       "poco_vl1",
@@ -259,7 +259,7 @@
     "rarity": "rare",
     "role": "tank",
     "quote": "Time to bloom!",
-    "iconUrl": "https://i.imgur.com/YloIzPF.png",
+    "iconUrl": "/icons/rosa.webp",
     "fileId": "rosa",
     "voicelineIds": [
       "rosa_vl1",
@@ -296,7 +296,7 @@
     "rarity": "super-rare",
     "role": "damage-dealer",
     "quote": "Time to get constructive!",
-    "iconUrl": "https://i.imgur.com/ao8Y0vZ.png",
+    "iconUrl": "/icons/jessie.webp",
     "fileId": "jessie",
     "voicelineIds": [
       "jessie_vl1",
@@ -335,7 +335,7 @@
     "rarity": "super-rare",
     "role": "thrower",
     "quote": "Who wants some TNT?",
-    "iconUrl": "https://i.imgur.com/ZsiDNHX.png",
+    "iconUrl": "/icons/dynamike.webp",
     "fileId": "dynamike",
     "voicelineIds": [
       "dynamike_vl1",
@@ -364,7 +364,7 @@
     "rarity": "super-rare",
     "role": "thrower",
     "quote": "(Excited blathering)",
-    "iconUrl": "https://i.imgur.com/lpGYOED.png",
+    "iconUrl": "/icons/tick.webp",
     "fileId": "tick",
     "voicelineIds": [
       "tick_vl1",
@@ -378,7 +378,7 @@
     "rarity": "super-rare",
     "role": "marksman",
     "quote": "Player 1, get ready!",
-    "iconUrl": "https://i.imgur.com/NoYd8bu.png",
+    "iconUrl": "/icons/8-bit.webp",
     "fileId": "8-bit",
     "voicelineIds": [
       "8bit_vl1",
@@ -411,7 +411,7 @@
     "rarity": "super-rare",
     "role": "marksman",
     "quote": "I am not sorry.",
-    "iconUrl": "https://i.imgur.com/Qwi4fmp.png",
+    "iconUrl": "/icons/rico.webp",
     "fileId": "rico",
     "voicelineIds": [
       "rico_vl1",
@@ -455,7 +455,7 @@
     "rarity": "super-rare",
     "role": "assassin",
     "quote": "That's how I roll!",
-    "iconUrl": "https://i.imgur.com/1xnozNB.png",
+    "iconUrl": "/icons/darryl.webp",
     "fileId": "darryl",
     "voicelineIds": [
       "darryl_vl1",
@@ -496,7 +496,7 @@
     "rarity": "super-rare",
     "role": "marksman",
     "quote": "Ha ha!",
-    "iconUrl": "https://i.imgur.com/OgadT6n.png",
+    "iconUrl": "/icons/penny.webp",
     "fileId": "penny",
     "voicelineIds": [
       "penny_vl1",
@@ -517,7 +517,7 @@
     "rarity": "super-rare",
     "role": "damage-dealer",
     "quote": "Carl is my name, geology is my game.",
-    "iconUrl": "https://i.imgur.com/3Fk1sTu.png",
+    "iconUrl": "/icons/carl.webp",
     "fileId": "carl",
     "voicelineIds": [
       "carl_vl1",
@@ -547,7 +547,7 @@
     "rarity": "super-rare",
     "role": "tank",
     "quote": "What the drill was that?!",
-    "iconUrl": "https://i.imgur.com/UCq9Vq3.png",
+    "iconUrl": "/icons/jacky.webp",
     "fileId": "jacky",
     "voicelineIds": [
       "jacky_vl1",
@@ -587,7 +587,7 @@
     "rarity": "super-rare",
     "role": "support",
     "quote": "This could get dangerous.",
-    "iconUrl": "https://i.imgur.com/IVsQTGF.png",
+    "iconUrl": "/icons/gus.webp",
     "fileId": "gus",
     "voicelineIds": [
       "gus_vl1",
@@ -666,7 +666,7 @@
     "rarity": "hyper-rare",
     "role": "damage-dealer",
     "quote": "I'm only here for the trophies.",
-    "iconUrl": "https://i.imgur.com/u880AUV.png",
+    "iconUrl": "/icons/emz.webp",
     "fileId": "emz",
     "voicelineIds": [
       "emz_vl1",
@@ -708,7 +708,7 @@
     "rarity": "hyper-rare",
     "role": "assassin",
     "quote": "Wheeeee!",
-    "iconUrl": "https://i.imgur.com/dSquiFi.png",
+    "iconUrl": "/icons/stu.webp",
     "fileId": "stu",
     "voicelineIds": [
       "stu_vl1",
@@ -758,7 +758,7 @@
     "rarity": "hyper-rare",
     "role": "marksman",
     "quote": "I'm sugar and spice.",
-    "iconUrl": "https://i.imgur.com/YH8mKTr.png",
+    "iconUrl": "/icons/piper.webp",
     "fileId": "piper",
     "voicelineIds": [
       "piper_vl1",
@@ -789,7 +789,7 @@
     "rarity": "hyper-rare",
     "role": "support",
     "quote": "Wham bam, here comes Pam!",
-    "iconUrl": "https://i.imgur.com/oepAM2Z.png",
+    "iconUrl": "/icons/pam.webp",
     "fileId": "pam",
     "voicelineIds": [
       "pam_vl1",
@@ -825,7 +825,7 @@
     "rarity": "hyper-rare",
     "role": "tank",
     "quote": "(Roars)",
-    "iconUrl": "https://i.imgur.com/6qyk4m7.png",
+    "iconUrl": "/icons/frank.webp",
     "fileId": "frank",
     "voicelineIds": [
       "frank_vl1",
@@ -839,7 +839,7 @@
     "rarity": "hyper-rare",
     "role": "tank",
     "quote": "Batter up!",
-    "iconUrl": "https://i.imgur.com/6gu7mDo.png",
+    "iconUrl": "/icons/bibi.webp",
     "fileId": "bibi",
     "voicelineIds": [
       "bibi_vl1",
@@ -876,7 +876,7 @@
     "rarity": "hyper-rare",
     "role": "marksman",
     "quote": "I'm the bee's knees.",
-    "iconUrl": "https://i.imgur.com/ALIGGYf.png",
+    "iconUrl": "/icons/bea.webp",
     "fileId": "bea",
     "voicelineIds": [
       "bea_vl1",
@@ -913,7 +913,7 @@
     "rarity": "hyper-rare",
     "role": "damage-dealer",
     "quote": "Let's go have a look-see!",
-    "iconUrl": "https://i.imgur.com/I8hLtRl.png",
+    "iconUrl": "/icons/nani.webp",
     "fileId": "nani",
     "voicelineIds": [
       "nani_vl1",
@@ -945,7 +945,7 @@
     "rarity": "hyper-rare",
     "role": "assassin",
     "quote": "CEO of Brawl Stars.",
-    "iconUrl": "https://i.imgur.com/DfuNESS.png",
+    "iconUrl": "/icons/edgar.webp",
     "fileId": "edgar",
     "voicelineIds": [
       "edgar_vl1",
@@ -988,7 +988,7 @@
     "rarity": "hyper-rare",
     "role": "damage-dealer",
     "quote": "Ka-ching!",
-    "iconUrl": "https://i.imgur.com/prPOieW.png",
+    "iconUrl": "/icons/griff.webp",
     "fileId": "griff",
     "voicelineIds": [
       "griff_vl1",
@@ -1046,7 +1046,7 @@
     "rarity": "hyper-rare",
     "role": "thrower",
     "quote": "Here comes the BIG BOOOM!",
-    "iconUrl": "https://i.imgur.com/mzhwDdQ.png",
+    "iconUrl": "/icons/grom.webp",
     "fileId": "grom",
     "voicelineIds": [
       "grom_vl1",
@@ -1097,7 +1097,7 @@
     "rarity": "hyper-rare",
     "role": "damage-dealer",
     "quote": "Cannonball!",
-    "iconUrl": "https://i.imgur.com/GUHemaI.png",
+    "iconUrl": "/icons/bonnie.webp",
     "fileId": "bonnie",
     "voicelineIds": [
       "bonnie_vl1",
@@ -1152,7 +1152,7 @@
     "rarity": "hyper-rare",
     "role": "support",
     "quote": "Slow and steady wins the race!",
-    "iconUrl": "https://i.imgur.com/bfp9FOM.png",
+    "iconUrl": "/icons/gale.webp",
     "fileId": "gale",
     "voicelineIds": [
       "gale_vl1",
@@ -1192,7 +1192,7 @@
     "rarity": "hyper-rare",
     "role": "damage-dealer",
     "quote": "You are going in my scrapbook.",
-    "iconUrl": "https://i.imgur.com/9DDlC29.png",
+    "iconUrl": "/icons/colette.webp",
     "fileId": "colette",
     "voicelineIds": [
       "colette_vl1",
@@ -1231,7 +1231,7 @@
     "rarity": "hyper-rare",
     "role": "marksman",
     "quote": "The Goldarm Gang never forgets.",
-    "iconUrl": "https://i.imgur.com/3gNXBGu.png",
+    "iconUrl": "/icons/belle.webp",
     "fileId": "belle",
     "voicelineIds": [
       "belle_vl1",
@@ -1283,7 +1283,7 @@
     "rarity": "hyper-rare",
     "role": "damage-dealer",
     "quote": "Time to take out the rubbish.",
-    "iconUrl": "https://i.imgur.com/Ircl73m.png",
+    "iconUrl": "/icons/ash.webp",
     "fileId": "ash",
     "voicelineIds": [
       "ash_vl1",
@@ -1330,7 +1330,7 @@
     "rarity": "hyper-rare",
     "role": "damage-dealer",
     "quote": "I'm the star!",
-    "iconUrl": "https://i.imgur.com/vbo5pFs.png",
+    "iconUrl": "/icons/lola.webp",
     "fileId": "lola",
     "voicelineIds": [
       "lola_vl1",
@@ -1366,7 +1366,7 @@
     "rarity": "hyper-rare",
     "role": "damage-dealer",
     "quote": "Gloves are off.",
-    "iconUrl": "https://i.imgur.com/m8rGNIC.png",
+    "iconUrl": "/icons/sam.webp",
     "fileId": "sam",
     "voicelineIds": [
       "sam_vl1",
@@ -1427,7 +1427,7 @@
     "rarity": "hyper-rare",
     "role": "marksman",
     "quote": "Mandy's candy!",
-    "iconUrl": "https://i.imgur.com/C0497Vl.png",
+    "iconUrl": "/icons/mandy.webp",
     "fileId": "mandy",
     "voicelineIds": [
       "mandy_vl1",
@@ -1474,7 +1474,7 @@
     "rarity": "hyper-rare",
     "role": "damage-dealer",
     "quote": "Where there's smoke, there's fire.",
-    "iconUrl": "https://i.imgur.com/us6tzUY.png",
+    "iconUrl": "/icons/maisie.webp",
     "fileId": "maisie",
     "voicelineIds": [
       "maisie_vl1",
@@ -1518,7 +1518,7 @@
     "rarity": "hyper-rare",
     "role": "tank",
     "quote": "I might be a shrimp, but I ain't no wimp!",
-    "iconUrl": "https://i.imgur.com/jxKKtjw.png",
+    "iconUrl": "/icons/hank.webp",
     "fileId": "hank",
     "voicelineIds": [
       "hank_vl1",
@@ -1573,7 +1573,7 @@
     "rarity": "hyper-rare",
     "role": "damage-dealer",
     "quote": "Revenge is a dish best served straight from the oven.",
-    "iconUrl": "https://i.imgur.com/XowsJg3.png",
+    "iconUrl": "/icons/pearl.webp",
     "fileId": "pearl",
     "voicelineIds": [
       "pearl_vl1",
@@ -1630,7 +1630,7 @@
     "rarity": "hyper-rare",
     "role": "thrower",
     "quote": "Don't be fools, follow the rules!",
-    "iconUrl": "https://i.imgur.com/wIyiR8l.png",
+    "iconUrl": "/icons/larry-lawrie.webp",
     "tiktokUrl": "https://www.tiktok.com/@bion329/video/7508677392186019093?is_from_webapp=1&sender_device=pc&web_id=7503159212111349266",
     "fileId": "larry-lawrie",
     "voicelineIds": [
@@ -1680,7 +1680,7 @@
     "rarity": "hyper-rare",
     "role": "marksman",
     "quote": "I am the drama.",
-    "iconUrl": "https://i.imgur.com/4nnXC2y.png",
+    "iconUrl": "/icons/angelo.webp",
     "fileId": "angelo",
     "voicelineIds": [
       "angelo_vl1",
@@ -1738,7 +1738,7 @@
     "rarity": "hyper-rare",
     "role": "support",
     "quote": "We don't make mistakes, just happy little accidents.",
-    "iconUrl": "https://i.imgur.com/OaefVVd.png",
+    "iconUrl": "/icons/berry.webp",
     "fileId": "berry",
     "voicelineIds": [
       "berry_vl1",
@@ -1794,7 +1794,7 @@
     "rarity": "hyper-rare",
     "role": "marksman",
     "quote": "(Mime sounds)",
-    "iconUrl": "https://i.imgur.com/7TUX7Ai.png",
+    "iconUrl": "/icons/shade.webp",
     "fileId": "shade",
     "voicelineIds": [
       "shade_vl1",
@@ -1823,7 +1823,7 @@
     "rarity": "hyper-rare",
     "role": "support",
     "quote": "The one with the rules rules.",
-    "iconUrl": "https://i.imgur.com/krrG0ll.png",
+    "iconUrl": "/icons/meeple.webp",
     "fileId": "meeple",
     "voicelineIds": [
       "meeple_vl1",
@@ -1906,7 +1906,7 @@
     "rarity": "ultra-rare",
     "role": "assassin",
     "quote": "Bearer of bats!",
-    "iconUrl": "https://i.imgur.com/ag6w3UF.png",
+    "iconUrl": "/icons/mortis.webp",
     "fileId": "mortis",
     "voicelineIds": [
       "mortis_vl1",
@@ -1945,7 +1945,7 @@
     "rarity": "ultra-rare",
     "role": "damage-dealer",
     "quote": "Hmmmm...",
-    "iconUrl": "https://i.imgur.com/yVk5ujO.png",
+    "iconUrl": "/icons/tara.webp",
     "fileId": "tara",
     "voicelineIds": [
       "tara_vl1",
@@ -1963,7 +1963,7 @@
     "rarity": "ultra-rare",
     "role": "support",
     "quote": "Hablalalah!",
-    "iconUrl": "https://i.imgur.com/ATnuFB3.png",
+    "iconUrl": "/icons/gene.webp",
     "fileId": "gene",
     "voicelineIds": [
       "gene_vl1"
@@ -1975,7 +1975,7 @@
     "rarity": "ultra-rare",
     "role": "support",
     "quote": "Max energy!",
-    "iconUrl": "https://i.imgur.com/2EYXPdS.png",
+    "iconUrl": "/icons/max.webp",
     "fileId": "max",
     "voicelineIds": [
       "max_vl1",
@@ -2013,7 +2013,7 @@
     "rarity": "ultra-rare",
     "role": "damage-dealer",
     "quote": "Aggressive!",
-    "iconUrl": "https://i.imgur.com/W4vUWVC.png",
+    "iconUrl": "/icons/mr-p.webp",
     "fileId": "mr-p",
     "voicelineIds": [
       "mrp_vl1",
@@ -2035,7 +2035,7 @@
     "rarity": "ultra-rare",
     "role": "thrower",
     "quote": "Planting... complete.",
-    "iconUrl": "https://i.imgur.com/gceBqEc.png",
+    "iconUrl": "/icons/sprout.webp",
     "fileId": "sprout",
     "voicelineIds": [
       "sprout_vl1",
@@ -2060,7 +2060,7 @@
     "rarity": "ultra-rare",
     "role": "support",
     "quote": "Try my new concoction!",
-    "iconUrl": "https://i.imgur.com/9eynJ6x.png",
+    "iconUrl": "/icons/byron.webp",
     "fileId": "byron",
     "voicelineIds": [
       "byron_vl1",
@@ -2114,7 +2114,7 @@
     "rarity": "ultra-rare",
     "role": "support",
     "quote": "I'm cool, I'm so cool!",
-    "iconUrl": "https://i.imgur.com/95a1gbl.png",
+    "iconUrl": "/icons/lou.webp",
     "fileId": "lou",
     "voicelineIds": [
       "lou_vl1",
@@ -2165,7 +2165,7 @@
     "rarity": "ultra-rare",
     "role": "support",
     "quote": "Colonel Ruffs, reporting for duty!",
-    "iconUrl": "https://i.imgur.com/e8tWKQN.png",
+    "iconUrl": "/icons/ruffs.webp",
     "fileId": "ruffs",
     "voicelineIds": [
       "ruffs_vl1",
@@ -2208,7 +2208,7 @@
     "rarity": "ultra-rare",
     "role": "assassin",
     "quote": "Director Buzz, on set!",
-    "iconUrl": "https://i.imgur.com/OZVzFCH.png",
+    "iconUrl": "/icons/buzz.webp",
     "fileId": "buzz",
     "voicelineIds": [
       "buzz_vl1",
@@ -2258,7 +2258,7 @@
     "rarity": "ultra-rare",
     "role": "assassin",
     "quote": "Fang-tastic!",
-    "iconUrl": "https://i.imgur.com/er0FeQd.png",
+    "iconUrl": "/icons/fang.webp",
     "fileId": "fang",
     "voicelineIds": [
       "fang_vl1",
@@ -2304,7 +2304,7 @@
     "rarity": "ultra-rare",
     "role": "marksman",
     "quote": "Mommy knows best!",
-    "iconUrl": "https://i.imgur.com/MWzasBi.png",
+    "iconUrl": "/icons/eve.webp",
     "fileId": "eve",
     "voicelineIds": [
       "eve_vl1",
@@ -2351,7 +2351,7 @@
     "rarity": "ultra-rare",
     "role": "damage-dealer",
     "quote": "Let's rock!",
-    "iconUrl": "https://i.imgur.com/Fv4SoVw.png",
+    "iconUrl": "/icons/janet.webp",
     "fileId": "janet",
     "voicelineIds": [
       "janet_vl1",
@@ -2399,7 +2399,7 @@
     "rarity": "ultra-rare",
     "role": "damage-dealer",
     "quote": "Glug glug!",
-    "iconUrl": "https://i.imgur.com/kA2yYTE.png",
+    "iconUrl": "/icons/otis.webp",
     "fileId": "otis",
     "voicelineIds": [
       "otis_vl1"
@@ -2411,7 +2411,7 @@
     "rarity": "ultra-rare",
     "role": "tank",
     "quote": "Blockbuster!",
-    "iconUrl": "https://i.imgur.com/9xj4zll.png",
+    "iconUrl": "/icons/buster.webp",
     "fileId": "buster",
     "voicelineIds": [
       "buster_vl1",
@@ -2456,7 +2456,7 @@
     "rarity": "ultra-rare",
     "role": "support",
     "quote": "Pew!",
-    "iconUrl": "https://i.imgur.com/KpmI3nv.png",
+    "iconUrl": "/icons/gray.webp",
     "fileId": "gray",
     "voicelineIds": [
       "gray_vl1",
@@ -2469,7 +2469,7 @@
     "rarity": "ultra-rare",
     "role": "damage-dealer",
     "quote": "Observing...",
-    "iconUrl": "https://i.imgur.com/EDgtwJU.png",
+    "iconUrl": "/icons/r-t.webp",
     "fileId": "r-t",
     "voicelineIds": [
       "rt_vl1",
@@ -2521,7 +2521,7 @@
     "rarity": "ultra-rare",
     "role": "support",
     "quote": "I smell suffering, and I like it.",
-    "iconUrl": "https://i.imgur.com/tw0xrDO.png",
+    "iconUrl": "/icons/willow.webp",
     "fileId": "willow",
     "voicelineIds": [
       "willow_vl1",
@@ -2574,7 +2574,7 @@
     "rarity": "ultra-rare",
     "role": "support",
     "quote": "Hot dog! We have a wiener!",
-    "iconUrl": "https://i.imgur.com/Eqmjd6J.png",
+    "iconUrl": "/icons/doug.webp",
     "fileId": "doug",
     "voicelineIds": [
       "doug_vl1",
@@ -2635,7 +2635,7 @@
     "rarity": "ultra-rare",
     "role": "assassin",
     "quote": "Choo choo!",
-    "iconUrl": "https://i.imgur.com/PLjFAZq.png",
+    "iconUrl": "/icons/chuck.webp",
     "fileId": "chuck",
     "voicelineIds": [
       "chuck_vl1",
@@ -2678,7 +2678,7 @@
     "rarity": "ultra-rare",
     "role": "damage-dealer",
     "quote": "Let the show begin!",
-    "iconUrl": "https://i.imgur.com/yudMejg.png",
+    "iconUrl": "/icons/charlie.webp",
     "fileId": "charlie",
     "voicelineIds": [
       "charlie_vl1",
@@ -2728,7 +2728,7 @@
     "rarity": "ultra-rare",
     "role": "assassin",
     "quote": "Showtime!",
-    "iconUrl": "https://i.imgur.com/Zmg6tFD.png",
+    "iconUrl": "/icons/mico.webp",
     "fileId": "mico",
     "voicelineIds": [
       "mico_vl1",
@@ -2771,7 +2771,7 @@
     "rarity": "ultra-rare",
     "role": "assassin",
     "quote": "Sing for me!",
-    "iconUrl": "https://i.imgur.com/tRdGUY3.png",
+    "iconUrl": "/icons/melodie.webp",
     "fileId": "melodie",
     "voicelineIds": [
       "melodie_vl1",
@@ -2842,7 +2842,7 @@
     "rarity": "ultra-rare",
     "role": "assassin",
     "quote": "Nature calls!",
-    "iconUrl": "https://i.imgur.com/g7nIvx3.png",
+    "iconUrl": "/icons/lily.webp",
     "fileId": "lily",
     "voicelineIds": [
       "lily_vl1"
@@ -2922,7 +2922,7 @@
     "rarity": "ultra-rare",
     "role": "damage-dealer",
     "quote": "Living the lobster life!",
-    "iconUrl": "https://i.imgur.com/Ku3VSW5.png",
+    "iconUrl": "/icons/clancy.webp",
     "fileId": "clancy",
     "voicelineIds": [
       "clancy_vl1",
@@ -2975,7 +2975,7 @@
     "rarity": "ultra-rare",
     "role": "artillery",
     "quote": "I smell suffering, and I like it.",
-    "iconUrl": "https://i.imgur.com/z9Po4dw.png",
+    "iconUrl": "/icons/juju.webp",
     "fileId": "juju",
     "voicelineIds": [
       "juju_vl1",
@@ -3042,7 +3042,7 @@
     "rarity": "ultra-rare",
     "role": "tank",
     "quote": "I'm the rearlest",
-    "iconUrl": "https://i.imgur.com/vC1iChT.png",
+    "iconUrl": "/icons/ollie.webp",
     "tiktokEmbed": "\n      <blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/@bion329/video/7506166403628535048\" data-video-id=\"7506166403628535048\" style=\"max-width: 605px;min-width: 325px;\" > <section> <a target=\"_blank\" title=\"@bion329\" href=\"https://www.tiktok.com/@bion329?refer=embed\">@bion329</a> <p>オーリー和訳集【ブロスタ和訳】   #ブロスタ     #BrawlStars     #オーリー     #Ollie    #ゲーム    #ブロスタ好きと繋がりたい     #BrawlStarsFan     #アイドルヒーロー     #ブロスタ和訳   #shorts</p> <a target=\"_blank\" title=\"♬ オリジナル楽曲 - ビオン&#47;BION - ビオン&#47;BION【ブロスタ翻訳】\" href=\"https://www.tiktok.com/music/オリジナル楽曲-ビオンBION-7506166499309095681?refer=embed\">♬ オリジナル楽曲 - ビオン&#47;BION - ビオン&#47;BION【ブロスタ翻訳】</a> </section> </blockquote> <script async src=\"https://www.tiktok.com/embed.js\"></script>\n    ",
     "fileId": "ollie",
     "voicelineIds": []
@@ -3053,7 +3053,7 @@
     "rarity": "ultra-rare",
     "role": "controller",
     "quote": "I am feline feisty.",
-    "iconUrl": "https://i.imgur.com/f8Utac0.png",
+    "iconUrl": "/icons/phinks.webp",
     "tiktokEmbed": "\n      <blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/@bion329/video/7575707608439426321\" data-video-id=\"7575707608439426321\" style=\"max-width: 605px;min-width: 325px;\" > <section> <a target=\"_blank\" title=\"@bion329\" href=\"https://www.tiktok.com/@bion329?refer=embed\">@bion329</a> <p>フィンクス和訳集【ブロスタ和訳】 #ブロスタ #BrawlStars #Finx #フィンクス アラビア語頑張ったのでフォローしてください #ブロスタセリフ #エドガー #edgar #メロディー #Melody #ゲーム女子 #ブロスタ好きと繋がりたい #BrawlStarsFan #アイドルヒーロー #ブロスタ和訳 #shorts #シェリー #コルト #ブロック #リコ #スパイク #バーレイ #ジェシー #ニタ #ダイナマイク #ボウ #ティック #8ビット #エムズ #エル・プリモ #ブル #ポコ #ローサ #ジャッキー #カール #ダリル #ペニー #フランケン ー #オーティス #サム #バスター #チェスター #グレイ #マンディ #アールティー #ウィロー #メイジー #ハンク #コーデリアス #パール</p> <a target=\"_blank\" title=\"♬ オリジナル楽曲  - ビオン&#47;BION【ブロスタ翻訳】\" href=\"https://www.tiktok.com/music/オリジナル楽曲-ビオンBIONブロスタ翻訳-7575708199614008072?refer=embed\">♬ オリジナル楽曲  - ビオン&#47;BION【ブロスタ翻訳】</a> </section> </blockquote> <script async src=\"https://www.tiktok.com/embed.js\"></script>\n    ",
     "fileId": "phinks",
     "voicelineIds": []
@@ -3064,7 +3064,7 @@
     "rarity": "ultra-rare",
     "role": "damage-dealer",
     "quote": "Serving blast beats and broken teeth!",
-    "iconUrl": "https://i.imgur.com/Rul8olu.png",
+    "iconUrl": "/icons/lumi.webp",
     "fileId": "lumi",
     "voicelineIds": [
       "lumi_vl1",
@@ -3130,7 +3130,7 @@
     "rarity": "ultra-rare",
     "role": "support",
     "quote": "Singing king is ready to swing!",
-    "iconUrl": "https://i.imgur.com/T0ja8oC.png",
+    "iconUrl": "/icons/jeyon.webp",
     "fileId": "jeyon",
     "voicelineIds": [
       "jeyon_vl1",
@@ -3181,7 +3181,7 @@
     "rarity": "legend-rare",
     "role": "damage-dealer",
     "quote": "...",
-    "iconUrl": "https://i.imgur.com/BG7TOdf.png",
+    "iconUrl": "/icons/spike.webp",
     "tiktokEmbed": "\n      <blockquote class=\"tiktok-embed\" cite=\"https://www.tiktok.com/@bion329/video/7508313344944639252\" data-video-id=\"7508313344944639252\" style=\"max-width: 605px;min-width: 325px;\" > <section> <a target=\"_blank\" title=\"@bion329\" href=\"https://www.tiktok.com/@bion329?refer=embed\">@bion329</a> <p>スパイク和訳集【ブロスタ和訳】</p> <a target=\"_blank\" title=\"♬ オリジナル楽曲 - ビオン/BION - ビオン/BION【ブロスタ翻訳】\" href=\"https://www.tiktok.com/music/オリジナル楽曲-ビオンBION-7508313408844892929?refer=embed\">♬ オリジナル楽曲 - ビオン/BION - ビオン/BION【ブロスタ翻訳】</a> </section> </blockquote>\n    ",
     "fileId": "spike",
     "voicelineIds": []
@@ -3192,7 +3192,7 @@
     "rarity": "legend-rare",
     "role": "assassin",
     "quote": "I'm the boss of bosses!",
-    "iconUrl": "https://i.imgur.com/7Px47LD.png",
+    "iconUrl": "/icons/crow.webp",
     "fileId": "crow",
     "voicelineIds": [
       "crow_vl1",
@@ -3219,7 +3219,7 @@
     "rarity": "legend-rare",
     "role": "assassin",
     "quote": "Leon! Chameleon!",
-    "iconUrl": "https://i.imgur.com/IHufhXx.png",
+    "iconUrl": "/icons/leon.webp",
     "fileId": "leon",
     "voicelineIds": [
       "leon_vl1",
@@ -3250,7 +3250,7 @@
     "rarity": "legend-rare",
     "role": "support",
     "quote": "Sooo tired...",
-    "iconUrl": "https://i.imgur.com/GvldnNK.png",
+    "iconUrl": "/icons/sandy.webp",
     "fileId": "sandy",
     "voicelineIds": [
       "sandy_vl1",
@@ -3286,7 +3286,7 @@
     "rarity": "legend-rare",
     "role": "damage-dealer",
     "quote": "Feel the heat!",
-    "iconUrl": "https://i.imgur.com/66sCZ0H.png",
+    "iconUrl": "/icons/amber.webp",
     "fileId": "amber",
     "voicelineIds": [
       "amber_vl1",
@@ -3329,7 +3329,7 @@
     "rarity": "legend-rare",
     "role": "damage-dealer",
     "quote": "Let's do this!",
-    "iconUrl": "https://i.imgur.com/RlOGFQ7.png",
+    "iconUrl": "/icons/meg.webp",
     "fileId": "meg",
     "voicelineIds": [
       "meg_vl1",
@@ -3373,7 +3373,7 @@
     "rarity": "legend-rare",
     "role": "assassin",
     "quote": "To protect and Surge!",
-    "iconUrl": "https://i.imgur.com/fDU7dv1.png",
+    "iconUrl": "/icons/surge.webp",
     "fileId": "surge",
     "voicelineIds": [
       "surge_vl1",
@@ -3415,7 +3415,7 @@
     "rarity": "legend-rare",
     "role": "damage-dealer",
     "quote": "Surprise!",
-    "iconUrl": "https://i.imgur.com/fEHeyH0.png",
+    "iconUrl": "/icons/chester.webp",
     "fileId": "chester",
     "voicelineIds": [
       "chester_vl1",
@@ -3474,7 +3474,7 @@
     "rarity": "legend-rare",
     "role": "assassin",
     "quote": "Mush-mush!",
-    "iconUrl": "https://i.imgur.com/Wv4vxx5.png",
+    "iconUrl": "/icons/cordelius.webp",
     "fileId": "cordelius",
     "voicelineIds": [
       "cordelius_vl1",
@@ -3521,7 +3521,7 @@
     "rarity": "legend-rare",
     "role": "support",
     "quote": "Meow!",
-    "iconUrl": "https://i.imgur.com/5QJkniM.png",
+    "iconUrl": "/icons/kit.webp",
     "fileId": "kit",
     "voicelineIds": [
       "kit_vl1",
@@ -3573,7 +3573,7 @@
     "rarity": "legend-rare",
     "role": "tank",
     "quote": "Fear the dragon!",
-    "iconUrl": "https://i.imgur.com/egzyVCl.png",
+    "iconUrl": "/icons/draco.webp",
     "fileId": "draco",
     "voicelineIds": [
       "draco_vl1",
@@ -3629,7 +3629,7 @@
     "rarity": "legend-rare",
     "role": "assassin",
     "quote": "Only my heart is stronger than my blade.",
-    "iconUrl": "https://i.imgur.com/ixEeSWv.png",
+    "iconUrl": "/icons/kenji.webp",
     "fileId": "kenji",
     "voicelineIds": [
       "kenji_vl1",
@@ -3684,7 +3684,7 @@
     "rarity": "ultra-legend-rare",
     "role": "assassin",
     "quote": "A little wind, a little chaos.",
-    "iconUrl": "https://i.imgur.com/fcODLOk.png",
+    "iconUrl": "/icons/kaze.webp",
     "fileId": "kaze",
     "voicelineIds": [
       "kaze_ninja_vl1",

@@ -4,7 +4,7 @@
   "rarity": "hyper-rare",
   "role": "marksman",
   "quote": "I'm the bee's knees.",
-  "iconUrl": "https://i.imgur.com/ALIGGYf.png",
+  "iconUrl": "/icons/bea.webp",
   "voicelines": [
     {
       "id": "bea_vl1",

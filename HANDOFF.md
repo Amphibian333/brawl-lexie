@@ -66,7 +66,7 @@ git push
 
 #### 素材の置き場所（シリウス以降）
 
-- 既存92キャラ: 音声は `https://Amphibian333.github.io/<id>.mp3`、アイコンは imgur
+- 既存92キャラ: 音声は `https://Amphibian333.github.io/<id>.mp3`、アイコンは `icons/<id>.webp`（2026-12-29 に imgur から Fan Kit の公式ポートレートへ差し替え）
 - **シリウス以降: 音声は `audio/<id>.mp3`、アイコンは `icons/<fileId>.png` としてこのリポジトリに置く**
   - JSON では `"audioUrl": "/audio/sirius_vl1.mp3"`、`"iconUrl": "/icons/sirius.png"` のように **`/` 始まり**で書く（キャラページは `/brawler/<id>/` の深さにあるため）
   - アイコンは表示が正方形・円形切り抜きなので、**正方形に切り抜いてから**置く（元画像が横長だと詳細ページで潰れる）

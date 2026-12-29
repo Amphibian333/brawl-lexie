@@ -4,7 +4,7 @@
   "rarity": "hyper-rare",
   "role": "damage-dealer",
   "quote": "You are going in my scrapbook.",
-  "iconUrl": "https://i.imgur.com/9DDlC29.png",
+  "iconUrl": "/icons/colette.webp",
   "voicelines": [
     {
       "id": "colette_vl1",

@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "damage-dealer",
   "quote": "Glug glug!",
-  "iconUrl": "https://i.imgur.com/kA2yYTE.png",
+  "iconUrl": "/icons/otis.webp",
   "voicelines": [
     {
       "id": "otis_vl1",

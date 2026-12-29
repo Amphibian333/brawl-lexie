@@ -4,7 +4,7 @@
   "rarity": "hyper-rare",
   "role": "assassin",
   "quote": "Wheeeee!",
-  "iconUrl": "https://i.imgur.com/dSquiFi.png",
+  "iconUrl": "/icons/stu.webp",
   "voicelines": [
     {
       "id": "stu_vl1",

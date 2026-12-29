@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "artillery",
   "quote": "I smell suffering, and I like it.",
-  "iconUrl": "https://i.imgur.com/z9Po4dw.png",
+  "iconUrl": "/icons/juju.webp",
   "voicelines": [
     {
       "id": "juju_vl1",

@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "assassin",
   "quote": "Sing for me!",
-  "iconUrl": "https://i.imgur.com/tRdGUY3.png",
+  "iconUrl": "/icons/melodie.webp",
   "voicelines": [
     {
       "id": "melodie_vl1",

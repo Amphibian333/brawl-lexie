@@ -4,7 +4,7 @@
   "rarity": "rare",
   "role": "support",
   "quote": "Poco goes loco!",
-  "iconUrl": "https://i.imgur.com/R8VIQ4p.png",
+  "iconUrl": "/icons/poco.webp",
   "voicelines": [
     {
       "id": "poco_vl1",

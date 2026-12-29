@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "tank",
   "quote": "Blockbuster!",
-  "iconUrl": "https://i.imgur.com/9xj4zll.png",
+  "iconUrl": "/icons/buster.webp",
   "voicelines": [
     {
       "id": "buster_vl1",
