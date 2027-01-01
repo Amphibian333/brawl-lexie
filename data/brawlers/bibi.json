@@ -4,7 +4,7 @@
   "rarity": "hyper-rare",
   "role": "tank",
   "quote": "Batter up!",
-  "iconUrl": "https://i.imgur.com/6gu7mDo.png",
+  "iconUrl": "/icons/bibi.webp",
   "voicelines": [
     {
       "id": "bibi_vl1",

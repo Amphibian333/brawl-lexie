@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "support",
   "quote": "Singing king is ready to swing!",
-  "iconUrl": "https://i.imgur.com/T0ja8oC.png",
+  "iconUrl": "/icons/jeyon.webp",
   "voicelines": [
     {
       "id": "jeyon_vl1",

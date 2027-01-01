@@ -4,7 +4,7 @@
   "rarity": "ultra-legend-rare",
   "role": "assassin",
   "quote": "A little wind, a little chaos.",
-  "iconUrl": "https://i.imgur.com/fcODLOk.png",
+  "iconUrl": "/icons/kaze.webp",
   "voicelines": [
     {
       "id": "kaze_ninja_vl1",

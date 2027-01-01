@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "thrower",
   "quote": "Planting... complete.",
-  "iconUrl": "https://i.imgur.com/gceBqEc.png",
+  "iconUrl": "/icons/sprout.webp",
   "voicelines": [
     {
       "id": "sprout_vl1",

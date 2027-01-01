@@ -4,7 +4,7 @@
   "rarity": "rare",
   "role": "damage-dealer",
   "quote": "Bear! Attack!",
-  "iconUrl": "https://i.imgur.com/VMoSN9y.png",
+  "iconUrl": "/icons/nita.webp",
   "voicelines": [
     {
       "id": "nita_v1",

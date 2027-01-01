@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "damage-dealer",
   "quote": "Aggressive!",
-  "iconUrl": "https://i.imgur.com/W4vUWVC.png",
+  "iconUrl": "/icons/mr-p.webp",
   "voicelines": [
     {
       "id": "mrp_vl1",

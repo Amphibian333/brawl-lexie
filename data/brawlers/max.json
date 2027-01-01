@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "support",
   "quote": "Max energy!",
-  "iconUrl": "https://i.imgur.com/2EYXPdS.png",
+  "iconUrl": "/icons/max.webp",
   "voicelines": [
     {
       "id": "max_vl1",

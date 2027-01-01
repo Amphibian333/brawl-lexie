@@ -4,7 +4,7 @@
   "rarity": "hyper-rare",
   "role": "marksman",
   "quote": "(Mime sounds)",
-  "iconUrl": "https://i.imgur.com/7TUX7Ai.png",
+  "iconUrl": "/icons/shade.webp",
   "voicelines": [
     {
       "id": "shade_vl1",

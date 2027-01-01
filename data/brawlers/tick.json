@@ -4,7 +4,7 @@
   "rarity": "super-rare",
   "role": "thrower",
   "quote": "(Excited blathering)",
-  "iconUrl": "https://i.imgur.com/lpGYOED.png",
+  "iconUrl": "/icons/tick.webp",
   "voicelines": [
     {
       "id": "tick_vl1",

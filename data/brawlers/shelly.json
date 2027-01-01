@@ -4,7 +4,7 @@
   "rarity": "starting",
   "role": "damage-dealer",
   "quote": "Let's go get 'em!",
-  "iconUrl": "https://i.imgur.com/TgOjtzu.png",
+  "iconUrl": "/icons/shelly.webp",
   "voicelines": [
     {
       "id": "shelly_vl1",

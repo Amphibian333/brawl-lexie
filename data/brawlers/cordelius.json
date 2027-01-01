@@ -4,7 +4,7 @@
   "rarity": "legend-rare",
   "role": "assassin",
   "quote": "Mush-mush!",
-  "iconUrl": "https://i.imgur.com/Wv4vxx5.png",
+  "iconUrl": "/icons/cordelius.webp",
   "voicelines": [
     {
       "id": "cordelius_vl1",

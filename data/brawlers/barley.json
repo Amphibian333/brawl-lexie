@@ -4,7 +4,7 @@
   "rarity": "rare",
   "role": "thrower",
   "quote": "Ready to serve!",
-  "iconUrl": "https://i.imgur.com/nbH7MgT.png",
+  "iconUrl": "/icons/barley.webp",
   "voicelines": [
     {
       "id": "barley_vl1",

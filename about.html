@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" data-design="burohon" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
+    <script src="/design-boot.js"></script>
 
     <script
       async
@@ -17,20 +18,21 @@
     </script>
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>このサイトについて・運営者情報 | Lexie</title>
+    <title>このサイトについて・運営者情報 | ぶろほん（非公式）</title>
     <meta
       name="description"
-      content="Lexie（ブロスタ英語学習サイト）の運営者情報と制作方針。誰が、なぜ、どのようにセリフの和訳と解説を作っているかを公開しています。"
+      content="ぶろほん（ブロスタ非公式翻訳サイト）の運営者情報と制作方針。誰が、なぜ、どのようにセリフの和訳と解説を作っているかを公開しています。"
     />
     <link rel="canonical" href="https://brawl-lexie.vercel.app/about.html" />
     <link rel="icon" href="favicon.ico" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Noto+Sans+JP:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="/burohon.css" />
     <style>
       .policy-page {
         max-width: 720px;
@@ -51,7 +53,7 @@
         font-size: 1.05rem;
         margin: 36px 0 10px;
         padding-bottom: 6px;
-        border-bottom: 1px solid #333;
+        border-bottom: 1px solid var(--border-color);
       }
       .policy-page p,
       .policy-page li {
@@ -74,7 +76,7 @@
       .policy-meta {
         margin-top: 48px;
         padding-top: 16px;
-        border-top: 1px solid #333;
+        border-top: 1px solid var(--border-color);
         font-size: 0.85rem;
         color: var(--text-tertiary, #888);
       }
@@ -95,14 +97,14 @@
       {
         "@context": "https://schema.org",
         "@type": "AboutPage",
-        "name": "このサイトについて・運営者情報 | Lexie",
+        "name": "このサイトについて・運営者情報 | ぶろほん（非公式）",
         "url": "https://brawl-lexie.vercel.app/about.html",
         "inLanguage": "ja",
         "mainEntity": {
           "@type": "Person",
           "name": "あんふぃ",
           "alternateName": "ビオン/BION【ブロスタ翻訳】",
-          "description": "ブロスタ英語学習サイト「Lexie」の制作・運営者。英検準1級、IELTS overall 6.5。",
+          "description": "ブロスタ英語学習サイト「ぶろほん」の制作・運営者。英検準1級、IELTS overall 6.5。",
           "knowsLanguage": ["ja", "en"]
         },
         "publisher": {
@@ -114,7 +116,7 @@
   </head>
   <body>
     <main class="policy-page">
-      <a class="policy-back" href="./">&larr; Lexie トップへ戻る</a>
+      <a class="policy-back" href="./">&larr; ぶろほん トップへ戻る</a>
 
       <h1>このサイトについて・運営者情報</h1>
       <p class="updated">最終更新：2026年10月12日</p>
@@ -123,17 +125,17 @@
         誰が、なぜ、どのようにこのサイトを作っているかを公開しています。セリフの和訳と解説がどんな手順で作られ、どこで人の判断が入っているかまで書いています。
       </p>
 
-      <h2>1. Lexieとは</h2>
+      <h2>1. ぶろほんとは</h2>
       <p>
         ブロスタに登場する100体以上のキャラクターの音声と翻訳、そしてクイズ機能を介して、英語を楽しく学べるブロスタの翻訳サイトです。それに加えて、セリフ1つごとに「この英文でのポイント」「英文法」「豆知識」もあり、探究心のある方が学びを深められるWebサイトです。なお、本webサイトは、Supercellのファンコンテンツポリシーに準拠している非公式webサイトとして運営しています。
       </p>
 
       <h2>2. なぜ作ったか</h2>
       <p>
-        「Lexie」の作成のきっかけとして、私自身がブロスタをプレイしていて、キャラクターがなんて言っているのだろうかと純粋に気になったこと、そして私自身が多くの方に英語を楽しんでもらいたいという思いがあったからでした。例えば、バイロンの「<span
+        「ぶろほん」の作成のきっかけとして、私自身がブロスタをプレイしていて、キャラクターがなんて言っているのだろうかと純粋に気になったこと、そして私自身が多くの方に英語を楽しんでもらいたいという思いがあったからでした。例えば、バイロンの「<span
           class="about-quote"
           >The reptiles are growing restless.</span
-        >」という実際のセリフがあります。この純粋な興味、そして英語への熱意から始まり、初めはTiktokにブロスタのキャラクターのセリフを翻訳した動画を投稿していました。結果、多くの反響をいただいたことで、Webサイトとして制作することに価値があると考え、ブロスタの翻訳サイト「Lexie」として制作をスタートしました。
+        >」という実際のセリフがあります。この純粋な興味、そして英語への熱意から始まり、初めはTiktokにブロスタのキャラクターのセリフを翻訳した動画を投稿していました。結果、多くの反響をいただいたことで、Webサイトとして制作することに価値があると考え、ブロスタの翻訳サイト「ぶろほん」として制作をスタートしました。
       </p>
 
       <h2>3. 運営者は誰か</h2>

@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "assassin",
   "quote": "Director Buzz, on set!",
-  "iconUrl": "https://i.imgur.com/OZVzFCH.png",
+  "iconUrl": "/icons/buzz.webp",
   "voicelines": [
     {
       "id": "buzz_vl1",

@@ -4,7 +4,7 @@
   "rarity": "hyper-rare",
   "role": "damage-dealer",
   "quote": "Where there's smoke, there's fire.",
-  "iconUrl": "https://i.imgur.com/us6tzUY.png",
+  "iconUrl": "/icons/maisie.webp",
   "voicelines": [
     {
       "id": "maisie_vl1",

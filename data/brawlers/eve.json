@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "marksman",
   "quote": "Mommy knows best!",
-  "iconUrl": "https://i.imgur.com/MWzasBi.png",
+  "iconUrl": "/icons/eve.webp",
   "voicelines": [
     {
       "id": "eve_vl1",

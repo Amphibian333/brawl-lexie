@@ -83,7 +83,7 @@ function buildPage({ id, data }) {
   const vls = Array.isArray(data.voicelines) ? data.voicelines : [];
   // 検索結果に出るタイトル。括弧や数字を詰め込むと読みにくく、Google に書き換えられやすいので
   // 「○○のセリフ一覧」を先頭に置いた短い形にする（英語名・セリフ数は説明文と h1 に残す）
-  const title = `${data.name}のセリフ一覧・和訳｜ブロスタ英語ボイス - Lexie`;
+  const title = `${data.name}のセリフ一覧・和訳｜ブロスタ英語ボイス - ぶろほん（非公式）`;
   const desc = vls.length
     ? `ブロスタ「${data.name}」（${data.nameEn}）の英語セリフ全${vls.length}個を、ボイス再生・日本語訳・解説つきで紹介。代表セリフ「${stripTags(data.quote)}」の意味もわかります。`
     : `ブロスタ「${data.name}」（${data.nameEn}）のボイスページ。英語のセリフは準備中です。ほかのキャラのセリフは音声・日本語訳・解説つきで読めます。`;
@@ -166,7 +166,7 @@ function buildPage({ id, data }) {
     description: desc,
     inLanguage: "ja",
     url,
-    isPartOf: { "@type": "WebSite", name: "Lexie", url: SITE },
+    isPartOf: { "@type": "WebSite", name: "ぶろほん", url: SITE },
     about: { "@type": "Thing", name: `${data.name} (${data.nameEn}) - ブロスタ` },
     author: { "@type": "Person", name: "あんふぃ" },
   };
@@ -281,7 +281,7 @@ function buildPage({ id, data }) {
   const boot = `
     <style>
       /* h1 から p に降格したロゴの余白を、元の h1 と同じに戻す */
-      header .site-logo { margin: 0 0 10px; }
+      header .site-logo { margin: 0; }
       /* JSが動く環境では焼き込み本文を隠す。JSなし（クローラー含む）では表示される */
       .js-on .prerender-body { display: none; }
       .prerender-body { max-width: 900px; margin: 0 auto; padding: 20px 16px 60px; }

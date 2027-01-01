@@ -4,7 +4,7 @@
   "rarity": "super-rare",
   "role": "thrower",
   "quote": "Who wants some TNT?",
-  "iconUrl": "https://i.imgur.com/ZsiDNHX.png",
+  "iconUrl": "/icons/dynamike.webp",
   "voicelines": [
     {
       "id": "dynamike_vl1",
