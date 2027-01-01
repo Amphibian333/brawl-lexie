@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-design="c" data-theme="light">
+<html lang="ja" data-design="burohon" data-theme="dark">
 
 <head>
     <script>document.documentElement.className += " js-on";</script>
@@ -216,8 +216,12 @@
                 enterkeyhint="search"
               />
             </div>
-            <!-- Supercell Fan Kit の公式画像。案ごとに burohon.css で見せ方を変える -->
-            <div class="hero-art" role="img" aria-label="ブロスタのキャラクターたち"></div>
+            <!-- 見出しの絵。自作の絵ができたら burohon.css の .hero-art の説明どおりに置き換える -->
+            <div class="hero-art" aria-hidden="true">
+              <p class="hero-bubble"><b>Let's go!</b>行くぞ！</p>
+              <p class="hero-bubble is-sub"><b>Good vibes only!</b>いいバイブスだけでいこう！</p>
+              <p class="hero-bubble"><b>Winning.</b>勝ちだね。</p>
+            </div>
           </div>
           <!-- ピックアップ（中身は app.js の renderHomePickup が作る。検索中は隠す） -->
           <div id="home-pickup" class="home-pickup">

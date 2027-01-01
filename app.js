@@ -322,9 +322,9 @@
           document.getElementById("quiz").classList.remove("hidden");
           document.querySelector('[data-target="quiz"]').classList.add("active");
           // 全キャラの voicelines を先読み（クイズは全データが必要）
-          ensureAllBrawlersLoaded().then(() => {
-            if (typeof showQuizHome === "function") showQuizHome();
-          });
+          // 読み終わるのを待ってから画面を出すと、先に押したモード選択が取り消されるため、先に出す
+          showQuizHome();
+          ensureAllBrawlersLoaded();
         } else if (pageName === "changelog") {
           document.getElementById("changelog").classList.remove("hidden");
           document.querySelector('[data-target="changelog"]').classList.add("active");
@@ -1916,20 +1916,20 @@
         const themeToggleButton = document.createElement("button");
         themeToggleButton.id = "theme-toggle-btn";
         themeToggleButton.setAttribute("aria-label", "明るい画面と暗い画面を切り替える");
-        document.body.appendChild(themeToggleButton);
+        document.querySelector(".header-nav-container").appendChild(themeToggleButton);
         const currentTheme = localStorage.getItem("theme");
-        if (currentTheme !== "dark") {
+        if (currentTheme === "light") {
           document.body.classList.add("light-theme");
-          themeToggleButton.innerHTML = iconLabel("moon", "暗く");
+          themeToggleButton.innerHTML = iconLabel("moon", "ダーク");
         } else {
-          themeToggleButton.innerHTML = iconLabel("sun", "明るく");
+          themeToggleButton.innerHTML = iconLabel("sun", "ホワイト");
         }
         themeToggleButton.onclick = () => {
           document.body.classList.toggle("light-theme");
           let t = document.body.classList.contains("light-theme")
             ? "light"
             : "dark";
-          themeToggleButton.innerHTML = t === "light" ? iconLabel("moon", "暗く") : iconLabel("sun", "明るく");
+          themeToggleButton.innerHTML = t === "light" ? iconLabel("moon", "ダーク") : iconLabel("sun", "ホワイト");
           document.documentElement.dataset.theme = t; // burohon.css の明暗
           localStorage.setItem("theme", t);
         };
@@ -2413,6 +2413,12 @@
         if (config.scope === 'deck' && !config.scopeIds) {
           alert('単語帳を選んでください。');
           return;
+        }
+        _quizStarting = true;
+        try {
+          await ensureAllBrawlersLoaded();
+        } finally {
+          _quizStarting = false;
         }
         // リスニング/キャラ当ては、音声ファイルが実際にあるセリフだけを出題する
         let preselected;
