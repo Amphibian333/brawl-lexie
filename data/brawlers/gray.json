@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "support",
   "quote": "Pew!",
-  "iconUrl": "https://i.imgur.com/KpmI3nv.png",
+  "iconUrl": "/icons/gray.webp",
   "voicelines": [
     {
       "id": "gray_vl1",

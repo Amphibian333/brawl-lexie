@@ -4,7 +4,7 @@
   "rarity": "super-rare",
   "role": "marksman",
   "quote": "Player 1, get ready!",
-  "iconUrl": "https://i.imgur.com/NoYd8bu.png",
+  "iconUrl": "/icons/8-bit.webp",
   "voicelines": [
     {
       "id": "8bit_vl1",

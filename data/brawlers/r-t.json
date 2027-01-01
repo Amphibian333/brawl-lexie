@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "damage-dealer",
   "quote": "Observing...",
-  "iconUrl": "https://i.imgur.com/EDgtwJU.png",
+  "iconUrl": "/icons/r-t.webp",
   "voicelines": [
     {
       "id": "rt_vl1",

@@ -4,7 +4,7 @@
   "rarity": "legend-rare",
   "role": "assassin",
   "quote": "I'm the boss of bosses!",
-  "iconUrl": "https://i.imgur.com/7Px47LD.png",
+  "iconUrl": "/icons/crow.webp",
   "voicelines": [
     {
       "id": "crow_vl1",

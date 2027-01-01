@@ -4,7 +4,7 @@
   "rarity": "hyper-rare",
   "role": "marksman",
   "quote": "The Goldarm Gang never forgets.",
-  "iconUrl": "https://i.imgur.com/3gNXBGu.png",
+  "iconUrl": "/icons/belle.webp",
   "voicelines": [
     {
       "id": "belle_vl1",

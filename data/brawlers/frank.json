@@ -4,7 +4,7 @@
   "rarity": "hyper-rare",
   "role": "tank",
   "quote": "(Roars)",
-  "iconUrl": "https://i.imgur.com/6qyk4m7.png",
+  "iconUrl": "/icons/frank.webp",
   "voicelines": [
     {
       "id": "frank_vl1",

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- ぶろほんのボタン用アイコン（自作）。ロゴに合わせて角と直線でそろえる。色は使う側の文字色 -->
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 3 21 12 6 21z"/></symbol>
+  <symbol id="stop" viewBox="0 0 24 24"><path fill="currentColor" d="M5 5h14v14H5z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path fill="currentColor" d="M5 4h5v16H5zM14 4h5v16h-5z"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path fill="currentColor" d="M4 4h3.5v16H4zM20 4v16L8.5 12z"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 4H20v16h-3.5zM4 4v16l11.5-8z"/></symbol>
+  <symbol id="rec" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4.5a7.5 7.5 0 1 1 0 15 7.5 7.5 0 0 1 0-15z"/></symbol>
+  <symbol id="shuffle" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M2 7h4.5l9 10H21M2 17h4.5l2.6-2.9M12.9 9.9 15.5 7H21M18 3.5 21.5 7 18 10.5M18 13.5l3.5 3.5-3.5 3.5"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M8.5 3h7v11h-7zM5 11v4l3 3h8l3-3v-4M12 18v4"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="deck" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M14 3H4v18h12v-7M8 3v18M19 3v8M15 7h8"/></symbol>
+  <symbol id="heart" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M12 20.5 2.8 11.3V7L6.8 3.5 12 8l5.2-4.5 4 3.5v4.3z"/></symbol>
+  <symbol id="sound" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M3 9h4l6-5v16l-6-5H3zM16.5 8l3 4-3 4"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M2 12l5.5-6h9L22 12l-5.5 6h-9zM10 10h4v4h-4z"/></symbol>
+  <symbol id="eye-off" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M2 12l5.5-6h9L22 12l-5.5 6h-9zM10 10h4v4h-4zM4 21 20 3"/></symbol>
+  <symbol id="swap" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M3 8h17M16 4l4 4-4 4M21 16H4M8 12l-4 4 4 4"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M4 12.5 9.5 18 20 6"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M4 15.5l8-8 8 8"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M4 8.5l8 8 8-8"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M8 8h8v8H8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.5l4 4"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><path fill="var(--ic-fill, none)" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3 21 21"/></symbol>
+</svg>

@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "support",
   "quote": "Try my new concoction!",
-  "iconUrl": "https://i.imgur.com/9eynJ6x.png",
+  "iconUrl": "/icons/byron.webp",
   "voicelines": [
     {
       "id": "byron_vl1",

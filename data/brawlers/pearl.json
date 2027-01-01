@@ -4,7 +4,7 @@
   "rarity": "hyper-rare",
   "role": "damage-dealer",
   "quote": "Revenge is a dish best served straight from the oven.",
-  "iconUrl": "https://i.imgur.com/XowsJg3.png",
+  "iconUrl": "/icons/pearl.webp",
   "voicelines": [
     {
       "id": "pearl_vl1",

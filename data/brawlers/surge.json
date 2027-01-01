@@ -4,7 +4,7 @@
   "rarity": "legend-rare",
   "role": "assassin",
   "quote": "To protect and Surge!",
-  "iconUrl": "https://i.imgur.com/fDU7dv1.png",
+  "iconUrl": "/icons/surge.webp",
   "voicelines": [
     {
       "id": "surge_vl1",

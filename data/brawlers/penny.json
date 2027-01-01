@@ -4,7 +4,7 @@
   "rarity": "super-rare",
   "role": "marksman",
   "quote": "Ha ha!",
-  "iconUrl": "https://i.imgur.com/OgadT6n.png",
+  "iconUrl": "/icons/penny.webp",
   "voicelines": [
     {
       "id": "penny_vl1",

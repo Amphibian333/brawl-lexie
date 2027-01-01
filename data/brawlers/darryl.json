@@ -4,7 +4,7 @@
   "rarity": "super-rare",
   "role": "assassin",
   "quote": "That's how I roll!",
-  "iconUrl": "https://i.imgur.com/1xnozNB.png",
+  "iconUrl": "/icons/darryl.webp",
   "voicelines": [
     {
       "id": "darryl_vl1",

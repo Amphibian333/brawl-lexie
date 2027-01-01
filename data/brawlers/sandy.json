@@ -4,7 +4,7 @@
   "rarity": "legend-rare",
   "role": "support",
   "quote": "Sooo tired...",
-  "iconUrl": "https://i.imgur.com/GvldnNK.png",
+  "iconUrl": "/icons/sandy.webp",
   "voicelines": [
     {
       "id": "sandy_vl1",

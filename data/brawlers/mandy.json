@@ -4,7 +4,7 @@
   "rarity": "hyper-rare",
   "role": "marksman",
   "quote": "Mandy's candy!",
-  "iconUrl": "https://i.imgur.com/C0497Vl.png",
+  "iconUrl": "/icons/mandy.webp",
   "voicelines": [
     {
       "id": "mandy_vl1",
