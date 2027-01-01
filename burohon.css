@@ -1090,6 +1090,7 @@ html[data-design="c"] .hero-art {
   right: 0;
   width: 66%;
   height: 480px;
+  clip-path: inset(0 0 0 2px); /* 端の1pxに絵がにじんで線が見えるのを防ぐ */
   background:
     linear-gradient(90deg, #263361 2%, rgba(38, 51, 97, 0) 45%),
     linear-gradient(0deg, #263361 2%, rgba(38, 51, 97, 0) 38%),
