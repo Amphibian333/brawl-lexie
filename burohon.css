@@ -1010,8 +1010,8 @@ html[data-design] .hero-tagline .nb {
 html[data-design] #hero .search-container.hero-search {
   width: 440px;
 }
-/* 見出しの右：ロゴと同じ形の吹き出し。自作の絵ができたら置き換える場所
-   （横1600×縦960px くらいの画像を hero-own.webp という名前で置き、index.html の .hero-art に has-photo を付ける） */
+/* 見出しの右の絵：hero-own.webp（前のサイトの背景画像、1600×900）。
+   index.html の .hero-art から has-photo を外すと、代わりにロゴと同じ形の吹き出しが出る */
 html[data-design] .hero-art {
   position: absolute;
   top: 0;
