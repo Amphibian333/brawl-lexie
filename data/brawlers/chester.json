@@ -4,7 +4,7 @@
   "rarity": "legend-rare",
   "role": "damage-dealer",
   "quote": "Surprise!",
-  "iconUrl": "https://i.imgur.com/fEHeyH0.png",
+  "iconUrl": "/icons/chester.webp",
   "voicelines": [
     {
       "id": "chester_vl1",

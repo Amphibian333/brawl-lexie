@@ -4,7 +4,7 @@
   "rarity": "hyper-rare",
   "role": "marksman",
   "quote": "I'm sugar and spice.",
-  "iconUrl": "https://i.imgur.com/YH8mKTr.png",
+  "iconUrl": "/icons/piper.webp",
   "voicelines": [
     {
       "id": "piper_vl1",

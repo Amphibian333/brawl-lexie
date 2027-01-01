@@ -18,13 +18,13 @@
   // ここから下はテストURLだけ：アクセス解析に自分たちの確認を混ぜない
   window["ga-disable-G-G58S8NL2BQ"] = true;
 
-  // 3案の切り替え。?design=b のようにURLでも指定できる
-  var NAMES = { a: "A しろ", b: "B きいろ", c: "C こん" };
+  // 4案の切り替え。?design=b のようにURLでも指定できる
+  var NAMES = { a: "A しろ", b: "B きいろ", c: "C こん", d: "D よる" };
   var asked = new URLSearchParams(location.search).get("design");
-  var current = NAMES[asked] ? asked : read("burohon_design");
-  if (!NAMES[current]) current = "b"; // 12-28 オーナーの仮決定
+  var current = NAMES[asked] ? asked : read("burohon_ui");
+  if (!NAMES[current]) current = "c"; // 2027-01-01 の4案。オーナーの選択待ち
   root.dataset.design = current;
-  save("burohon_design", current);
+  save("burohon_ui", current);
 
   document.addEventListener("DOMContentLoaded", function () {
     var bar = document.createElement("div");
@@ -39,7 +39,7 @@
       button.onclick = function () {
         current = key;
         root.dataset.design = key;
-        save("burohon_design", key);
+        save("burohon_ui", key);
         bar.querySelectorAll("button").forEach(function (b) {
           b.setAttribute("aria-pressed", String(b === button));
         });

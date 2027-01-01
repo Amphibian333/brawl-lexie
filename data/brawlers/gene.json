@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "support",
   "quote": "Hablalalah!",
-  "iconUrl": "https://i.imgur.com/ATnuFB3.png",
+  "iconUrl": "/icons/gene.webp",
   "voicelines": [
     {
       "id": "gene_vl1",

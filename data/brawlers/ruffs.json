@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "support",
   "quote": "Colonel Ruffs, reporting for duty!",
-  "iconUrl": "https://i.imgur.com/e8tWKQN.png",
+  "iconUrl": "/icons/ruffs.webp",
   "voicelines": [
     {
       "id": "ruffs_vl1",

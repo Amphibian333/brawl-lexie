@@ -4,7 +4,7 @@
   "rarity": "legend-rare",
   "role": "assassin",
   "quote": "Only my heart is stronger than my blade.",
-  "iconUrl": "https://i.imgur.com/ixEeSWv.png",
+  "iconUrl": "/icons/kenji.webp",
   "voicelines": [
     {
       "id": "kenji_vl1",

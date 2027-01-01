@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-design="a" data-theme="light">
+<html lang="ja" data-design="c" data-theme="light">
 
 <head>
     <script>document.documentElement.className += " js-on";</script>
@@ -30,14 +30,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap"
       rel="stylesheet"
     />
 
-    <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-    <link rel="shortcut icon" href="/favicon.ico?v=2" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png?v=3" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="shortcut icon" href="/favicon.ico?v=3" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
     <meta name="apple-mobile-web-app-title" content="ぶろほん" />
     <link rel="manifest" href="/site.webmanifest" />
 
@@ -75,19 +75,15 @@
           <span class="update-banner-short">新キャラ4体追加！ </span>
           <span class="update-banner-link" id="update-banner-link" data-href="/brawler/ruby/">聞いてみる</span>
         </span>
-        <button class="update-banner-close" id="update-banner-close" aria-label="バナーを閉じる">✕</button>
+        <button class="update-banner-close" id="update-banner-close" aria-label="バナーを閉じる"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#close"></use></svg></button>
       </div>
     <header>
       <div class="header-nav-container">
         <p class="site-logo">
           <a class="logo-link" href="/">
-            <svg class="logo-mark" viewBox="0 0 430 156" aria-hidden="true"><use href="/logo-burohon.svg#logo"></use></svg>
-            <span class="logo-name">ぶろほん</span>
+            <img class="logo-mark" src="/logo-burohon.svg?v=3" alt="ぶろほん ブロスタ非公式翻訳サイト" width="579" height="196" />
           </a>
-          <span class="logo-text">
-            <span class="logo-tag">ブロスタ非公式翻訳サイト</span>
-            <span class="header-seo-text">全111キャラのセリフ集・和訳</span>
-          </span>
+          <span class="header-seo-text">全111キャラのセリフ集・和訳</span>
         </p>
         <nav>
           <ul>
@@ -295,7 +291,7 @@
                 enterkeyhint="search"
               />
             </div>
-            <!-- 前のサイトの背景画像。B案（きいろ）だけでコマのように見せる -->
+            <!-- Supercell Fan Kit の公式画像。案ごとに burohon.css で見せ方を変える -->
             <div class="hero-art" role="img" aria-label="ブロスタのキャラクターたち"></div>
           </div>
           <!-- ピックアップ（中身は app.js の renderHomePickup が作る。検索中は隠す） -->
@@ -397,7 +393,7 @@
                   id="show-voicelines-only"
                   style="transform: scale(1.5)"
                 />
-                💬 セリフのみ表示する
+                セリフのみ表示する
               </label>
             </div>
           </div>
@@ -455,7 +451,7 @@
             style="text-align: center; padding: 50px; display: none"
           >
             <p style="font-size: 1.5em; color: var(--text-tertiary)">
-              まだ登録されていません 😿
+              まだ登録されていません
             </p>
             <button
               onclick="switchPage('home')"
@@ -473,13 +469,13 @@
           <div id="deck-list-view">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
               <h2 class="section-title" style="border:none; padding:0; margin:0;">単語帳</h2>
-              <button id="create-deck-btn" class="btn">＋ 新規作成</button>
+              <button id="create-deck-btn" class="btn"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#plus"></use></svg><span class="ic-label">新規作成</span></button>
             </div>
             <div id="deck-grid" class="deck-grid"></div>
             <div id="empty-decks-state" style="display:none; text-align:center; padding:60px 20px;">
-              <p style="font-size:2em; margin-bottom:12px;">📚</p>
+              <p class="empty-ic"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#deck"></use></svg></p>
               <p style="color:var(--text-secondary); font-size:1.05em;">単語帳がまだありません</p>
-              <p style="color:var(--text-tertiary); margin-top:8px; font-size:0.9em;">「＋ 新規作成」から作ってみよう！</p>
+              <p style="color:var(--text-tertiary); margin-top:8px; font-size:0.9em;">「新規作成」から作ってみよう！</p>
             </div>
           </div>
           <div id="deck-detail-view" style="display:none;">
@@ -540,8 +536,8 @@
             <div class="quiz-settings-section">
               <h3 class="quiz-settings-label">出題範囲</h3>
               <label class="quiz-radio"><input type="radio" name="quiz-scope" value="all" checked> 全111キャラ</label>
-              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="favorites"> ❤️ お気に入りセリフから</label>
-              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="deck"> 📚 単語帳から</label>
+              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="favorites"> お気に入りセリフから</label>
+              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="deck"> 単語帳から</label>
               <div id="quiz-scope-deck-select" style="display:none; margin-left:24px; margin-top:8px;">
                 <select id="quiz-scope-deck-id" style="padding:8px 12px; border-radius:8px; background:var(--surface-color); border:1px solid var(--border-color); color:var(--text-primary); max-width:100%;"></select>
               </div>
@@ -570,13 +566,13 @@
               <h3 class="quiz-settings-label">難易度</h3>
               <div class="quiz-pill-group" id="quiz-difficulty">
                 <button class="quiz-pill active" data-value="normal">通常</button>
-                <button class="quiz-pill" data-value="hard">ハード🔥</button>
+                <button class="quiz-pill" data-value="hard">ハード</button>
               </div>
               <p style="margin-top:8px; font-size:0.8em; color:var(--text-tertiary);">ハード: 不正解の選択肢が同じキャラの他セリフから出題されます（並び替えは通常と同じ）</p>
             </div>
 
             <div style="margin-top:32px; text-align:center;">
-              <button class="btn" id="quiz-start-btn" style="font-size:1.15em; padding:14px 40px;">▶ クイズ開始</button>
+              <button class="btn" id="quiz-start-btn" style="font-size:1.15em; padding:14px 40px;">クイズを始める</button>
             </div>
           </div>
 
@@ -594,7 +590,7 @@
               <div id="quiz-arrange-answer" class="quiz-arrange-answer"></div>
               <div id="quiz-arrange-pool" class="quiz-arrange-pool"></div>
               <div style="text-align:center; margin-top:16px;">
-                <button id="quiz-arrange-submit" class="btn" disabled>✓ 確認</button>
+                <button id="quiz-arrange-submit" class="btn" disabled>確認</button>
                 <button id="quiz-arrange-reset" class="btn btn-secondary" style="margin-left:8px;">リセット</button>
               </div>
             </div>
@@ -634,7 +630,7 @@
 
     <footer class="fan-policy-footer">
       <p style="font-size: 11px; color: var(--text-tertiary); margin-bottom: 6px;">
-        🚧 一部機能はベータ版です。リクエスト・フィードバック募集中！
+        一部機能はベータ版です。リクエスト・フィードバック募集中！
       </p>
       <p>
         このコンテンツは非公式であり、Supercellによる承認を受けていません。ファンコンテンツに関する詳細は、Supercellのファンコンテンツポリシーをご覧ください（<a
@@ -668,7 +664,8 @@
             rel="noopener"
             >Brawl Stars Wiki (Fandom)</a
           ><br />
-          画像・攻略情報参考：Gamewith<br />
+          画像：<a href="https://fankit.supercell.com/" target="_blank" rel="noopener">Supercell Fan Kit</a><br />
+          攻略情報参考：Gamewith<br />
           キャラクター著作権：© Supercell
         </p>
       </div>
@@ -679,19 +676,19 @@
       target="_blank"
       id="request-btn"
       rel="noopener noreferrer"
-      >📢 リクエスト</a
+      ><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#edit"></use></svg><span class="ic-label">リクエスト</span></a
     >
 
     <div id="sticky-audio-player">
       <div class="sticky-info">
-        <div class="playing-title">Now Playing</div>
+        <div class="playing-title">再生中</div>
         <div id="sticky-now-playing-text">セリフを再生中...</div>
       </div>
       <div class="sticky-controls">
-        <button id="sticky-prev">⏮</button>
-        <button id="sticky-play-pause">▶</button>
-        <button id="sticky-next">⏭</button>
-        <button id="sticky-shuffle">🔀</button>
+        <button id="sticky-prev"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#prev"></use></svg><span class="ic-label">前へ</span></button>
+        <button id="sticky-play-pause"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#play"></use></svg><span class="ic-label">再生</span></button>
+        <button id="sticky-next"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#next"></use></svg><span class="ic-label">次へ</span></button>
+        <button id="sticky-shuffle"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#shuffle"></use></svg><span class="ic-label">シャッフル</span></button>
       </div>
     </div>
 
@@ -703,9 +700,9 @@
     <!-- デッキ選択ドロワー -->
     <div id="deck-picker-overlay" style="display:none;">
       <div id="deck-picker-sheet">
-        <div class="deck-picker-title">📚 単語帳に追加</div>
+        <div class="deck-picker-title">単語帳に追加</div>
         <div id="deck-picker-list"></div>
-        <button class="deck-picker-new-btn" id="deck-picker-new-btn">＋ 新しい単語帳を作る</button>
+        <button class="deck-picker-new-btn" id="deck-picker-new-btn"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#plus"></use></svg><span class="ic-label">新しい単語帳を作る</span></button>
         <button class="deck-picker-close-btn" id="deck-picker-close-btn">閉じる</button>
       </div>
     </div>
@@ -725,7 +722,7 @@
       .prerender-nav a { color: var(--accent-primary); text-decoration: none; font-size: 0.9em; }
       @media (max-width: 560px) { .prerender-nav ul { grid-template-columns: 1fr; } }
     </style>
-    <script type="application/json" id="brawler-prerender-data">{"name":"ジャッキー","nameEn":"Jacky","rarity":"super-rare","role":"tank","quote":"What the drill was that?!","iconUrl":"https://i.imgur.com/UCq9Vq3.png","voicelines":[{"id":"jacky_vl1","quote":"Let's go kick some drill!","translation":"よっしゃ、ドリルかましに行くぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"kick some butt/ass\"（ぶちのめす）という攻撃的なスラングを、彼女のテーマである \"drill\" に置き換えたユニークな表現です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Let's go + 動詞\" は「～しに行こう！」というカジュアルな誘いの形です。","audioUrl":"/audio/jacky_vl1.mp3"},{"id":"jacky_vl2","quote":"Ha, I'm wicked good!","translation":"ハッ、あたし超つえーから！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"wicked\" は、特にアメリカのニューイングランド地方で使われるスラングで、「とても、すごく」という意味の強調語です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>副詞として形容詞 \"good\" を修飾しています。","audioUrl":"/audio/jacky_vl2.mp3"},{"id":"jacky_vl3","quote":"Hey! Leave me alone.","translation":"ちょっと！ほっといてよ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>攻撃されたり、しつこくされたりした時に使う、怒りや苛立ちのこもったセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>動詞 \"Leave\" で始まる命令文です。","audioUrl":"/audio/jacky_vl3.mp3"},{"id":"jacky_vl4","quote":"Ha! Got you good.","translation":"ハッ！うまくやったぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"got you good\" は「うまくやった」「一杯食わせた」「しっかり当てた」といった意味の口語表現です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"get someone good\" で「（人）をうまくやっつける」というニュアンスになります。","audioUrl":"/audio/jacky_vl4.mp3"},{"id":"jacky_vl5","quote":"I'll stick a drill in your drill!","translation":"ドリルをお前のドリルにぶち込むぞ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>過激な言葉（ナイフなど）を、自身のテーマである \"drill\" に置き換えることで、放送禁止用語を回避しつつ攻撃的な意志を示す、ジャッキー特有の言葉遊びです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>未来形 \"I will\" を使った脅し文句です。","audioUrl":"/audio/jacky_vl5.mp3"},{"id":"jacky_vl6","quote":"Drill skills? Yeah!","translation":"ドリルスキル？あったりまえよ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>自分の能力（ドリルスキル）について問われ、自信満々に即答する威勢のいいセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>省略された質問に \"Yeah!\" だけで答える、非常にカジュアルな会話形式です。","audioUrl":"/audio/jacky_vl6.mp3"},{"id":"jacky_vl7","quote":"Time to go to work.","translation":"さーて、お仕事の時間だ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>これから始まる戦いを「仕事」と捉えている、プロフェッショナルな一面が垣間見えるセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Time to + 動詞\" で「～する時間だ」という定番の表現です。","audioUrl":"/audio/jacky_vl7.mp3"},{"id":"jacky_vl8","quote":"Jacked up Jacky does it again.","translation":"最強ジャッキー、またやったぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"jacked up\" は「興奮している」「筋肉隆々の」「テンションが高い」といった意味のスラング。自分の名前とかけています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>自分を三人称で語ることで、客観的な事実のように自分の功績をアピールしています。","audioUrl":"/audio/jacky_vl8.mp3"},{"id":"jacky_vl9","quote":"You dirty drill!","translation":"このクソドリル野郎！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"dirty\" は「汚い」の他に「卑怯な」という意味もあり、相手への罵り言葉として使われます。ここでも不適切な単語の代わりに \"drill\" を使っています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>「You + 形容詞 + 名詞」の形で相手を罵る際の典型的な言い方です。","audioUrl":"/audio/jacky_vl9.mp3"},{"id":"jacky_vl10","quote":"That's what you get!","translation":"当然の報いだね！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>相手が悪いことをした結果、罰が当たったというような場面で使う決まり文句。「自業自得だ」というニュアンスです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>関係代名詞 \"what\" を使った構文です。","audioUrl":"/audio/jacky_vl10.mp3"},{"id":"jacky_vl11","quote":"drill and drill, and drill, and also drill!","translation":"ドリル！ドリル！ドリル！そしてまたドリルだ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>意味よりもリズムと勢いを重視し、「ドリル」という単語を連呼することで、彼女のキャラクター性（ドリル狂）を強調しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>単語の羅列による表現です。","audioUrl":"/audio/jacky_vl11.mp3"},{"id":"jacky_vl12","quote":"Jacky laughs","translation":"（ジャッキーの豪快な笑い）","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>感情豊かで、戦いを楽しんでいる様子が伝わる効果音です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>主語 \"Jacky\" に続く三人称単数現在の動詞。行動を描写しています。","audioUrl":"/audio/jacky_vl12.mp3"},{"id":"jacky_vl13","quote":"I'll fix this situation.","translation":"あたしがこの状況、なんとかしてやるよ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>建設作業員らしい \"fix\"（修理する）という単語を、「状況を改善する」「問題を解決する」という意味で使っています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>未来形 \"I will\" を使った、意志の強い発言です。","audioUrl":"/audio/jacky_vl13.mp3"},{"id":"jacky_vl14","quote":"This is one wicked rippa!","translation":"こりゃマジで最高だぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"wicked rippa!\" はオーストラリア英語のスラングで、「すごく良いもの」「最高のもの」を意味します。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"one\" はここでは \"a\" の強調形のような役割で使われています。\u003cbr>\u003cbr>\u003cstrong>🧠豆知識:\u003c/strong>\u003cbr>\"ripper\" はオーストラリアで「素晴らしい」を意味する一般的なスラングで、\"rippa\" はそのくだけた発音です。","audioUrl":"/audio/jacky_vl14.mp3"},{"id":"jacky_vl15","quote":"Why, I oughta...","translation":"あぁん？やんのか、コラ…！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"I ought to...\"（私は～すべきだ）と言いかけることで、怒りで次の言葉が出てこない様子を表現する、古風でコミカルな言い回しです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>助動詞 \"ought to\" を使った文の途中で言葉を切っています。\u003cbr>\u003cbr>\u003cstrong>🧠豆知識:\u003c/strong>\u003cbr>古いアメリカのカートゥーンなどで、キャラクターが怒りを爆発させる直前によく使われるセリフです。","audioUrl":"/audio/jacky_vl15.mp3"},{"id":"jacky_vl16","quote":"Ha! I got plenty more where that came from.","translation":"ハッ！こんなのまだまだ序の口よ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>「それが出てきた場所には、まだたくさんある」というのが直訳。自分の攻撃や能力が、まだまだ底をついていないことを見せつける余裕のセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>関係副詞 \"where\" を使ったイディオム（慣用句）です。","audioUrl":"/audio/jacky_vl16.mp3"},{"id":"jacky_vl17","quote":"Seriously? drill this!","translation":"マジで？クソくらえだ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"drill this!\" は、怒りや苛立ちを表す \"screw this!\"（もうどうでもいい、クソくらえ）の婉曲表現です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文の形で、強い拒絶や怒りを示します。","audioUrl":"/audio/jacky_vl17.mp3"},{"id":"jacky_vl18","quote":"Drilla!","translation":"ドリラァーッ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>自分の象徴である「ドリル」を、技名のように、あるいは単なる雄叫びとして叫んでいます。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>感嘆詞的な単語です。","audioUrl":"/audio/jacky_vl18.mp3"},{"id":"jacky_vl19","quote":"Outta my way, jabroni.","translation":"どきな、この雑魚が！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Outta\" は \"Out of\" の口語的な短縮形です。\u003c/li>\u003cli>\"jabroni\" はプロレス由来のスラングで、「やられ役のレスラー」「価値のないやつ」といった意味の侮蔑語です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文と呼びかけの組み合わせです。\u003cbr>\u003cbr>\u003cstrong>🧠豆知識:\u003c/strong>\u003cbr>\"jabroni\" は、プロレスラーのザ・ロック（俳優ドウェイン・ジョンソン）が広めたことで非常に有名になりました。","audioUrl":"/audio/jacky_vl19.mp3"},{"id":"jacky_vl20","quote":"drill yeah!","translation":"ドリル最高ー！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>強い同意や興奮を表す \"Hell yeah!\" を、彼女らしく \"drill yeah!\" に置き換えた表現です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>感嘆詞の変形です。","audioUrl":"/audio/jacky_vl20.mp3"},{"id":"jacky_vl21","quote":"Holy drill!","translation":"なんてこった！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>強い驚きを表す \"Holy cow!\" や \"Holy crap!\" といった表現の \"Holy\" を使い、不適切な単語の代わりに \"drill\" を入れています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>感嘆詞の定型句をもじったものです。","audioUrl":"/audio/jacky_vl21.mp3"},{"id":"jacky_vl22","quote":"How do you like them apples?","translation":"どうだ、まいったか！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>相手を打ち負かしたり、やり込めたりした時に使う、アメリカ英語の非常に口語的な煽り文句。「この結果をどう思う？（悔しいだろ？）」というニュアンスです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>疑問文の形をとった、挑発的なイディオムです。\u003cbr>\u003cbr>\u003cstrong>🧠豆知識:\u003c/strong>\u003cbr>映画『グッド・ウィル・ハンティング/旅立ち』の名シーンで使われたことでも知られています。","audioUrl":"/audio/jacky_vl22.mp3"},{"id":"jacky_vl23","quote":"What the drill was that?!","translation":"今のドリルは何なんだよ！？","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"What the hell...?\" という、怒りや混乱を強調する疑問文の \"hell\" の部分を \"drill\" に置き換えた、ジャッキー流の表現です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>強調の \"the + [不適切な単語]\" という形を、彼女のテーマでパロディ化しています。","audioUrl":"/audio/jacky_vl23.mp3"},{"id":"jacky_vl24","quote":"It's drillin' time!","translation":"ドリルの時間だぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>「さあ、やるぞ！」という戦闘開始の合図。「It's morphin' time!」（パワーレンジャーの変身時の掛け声）など、様々なヒーローものの決め台詞のパロディです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"drillin'\" は \"drilling\" の口語的な発音です。","audioUrl":"/audio/jacky_vl24.mp3"},{"id":"jacky_vl25","quote":"Hey! Watch out, chowderhead.","translation":"おい！そこのマヌケ、気をつけな！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Watch out\" は「危ない、気をつけろ」という警告。\u003c/li>\u003cli>\"chowderhead\" は「アホ、とんま」といった意味の、少し古風でコミカルな侮辱語です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文と呼びかけの組み合わせです。","audioUrl":"/audio/jacky_vl25.mp3"},{"id":"jacky_vl26","quote":"Ha. You look bored.","translation":"ハッ、退屈そうなツラしてんな。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>相手が自分との戦いにすら値しない、と見下したような挑発セリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"look + 形容詞\" は「～のように見える」という意味です。","audioUrl":"/audio/jacky_vl26.mp3"},{"id":"jacky_vl27","quote":"Come to Jacky and get some smacky!","translation":"ジャッキーのとこに来たら、お見舞いしちゃうぞ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>韻を踏んだリズミカルな脅し文句。\u003c/li>\u003cli>\"smacky\" は \"smack\"（平手打ちする）を幼児語のように可愛らしくした言葉で、脅しながらもどこかコミカルです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文の形をとった挑発です。","audioUrl":"/audio/jacky_vl27.mp3"},{"id":"jacky_vl28","quote":"Bore off.","translation":"うっせーな、消えろ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Bore off\" は、イギリス英語で「うるさい、あっちへ行け」という意味の、かなり失礼な命令です。\"piss off\" の少しだけ丁寧な（しかし依然として失礼な）言い方です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>句動詞を使った命令文です。","audioUrl":"/audio/jacky_vl28.mp3"},{"id":"jacky_vl29","quote":"Hey chucklehead, come over here!","translation":"おい、マヌケ、こっち来いよ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"chucklehead\" は「お馬鹿さん、間抜け」といった意味の、相手を小馬鹿にする呼びかけです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>呼びかけと命令文の組み合わせです。","audioUrl":"/audio/jacky_vl29.mp3"}]}</script>
+    <script type="application/json" id="brawler-prerender-data">{"name":"ジャッキー","nameEn":"Jacky","rarity":"super-rare","role":"tank","quote":"What the drill was that?!","iconUrl":"/icons/jacky.webp","voicelines":[{"id":"jacky_vl1","quote":"Let's go kick some drill!","translation":"よっしゃ、ドリルかましに行くぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"kick some butt/ass\"（ぶちのめす）という攻撃的なスラングを、彼女のテーマである \"drill\" に置き換えたユニークな表現です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Let's go + 動詞\" は「～しに行こう！」というカジュアルな誘いの形です。","audioUrl":"/audio/jacky_vl1.mp3"},{"id":"jacky_vl2","quote":"Ha, I'm wicked good!","translation":"ハッ、あたし超つえーから！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"wicked\" は、特にアメリカのニューイングランド地方で使われるスラングで、「とても、すごく」という意味の強調語です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>副詞として形容詞 \"good\" を修飾しています。","audioUrl":"/audio/jacky_vl2.mp3"},{"id":"jacky_vl3","quote":"Hey! Leave me alone.","translation":"ちょっと！ほっといてよ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>攻撃されたり、しつこくされたりした時に使う、怒りや苛立ちのこもったセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>動詞 \"Leave\" で始まる命令文です。","audioUrl":"/audio/jacky_vl3.mp3"},{"id":"jacky_vl4","quote":"Ha! Got you good.","translation":"ハッ！うまくやったぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"got you good\" は「うまくやった」「一杯食わせた」「しっかり当てた」といった意味の口語表現です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"get someone good\" で「（人）をうまくやっつける」というニュアンスになります。","audioUrl":"/audio/jacky_vl4.mp3"},{"id":"jacky_vl5","quote":"I'll stick a drill in your drill!","translation":"ドリルをお前のドリルにぶち込むぞ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>過激な言葉（ナイフなど）を、自身のテーマである \"drill\" に置き換えることで、放送禁止用語を回避しつつ攻撃的な意志を示す、ジャッキー特有の言葉遊びです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>未来形 \"I will\" を使った脅し文句です。","audioUrl":"/audio/jacky_vl5.mp3"},{"id":"jacky_vl6","quote":"Drill skills? Yeah!","translation":"ドリルスキル？あったりまえよ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>自分の能力（ドリルスキル）について問われ、自信満々に即答する威勢のいいセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>省略された質問に \"Yeah!\" だけで答える、非常にカジュアルな会話形式です。","audioUrl":"/audio/jacky_vl6.mp3"},{"id":"jacky_vl7","quote":"Time to go to work.","translation":"さーて、お仕事の時間だ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>これから始まる戦いを「仕事」と捉えている、プロフェッショナルな一面が垣間見えるセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Time to + 動詞\" で「～する時間だ」という定番の表現です。","audioUrl":"/audio/jacky_vl7.mp3"},{"id":"jacky_vl8","quote":"Jacked up Jacky does it again.","translation":"最強ジャッキー、またやったぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"jacked up\" は「興奮している」「筋肉隆々の」「テンションが高い」といった意味のスラング。自分の名前とかけています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>自分を三人称で語ることで、客観的な事実のように自分の功績をアピールしています。","audioUrl":"/audio/jacky_vl8.mp3"},{"id":"jacky_vl9","quote":"You dirty drill!","translation":"このクソドリル野郎！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"dirty\" は「汚い」の他に「卑怯な」という意味もあり、相手への罵り言葉として使われます。ここでも不適切な単語の代わりに \"drill\" を使っています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>「You + 形容詞 + 名詞」の形で相手を罵る際の典型的な言い方です。","audioUrl":"/audio/jacky_vl9.mp3"},{"id":"jacky_vl10","quote":"That's what you get!","translation":"当然の報いだね！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>相手が悪いことをした結果、罰が当たったというような場面で使う決まり文句。「自業自得だ」というニュアンスです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>関係代名詞 \"what\" を使った構文です。","audioUrl":"/audio/jacky_vl10.mp3"},{"id":"jacky_vl11","quote":"drill and drill, and drill, and also drill!","translation":"ドリル！ドリル！ドリル！そしてまたドリルだ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>意味よりもリズムと勢いを重視し、「ドリル」という単語を連呼することで、彼女のキャラクター性（ドリル狂）を強調しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>単語の羅列による表現です。","audioUrl":"/audio/jacky_vl11.mp3"},{"id":"jacky_vl12","quote":"Jacky laughs","translation":"（ジャッキーの豪快な笑い）","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>感情豊かで、戦いを楽しんでいる様子が伝わる効果音です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>主語 \"Jacky\" に続く三人称単数現在の動詞。行動を描写しています。","audioUrl":"/audio/jacky_vl12.mp3"},{"id":"jacky_vl13","quote":"I'll fix this situation.","translation":"あたしがこの状況、なんとかしてやるよ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>建設作業員らしい \"fix\"（修理する）という単語を、「状況を改善する」「問題を解決する」という意味で使っています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>未来形 \"I will\" を使った、意志の強い発言です。","audioUrl":"/audio/jacky_vl13.mp3"},{"id":"jacky_vl14","quote":"This is one wicked rippa!","translation":"こりゃマジで最高だぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"wicked rippa!\" はオーストラリア英語のスラングで、「すごく良いもの」「最高のもの」を意味します。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"one\" はここでは \"a\" の強調形のような役割で使われています。\u003cbr>\u003cbr>\u003cstrong>🧠豆知識:\u003c/strong>\u003cbr>\"ripper\" はオーストラリアで「素晴らしい」を意味する一般的なスラングで、\"rippa\" はそのくだけた発音です。","audioUrl":"/audio/jacky_vl14.mp3"},{"id":"jacky_vl15","quote":"Why, I oughta...","translation":"あぁん？やんのか、コラ…！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"I ought to...\"（私は～すべきだ）と言いかけることで、怒りで次の言葉が出てこない様子を表現する、古風でコミカルな言い回しです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>助動詞 \"ought to\" を使った文の途中で言葉を切っています。\u003cbr>\u003cbr>\u003cstrong>🧠豆知識:\u003c/strong>\u003cbr>古いアメリカのカートゥーンなどで、キャラクターが怒りを爆発させる直前によく使われるセリフです。","audioUrl":"/audio/jacky_vl15.mp3"},{"id":"jacky_vl16","quote":"Ha! I got plenty more where that came from.","translation":"ハッ！こんなのまだまだ序の口よ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>「それが出てきた場所には、まだたくさんある」というのが直訳。自分の攻撃や能力が、まだまだ底をついていないことを見せつける余裕のセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>関係副詞 \"where\" を使ったイディオム（慣用句）です。","audioUrl":"/audio/jacky_vl16.mp3"},{"id":"jacky_vl17","quote":"Seriously? drill this!","translation":"マジで？クソくらえだ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"drill this!\" は、怒りや苛立ちを表す \"screw this!\"（もうどうでもいい、クソくらえ）の婉曲表現です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文の形で、強い拒絶や怒りを示します。","audioUrl":"/audio/jacky_vl17.mp3"},{"id":"jacky_vl18","quote":"Drilla!","translation":"ドリラァーッ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>自分の象徴である「ドリル」を、技名のように、あるいは単なる雄叫びとして叫んでいます。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>感嘆詞的な単語です。","audioUrl":"/audio/jacky_vl18.mp3"},{"id":"jacky_vl19","quote":"Outta my way, jabroni.","translation":"どきな、この雑魚が！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Outta\" は \"Out of\" の口語的な短縮形です。\u003c/li>\u003cli>\"jabroni\" はプロレス由来のスラングで、「やられ役のレスラー」「価値のないやつ」といった意味の侮蔑語です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文と呼びかけの組み合わせです。\u003cbr>\u003cbr>\u003cstrong>🧠豆知識:\u003c/strong>\u003cbr>\"jabroni\" は、プロレスラーのザ・ロック（俳優ドウェイン・ジョンソン）が広めたことで非常に有名になりました。","audioUrl":"/audio/jacky_vl19.mp3"},{"id":"jacky_vl20","quote":"drill yeah!","translation":"ドリル最高ー！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>強い同意や興奮を表す \"Hell yeah!\" を、彼女らしく \"drill yeah!\" に置き換えた表現です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>感嘆詞の変形です。","audioUrl":"/audio/jacky_vl20.mp3"},{"id":"jacky_vl21","quote":"Holy drill!","translation":"なんてこった！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>強い驚きを表す \"Holy cow!\" や \"Holy crap!\" といった表現の \"Holy\" を使い、不適切な単語の代わりに \"drill\" を入れています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>感嘆詞の定型句をもじったものです。","audioUrl":"/audio/jacky_vl21.mp3"},{"id":"jacky_vl22","quote":"How do you like them apples?","translation":"どうだ、まいったか！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>相手を打ち負かしたり、やり込めたりした時に使う、アメリカ英語の非常に口語的な煽り文句。「この結果をどう思う？（悔しいだろ？）」というニュアンスです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>疑問文の形をとった、挑発的なイディオムです。\u003cbr>\u003cbr>\u003cstrong>🧠豆知識:\u003c/strong>\u003cbr>映画『グッド・ウィル・ハンティング/旅立ち』の名シーンで使われたことでも知られています。","audioUrl":"/audio/jacky_vl22.mp3"},{"id":"jacky_vl23","quote":"What the drill was that?!","translation":"今のドリルは何なんだよ！？","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"What the hell...?\" という、怒りや混乱を強調する疑問文の \"hell\" の部分を \"drill\" に置き換えた、ジャッキー流の表現です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>強調の \"the + [不適切な単語]\" という形を、彼女のテーマでパロディ化しています。","audioUrl":"/audio/jacky_vl23.mp3"},{"id":"jacky_vl24","quote":"It's drillin' time!","translation":"ドリルの時間だぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>「さあ、やるぞ！」という戦闘開始の合図。「It's morphin' time!」（パワーレンジャーの変身時の掛け声）など、様々なヒーローものの決め台詞のパロディです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"drillin'\" は \"drilling\" の口語的な発音です。","audioUrl":"/audio/jacky_vl24.mp3"},{"id":"jacky_vl25","quote":"Hey! Watch out, chowderhead.","translation":"おい！そこのマヌケ、気をつけな！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Watch out\" は「危ない、気をつけろ」という警告。\u003c/li>\u003cli>\"chowderhead\" は「アホ、とんま」といった意味の、少し古風でコミカルな侮辱語です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文と呼びかけの組み合わせです。","audioUrl":"/audio/jacky_vl25.mp3"},{"id":"jacky_vl26","quote":"Ha. You look bored.","translation":"ハッ、退屈そうなツラしてんな。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>相手が自分との戦いにすら値しない、と見下したような挑発セリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"look + 形容詞\" は「～のように見える」という意味です。","audioUrl":"/audio/jacky_vl26.mp3"},{"id":"jacky_vl27","quote":"Come to Jacky and get some smacky!","translation":"ジャッキーのとこに来たら、お見舞いしちゃうぞ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>韻を踏んだリズミカルな脅し文句。\u003c/li>\u003cli>\"smacky\" は \"smack\"（平手打ちする）を幼児語のように可愛らしくした言葉で、脅しながらもどこかコミカルです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文の形をとった挑発です。","audioUrl":"/audio/jacky_vl27.mp3"},{"id":"jacky_vl28","quote":"Bore off.","translation":"うっせーな、消えろ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Bore off\" は、イギリス英語で「うるさい、あっちへ行け」という意味の、かなり失礼な命令です。\"piss off\" の少しだけ丁寧な（しかし依然として失礼な）言い方です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>句動詞を使った命令文です。","audioUrl":"/audio/jacky_vl28.mp3"},{"id":"jacky_vl29","quote":"Hey chucklehead, come over here!","translation":"おい、マヌケ、こっち来いよ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"chucklehead\" は「お馬鹿さん、間抜け」といった意味の、相手を小馬鹿にする呼びかけです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>呼びかけと命令文の組み合わせです。","audioUrl":"/audio/jacky_vl29.mp3"}]}</script>
     <script>
       // このページのキャラを、本体と同じUIで開き直す。
       // 失敗しても焼き込み済みの本文がそのまま残るので、ページが壊れることはない。

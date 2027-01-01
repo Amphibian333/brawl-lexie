@@ -4,7 +4,7 @@
   "rarity": "hyper-rare",
   "role": "tank",
   "quote": "I might be a shrimp, but I ain't no wimp!",
-  "iconUrl": "https://i.imgur.com/jxKKtjw.png",
+  "iconUrl": "/icons/hank.webp",
   "voicelines": [
     {
       "id": "hank_vl1",

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-design="a" data-theme="light">
+<html lang="ja" data-design="c" data-theme="light">
 
 <head>
     <script>document.documentElement.className += " js-on";</script>
@@ -30,14 +30,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap"
       rel="stylesheet"
     />
 
-    <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-    <link rel="shortcut icon" href="/favicon.ico?v=2" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png?v=3" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="shortcut icon" href="/favicon.ico?v=3" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
     <meta name="apple-mobile-web-app-title" content="ぶろほん" />
     <link rel="manifest" href="/site.webmanifest" />
 
@@ -75,19 +75,15 @@
           <span class="update-banner-short">新キャラ4体追加！ </span>
           <span class="update-banner-link" id="update-banner-link" data-href="/brawler/ruby/">聞いてみる</span>
         </span>
-        <button class="update-banner-close" id="update-banner-close" aria-label="バナーを閉じる">✕</button>
+        <button class="update-banner-close" id="update-banner-close" aria-label="バナーを閉じる"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#close"></use></svg></button>
       </div>
     <header>
       <div class="header-nav-container">
         <p class="site-logo">
           <a class="logo-link" href="/">
-            <svg class="logo-mark" viewBox="0 0 430 156" aria-hidden="true"><use href="/logo-burohon.svg#logo"></use></svg>
-            <span class="logo-name">ぶろほん</span>
+            <img class="logo-mark" src="/logo-burohon.svg?v=3" alt="ぶろほん ブロスタ非公式翻訳サイト" width="579" height="196" />
           </a>
-          <span class="logo-text">
-            <span class="logo-tag">ブロスタ非公式翻訳サイト</span>
-            <span class="header-seo-text">全111キャラのセリフ集・和訳</span>
-          </span>
+          <span class="header-seo-text">全111キャラのセリフ集・和訳</span>
         </p>
         <nav>
           <ul>
@@ -310,7 +306,7 @@
                 enterkeyhint="search"
               />
             </div>
-            <!-- 前のサイトの背景画像。B案（きいろ）だけでコマのように見せる -->
+            <!-- Supercell Fan Kit の公式画像。案ごとに burohon.css で見せ方を変える -->
             <div class="hero-art" role="img" aria-label="ブロスタのキャラクターたち"></div>
           </div>
           <!-- ピックアップ（中身は app.js の renderHomePickup が作る。検索中は隠す） -->
@@ -412,7 +408,7 @@
                   id="show-voicelines-only"
                   style="transform: scale(1.5)"
                 />
-                💬 セリフのみ表示する
+                セリフのみ表示する
               </label>
             </div>
           </div>
@@ -470,7 +466,7 @@
             style="text-align: center; padding: 50px; display: none"
           >
             <p style="font-size: 1.5em; color: var(--text-tertiary)">
-              まだ登録されていません 😿
+              まだ登録されていません
             </p>
             <button
               onclick="switchPage('home')"
@@ -488,13 +484,13 @@
           <div id="deck-list-view">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
               <h2 class="section-title" style="border:none; padding:0; margin:0;">単語帳</h2>
-              <button id="create-deck-btn" class="btn">＋ 新規作成</button>
+              <button id="create-deck-btn" class="btn"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#plus"></use></svg><span class="ic-label">新規作成</span></button>
             </div>
             <div id="deck-grid" class="deck-grid"></div>
             <div id="empty-decks-state" style="display:none; text-align:center; padding:60px 20px;">
-              <p style="font-size:2em; margin-bottom:12px;">📚</p>
+              <p class="empty-ic"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#deck"></use></svg></p>
               <p style="color:var(--text-secondary); font-size:1.05em;">単語帳がまだありません</p>
-              <p style="color:var(--text-tertiary); margin-top:8px; font-size:0.9em;">「＋ 新規作成」から作ってみよう！</p>
+              <p style="color:var(--text-tertiary); margin-top:8px; font-size:0.9em;">「新規作成」から作ってみよう！</p>
             </div>
           </div>
           <div id="deck-detail-view" style="display:none;">
@@ -555,8 +551,8 @@
             <div class="quiz-settings-section">
               <h3 class="quiz-settings-label">出題範囲</h3>
               <label class="quiz-radio"><input type="radio" name="quiz-scope" value="all" checked> 全111キャラ</label>
-              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="favorites"> ❤️ お気に入りセリフから</label>
-              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="deck"> 📚 単語帳から</label>
+              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="favorites"> お気に入りセリフから</label>
+              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="deck"> 単語帳から</label>
               <div id="quiz-scope-deck-select" style="display:none; margin-left:24px; margin-top:8px;">
                 <select id="quiz-scope-deck-id" style="padding:8px 12px; border-radius:8px; background:var(--surface-color); border:1px solid var(--border-color); color:var(--text-primary); max-width:100%;"></select>
               </div>
@@ -585,13 +581,13 @@
               <h3 class="quiz-settings-label">難易度</h3>
               <div class="quiz-pill-group" id="quiz-difficulty">
                 <button class="quiz-pill active" data-value="normal">通常</button>
-                <button class="quiz-pill" data-value="hard">ハード🔥</button>
+                <button class="quiz-pill" data-value="hard">ハード</button>
               </div>
               <p style="margin-top:8px; font-size:0.8em; color:var(--text-tertiary);">ハード: 不正解の選択肢が同じキャラの他セリフから出題されます（並び替えは通常と同じ）</p>
             </div>
 
             <div style="margin-top:32px; text-align:center;">
-              <button class="btn" id="quiz-start-btn" style="font-size:1.15em; padding:14px 40px;">▶ クイズ開始</button>
+              <button class="btn" id="quiz-start-btn" style="font-size:1.15em; padding:14px 40px;">クイズを始める</button>
             </div>
           </div>
 
@@ -609,7 +605,7 @@
               <div id="quiz-arrange-answer" class="quiz-arrange-answer"></div>
               <div id="quiz-arrange-pool" class="quiz-arrange-pool"></div>
               <div style="text-align:center; margin-top:16px;">
-                <button id="quiz-arrange-submit" class="btn" disabled>✓ 確認</button>
+                <button id="quiz-arrange-submit" class="btn" disabled>確認</button>
                 <button id="quiz-arrange-reset" class="btn btn-secondary" style="margin-left:8px;">リセット</button>
               </div>
             </div>
@@ -649,7 +645,7 @@
 
     <footer class="fan-policy-footer">
       <p style="font-size: 11px; color: var(--text-tertiary); margin-bottom: 6px;">
-        🚧 一部機能はベータ版です。リクエスト・フィードバック募集中！
+        一部機能はベータ版です。リクエスト・フィードバック募集中！
       </p>
       <p>
         このコンテンツは非公式であり、Supercellによる承認を受けていません。ファンコンテンツに関する詳細は、Supercellのファンコンテンツポリシーをご覧ください（<a
@@ -683,7 +679,8 @@
             rel="noopener"
             >Brawl Stars Wiki (Fandom)</a
           ><br />
-          画像・攻略情報参考：Gamewith<br />
+          画像：<a href="https://fankit.supercell.com/" target="_blank" rel="noopener">Supercell Fan Kit</a><br />
+          攻略情報参考：Gamewith<br />
           キャラクター著作権：© Supercell
         </p>
       </div>
@@ -694,19 +691,19 @@
       target="_blank"
       id="request-btn"
       rel="noopener noreferrer"
-      >📢 リクエスト</a
+      ><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#edit"></use></svg><span class="ic-label">リクエスト</span></a
     >
 
     <div id="sticky-audio-player">
       <div class="sticky-info">
-        <div class="playing-title">Now Playing</div>
+        <div class="playing-title">再生中</div>
         <div id="sticky-now-playing-text">セリフを再生中...</div>
       </div>
       <div class="sticky-controls">
-        <button id="sticky-prev">⏮</button>
-        <button id="sticky-play-pause">▶</button>
-        <button id="sticky-next">⏭</button>
-        <button id="sticky-shuffle">🔀</button>
+        <button id="sticky-prev"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#prev"></use></svg><span class="ic-label">前へ</span></button>
+        <button id="sticky-play-pause"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#play"></use></svg><span class="ic-label">再生</span></button>
+        <button id="sticky-next"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#next"></use></svg><span class="ic-label">次へ</span></button>
+        <button id="sticky-shuffle"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#shuffle"></use></svg><span class="ic-label">シャッフル</span></button>
       </div>
     </div>
 
@@ -718,9 +715,9 @@
     <!-- デッキ選択ドロワー -->
     <div id="deck-picker-overlay" style="display:none;">
       <div id="deck-picker-sheet">
-        <div class="deck-picker-title">📚 単語帳に追加</div>
+        <div class="deck-picker-title">単語帳に追加</div>
         <div id="deck-picker-list"></div>
-        <button class="deck-picker-new-btn" id="deck-picker-new-btn">＋ 新しい単語帳を作る</button>
+        <button class="deck-picker-new-btn" id="deck-picker-new-btn"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#plus"></use></svg><span class="ic-label">新しい単語帳を作る</span></button>
         <button class="deck-picker-close-btn" id="deck-picker-close-btn">閉じる</button>
       </div>
     </div>
@@ -740,7 +737,7 @@
       .prerender-nav a { color: var(--accent-primary); text-decoration: none; font-size: 0.9em; }
       @media (max-width: 560px) { .prerender-nav ul { grid-template-columns: 1fr; } }
     </style>
-    <script type="application/json" id="brawler-prerender-data">{"name":"ミコ","nameEn":"Mico","rarity":"ultra-rare","role":"assassin","quote":"Showtime!","iconUrl":"https://i.imgur.com/Zmg6tFD.png","voicelines":[{"id":"mico_vl1","quote":"Countdown to chaos!","translation":"カオスへのカウントダウン！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「ここから大混乱の始まりだ！」という開戦の合図。\u003c/li>\u003cli>彼自身がカオスを巻き起こす張本人なんですけどね。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl1.mp3"},{"id":"mico_vl2","quote":"Ha ha! I'm the chimp champ, baby!","translation":"ハハ！俺様がチンパンジーのチャンピオンだ、ベイビー！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「Chimp（チンパンジー）」と「Champ（チャンプ）」で韻を踏んだリズミカルな自己紹介。\u003c/li>\u003cli>自分が最強だと信じて疑わない自信家です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl2.mp3"},{"id":"mico_vl3","quote":"Oh! Easy knucklehead.","translation":"おっと！落ち着けよ、この石頭が。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「バカ（Knucklehead）」呼ばわりして相手を挑発。\u003c/li>\u003cli>自分から喧嘩を売っておいて「落ち着けよ」と言う、煽りスキル高めの猿です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl3.mp3"},{"id":"mico_vl4","quote":"Ka-boom, mic!","translation":"カブーム、マイク！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>爆発音（Ka-boom）とマイク（Mic）をかけたダジャレ。\u003c/li>\u003cli>商売道具のマイクで相手を殴る、ロックな攻撃スタイルです。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl4.mp3"},{"id":"mico_vl5","quote":"Yeah, go ahead. Just keep laughing.","translation":"ああ、いいぜ。そのまま笑ってな。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「今は笑ってればいいさ、すぐに泣かせてやるから」という負けず嫌いな一面。\u003c/li>\u003cli>映画の悪役が言いそうな捨て台詞です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl5.mp3"},{"id":"mico_vl6","quote":"I'm going bananas!","translation":"俺、もう我慢の限界だ！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「頭がおかしくなる（Go bananas）」というイディオム。\u003c/li>\u003cli>猿がバナナで大興奮する様子から来た言葉で、ミコにぴったりの表現です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl6.mp3"},{"id":"mico_vl7","quote":"Testing, 1, 2, 3. Testing!","translation":"テスト、ワン、ツー、スリー。テスト中！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>音響スタッフらしいマイクテスト。\u003c/li>\u003cli>これから始まるショー（戦闘）の準備は万端です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl7.mp3"},{"id":"mico_vl8","quote":"And, the Oscar goes to...","translation":"そして、オスカー像は…","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>アカデミー賞の発表シーン。「受賞者は…もちろん俺様！」ということ。\u003c/li>\u003cli>自分のプレイに酔いしれるナルシストです。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl8.mp3"},{"id":"mico_vl9","quote":"Hey hey hey! Easy fella!","translation":"おいおいおい！落ち着けって、あんた！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>ピンチになった時の「タンマ、タンマ！」みたいな焦り。\u003c/li>\u003cli>調子に乗って攻めすぎて、返り討ちに遭いそうな時に。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl9.mp3"},{"id":"mico_vl10","quote":"Woah, I am way too talented for this schmuckerini.","translation":"おっと、こんなマヌケの相手するには、俺は才能がありすぎるぜ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「俺様レベルの天才が相手するような奴じゃないね」という上から目線。\u003c/li>\u003cli>Schmuckerini（マヌケ）という造語センスが独特です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl10.mp3"},{"id":"mico_vl11","quote":"What am I, a joke to you? I'm a chimp, I jump around on the monkey bars. Yeah, huh?","translation":"何だよ、俺がお前にとってジョークだとでも？俺はチンパンジーで、うんていで飛び回るだけ。そうなんだろ、あぁん？","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「ただの猿だと思ってバカにしてるんだろ？」とキレるシーン。\u003c/li>\u003cli>コンプレックスを刺激されると早口でまくし立てる、面倒くさいタイプです。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl11.mp3"},{"id":"mico_vl12","quote":"Mic-o drop moment!","translation":"マイコ・ドロップの瞬間だ！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「マイクドロップ（パフォーマンスを終えてカッコよくマイクを落とす）」と自分の名前「Mico」をかけたダジャレ。\u003c/li>\u003cli>キルを決めた瞬間が、彼にとっての最高の見せ場です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl12.mp3"},{"id":"mico_vl13","quote":"Yeah, this is just a side gig.","translation":"ああ、こいつはただの副業さ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「本気出してないだけだし」という負け惜しみ。\u003c/li>\u003cli>本業は音響スタッフ…のはずですが、そっちも怪しいものです。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl13.mp3"},{"id":"mico_vl14","quote":"Ho ho ho! I'm gonna be a star for sure!","translation":"ホッホッホー！俺は間違いなくスターになるぜ！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>未来のスターを夢見るポジティブシンキング。\u003c/li>\u003cli>根拠のない自信に満ち溢れています。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl14.mp3"},{"id":"mico_vl15","quote":"Oh! Back off!","translation":"おっと！下がってろ！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>敵に近づかれた時の威嚇。\u003c/li>\u003cli>「俺に触ると怪我するぜ」と言いたいところですが、実際はビビってるのかも？\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl15.mp3"},{"id":"mico_vl16","quote":"Telling ya, I'm always the one sorting out the mess here.","translation":"言っとくけどな、ここで面倒事を片付けてんのは、いつも俺なんだぜ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「俺がいなきゃ回らない」というアピール。\u003c/li>\u003cli>裏方スタッフの苦労（と恩着せがましさ）が滲み出ています。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl16.mp3"},{"id":"mico_vl17","quote":"I think there's some monkey business going on around here.","translation":"この辺りで、何かよからぬ企みがありそうだね。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「Monkey business（インチキ、不正）」という言葉を使ったジョーク。\u003c/li>\u003cli>猿である自分が言うことで、「俺が何か企んでるぞ」と匂わせています。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl17.mp3"},{"id":"mico_vl18","quote":"Not so tough now, are you, wisenheimers?","translation":"今となっては、そんなにタフでもないようだな、賢人さんたちよぉ？","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>倒した相手を「お利口さん」と呼んで見下す煽り。\u003c/li>\u003cli>勝った途端に強気になる、小物界の大物です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl18.mp3"},{"id":"mico_vl19","quote":"Hello, my good fellas!","translation":"やあ、我が良き仲間たち！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>ショーの司会者みたいな調子の良い挨拶。\u003c/li>\u003cli>味方に対しても、どこか他人行儀でエンターテイナーぶってます。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl19.mp3"},{"id":"mico_vl20","quote":"I'm number one, baby! Top of the world!","translation":"俺がナンバーワンだ、ベイビー！世界の頂点だ！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>勝利の雄叫び！\u003c/li>\u003cli>高い所に登るのが好きな猿の本能と、頂点に立ちたい野心がリンクしてます。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl20.mp3"},{"id":"mico_vl21","quote":"Alright, that's it. Enough monkeying around. Yeah!","translation":"よし、そこまでだ。もうふざけるのは終わりだぜ。ああ！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「Monkeying around（ふざけ回る）」を使った決意表明。\u003c/li>\u003cli>「ここからは本気モードだ」と自分を奮い立たせています。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl21.mp3"},{"id":"mico_vl22","quote":"Yeah! Got your guts on take!","translation":"イェア！お前の根性は撮影させてもらったぜ！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「その度胸、しっかりカメラに収めたぜ！」という業界用語っぽい褒め言葉（？）。\u003c/li>\u003cli>戦場を撮影現場だと思っているようです。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl22.mp3"},{"id":"mico_vl23","quote":"Bye bye! I'm going up to the big jungle gym in the sky.","translation":"バイバイ！俺は空にある、でっかいジャングルジムに行くよ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「天国に行く」を猿流に言うとこうなります。\u003c/li>\u003cli>死ぬ間際までユーモアを忘れない（あるいは現実逃避している）のが彼らしい。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl23.mp3"},{"id":"mico_vl24","quote":"Primate power!","translation":"霊長類の力！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「サルをナメるなよ！」というプライドの叫び。\u003c/li>\u003cli>人間も霊長類なんですけどね。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl24.mp3"},{"id":"mico_vl25","quote":"Woah, time for some whack-a-noodle.","translation":"おっと、ワッカヌードルの時間だぜ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「モグラたたき（Whac-A-Mole）」をもじった謎の言葉。\u003c/li>\u003cli>意味不明ですが、とにかく暴れるぞ！という勢いは伝わります。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl25.mp3"},{"id":"mico_vl26","quote":"The world and everything in it.","translation":"この世界と、その中の全て。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>映画『スカーフェイス』の名台詞の引用。\u003c/li>\u003cli>チンピラの猿が、世界の王になる夢を語る…ちょっとカッコいいかも？\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl26.mp3"},{"id":"mico_vl27","quote":"Louder mister, I'm recording your screams.","translation":"もっと大きな声で、旦那。君の悲鳴を録音してるんだからさ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>音響担当の職業病（？）。\u003c/li>\u003cli>悲鳴の音量レベルをチェックするサイコパスな一面です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl27.mp3"},{"id":"mico_vl28","quote":"Boom baboon!","translation":"ブーム・バブーン！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「ブームマイク」と「バブーン（ヒヒ）」をかけた語呂合わせ。\u003c/li>\u003cli>韻を踏むのが大好きなラッパー気質の猿です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl28.mp3"},{"id":"mico_vl29","quote":"Ain't no monkeying around over here.","translation":"こっちでは、おふざけは通用しねぇんだよ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「俺は本気だぜ」という宣言。\u003c/li>\u003cli>普段ふざけている彼が真顔で言うと、ちょっと迫力があります。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl29.mp3"},{"id":"mico_vl30","quote":"Oh oh oh oh, please with the screaming.","translation":"オーオーオー、その悲鳴、どうぞ続けて。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>悲鳴を聞いて興奮しているのか、それとも「うるさいからやめろ」と言っているのか。\u003c/li>\u003cli>イントネーション次第で意味が変わる、意地悪なセリフです。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl30.mp3"},{"id":"mico_vl31","quote":"Ooh ooh ooh ooh ooh! Woah, that was primal.","translation":"ウッウッウッウッウッ！うぉ、今のは原始的だったな。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>思わず野生に戻ってウホウホ言っちゃった自分に驚くシーン。\u003c/li>\u003cli>理性と本能の狭間で生きる猿の葛藤（？）です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl31.mp3"},{"id":"mico_vl32","quote":"Heh heh, we all knew the risks.","translation":"ヘヘッ、リスクは皆、覚悟の上だったろ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>倒した相手への冷徹な一言。\u003c/li>\u003cli>「戦場に来たからには文句言うなよ」という、プロフェッショナルな厳しさを見せます。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl32.mp3"}]}</script>
+    <script type="application/json" id="brawler-prerender-data">{"name":"ミコ","nameEn":"Mico","rarity":"ultra-rare","role":"assassin","quote":"Showtime!","iconUrl":"/icons/mico.webp","voicelines":[{"id":"mico_vl1","quote":"Countdown to chaos!","translation":"カオスへのカウントダウン！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「ここから大混乱の始まりだ！」という開戦の合図。\u003c/li>\u003cli>彼自身がカオスを巻き起こす張本人なんですけどね。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl1.mp3"},{"id":"mico_vl2","quote":"Ha ha! I'm the chimp champ, baby!","translation":"ハハ！俺様がチンパンジーのチャンピオンだ、ベイビー！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「Chimp（チンパンジー）」と「Champ（チャンプ）」で韻を踏んだリズミカルな自己紹介。\u003c/li>\u003cli>自分が最強だと信じて疑わない自信家です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl2.mp3"},{"id":"mico_vl3","quote":"Oh! Easy knucklehead.","translation":"おっと！落ち着けよ、この石頭が。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「バカ（Knucklehead）」呼ばわりして相手を挑発。\u003c/li>\u003cli>自分から喧嘩を売っておいて「落ち着けよ」と言う、煽りスキル高めの猿です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl3.mp3"},{"id":"mico_vl4","quote":"Ka-boom, mic!","translation":"カブーム、マイク！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>爆発音（Ka-boom）とマイク（Mic）をかけたダジャレ。\u003c/li>\u003cli>商売道具のマイクで相手を殴る、ロックな攻撃スタイルです。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl4.mp3"},{"id":"mico_vl5","quote":"Yeah, go ahead. Just keep laughing.","translation":"ああ、いいぜ。そのまま笑ってな。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「今は笑ってればいいさ、すぐに泣かせてやるから」という負けず嫌いな一面。\u003c/li>\u003cli>映画の悪役が言いそうな捨て台詞です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl5.mp3"},{"id":"mico_vl6","quote":"I'm going bananas!","translation":"俺、もう我慢の限界だ！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「頭がおかしくなる（Go bananas）」というイディオム。\u003c/li>\u003cli>猿がバナナで大興奮する様子から来た言葉で、ミコにぴったりの表現です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl6.mp3"},{"id":"mico_vl7","quote":"Testing, 1, 2, 3. Testing!","translation":"テスト、ワン、ツー、スリー。テスト中！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>音響スタッフらしいマイクテスト。\u003c/li>\u003cli>これから始まるショー（戦闘）の準備は万端です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl7.mp3"},{"id":"mico_vl8","quote":"And, the Oscar goes to...","translation":"そして、オスカー像は…","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>アカデミー賞の発表シーン。「受賞者は…もちろん俺様！」ということ。\u003c/li>\u003cli>自分のプレイに酔いしれるナルシストです。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl8.mp3"},{"id":"mico_vl9","quote":"Hey hey hey! Easy fella!","translation":"おいおいおい！落ち着けって、あんた！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>ピンチになった時の「タンマ、タンマ！」みたいな焦り。\u003c/li>\u003cli>調子に乗って攻めすぎて、返り討ちに遭いそうな時に。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl9.mp3"},{"id":"mico_vl10","quote":"Woah, I am way too talented for this schmuckerini.","translation":"おっと、こんなマヌケの相手するには、俺は才能がありすぎるぜ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「俺様レベルの天才が相手するような奴じゃないね」という上から目線。\u003c/li>\u003cli>Schmuckerini（マヌケ）という造語センスが独特です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl10.mp3"},{"id":"mico_vl11","quote":"What am I, a joke to you? I'm a chimp, I jump around on the monkey bars. Yeah, huh?","translation":"何だよ、俺がお前にとってジョークだとでも？俺はチンパンジーで、うんていで飛び回るだけ。そうなんだろ、あぁん？","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「ただの猿だと思ってバカにしてるんだろ？」とキレるシーン。\u003c/li>\u003cli>コンプレックスを刺激されると早口でまくし立てる、面倒くさいタイプです。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl11.mp3"},{"id":"mico_vl12","quote":"Mic-o drop moment!","translation":"マイコ・ドロップの瞬間だ！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「マイクドロップ（パフォーマンスを終えてカッコよくマイクを落とす）」と自分の名前「Mico」をかけたダジャレ。\u003c/li>\u003cli>キルを決めた瞬間が、彼にとっての最高の見せ場です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl12.mp3"},{"id":"mico_vl13","quote":"Yeah, this is just a side gig.","translation":"ああ、こいつはただの副業さ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「本気出してないだけだし」という負け惜しみ。\u003c/li>\u003cli>本業は音響スタッフ…のはずですが、そっちも怪しいものです。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl13.mp3"},{"id":"mico_vl14","quote":"Ho ho ho! I'm gonna be a star for sure!","translation":"ホッホッホー！俺は間違いなくスターになるぜ！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>未来のスターを夢見るポジティブシンキング。\u003c/li>\u003cli>根拠のない自信に満ち溢れています。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl14.mp3"},{"id":"mico_vl15","quote":"Oh! Back off!","translation":"おっと！下がってろ！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>敵に近づかれた時の威嚇。\u003c/li>\u003cli>「俺に触ると怪我するぜ」と言いたいところですが、実際はビビってるのかも？\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl15.mp3"},{"id":"mico_vl16","quote":"Telling ya, I'm always the one sorting out the mess here.","translation":"言っとくけどな、ここで面倒事を片付けてんのは、いつも俺なんだぜ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「俺がいなきゃ回らない」というアピール。\u003c/li>\u003cli>裏方スタッフの苦労（と恩着せがましさ）が滲み出ています。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl16.mp3"},{"id":"mico_vl17","quote":"I think there's some monkey business going on around here.","translation":"この辺りで、何かよからぬ企みがありそうだね。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「Monkey business（インチキ、不正）」という言葉を使ったジョーク。\u003c/li>\u003cli>猿である自分が言うことで、「俺が何か企んでるぞ」と匂わせています。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl17.mp3"},{"id":"mico_vl18","quote":"Not so tough now, are you, wisenheimers?","translation":"今となっては、そんなにタフでもないようだな、賢人さんたちよぉ？","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>倒した相手を「お利口さん」と呼んで見下す煽り。\u003c/li>\u003cli>勝った途端に強気になる、小物界の大物です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl18.mp3"},{"id":"mico_vl19","quote":"Hello, my good fellas!","translation":"やあ、我が良き仲間たち！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>ショーの司会者みたいな調子の良い挨拶。\u003c/li>\u003cli>味方に対しても、どこか他人行儀でエンターテイナーぶってます。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl19.mp3"},{"id":"mico_vl20","quote":"I'm number one, baby! Top of the world!","translation":"俺がナンバーワンだ、ベイビー！世界の頂点だ！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>勝利の雄叫び！\u003c/li>\u003cli>高い所に登るのが好きな猿の本能と、頂点に立ちたい野心がリンクしてます。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl20.mp3"},{"id":"mico_vl21","quote":"Alright, that's it. Enough monkeying around. Yeah!","translation":"よし、そこまでだ。もうふざけるのは終わりだぜ。ああ！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「Monkeying around（ふざけ回る）」を使った決意表明。\u003c/li>\u003cli>「ここからは本気モードだ」と自分を奮い立たせています。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl21.mp3"},{"id":"mico_vl22","quote":"Yeah! Got your guts on take!","translation":"イェア！お前の根性は撮影させてもらったぜ！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「その度胸、しっかりカメラに収めたぜ！」という業界用語っぽい褒め言葉（？）。\u003c/li>\u003cli>戦場を撮影現場だと思っているようです。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl22.mp3"},{"id":"mico_vl23","quote":"Bye bye! I'm going up to the big jungle gym in the sky.","translation":"バイバイ！俺は空にある、でっかいジャングルジムに行くよ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「天国に行く」を猿流に言うとこうなります。\u003c/li>\u003cli>死ぬ間際までユーモアを忘れない（あるいは現実逃避している）のが彼らしい。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl23.mp3"},{"id":"mico_vl24","quote":"Primate power!","translation":"霊長類の力！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「サルをナメるなよ！」というプライドの叫び。\u003c/li>\u003cli>人間も霊長類なんですけどね。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl24.mp3"},{"id":"mico_vl25","quote":"Woah, time for some whack-a-noodle.","translation":"おっと、ワッカヌードルの時間だぜ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「モグラたたき（Whac-A-Mole）」をもじった謎の言葉。\u003c/li>\u003cli>意味不明ですが、とにかく暴れるぞ！という勢いは伝わります。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl25.mp3"},{"id":"mico_vl26","quote":"The world and everything in it.","translation":"この世界と、その中の全て。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>映画『スカーフェイス』の名台詞の引用。\u003c/li>\u003cli>チンピラの猿が、世界の王になる夢を語る…ちょっとカッコいいかも？\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl26.mp3"},{"id":"mico_vl27","quote":"Louder mister, I'm recording your screams.","translation":"もっと大きな声で、旦那。君の悲鳴を録音してるんだからさ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>音響担当の職業病（？）。\u003c/li>\u003cli>悲鳴の音量レベルをチェックするサイコパスな一面です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl27.mp3"},{"id":"mico_vl28","quote":"Boom baboon!","translation":"ブーム・バブーン！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「ブームマイク」と「バブーン（ヒヒ）」をかけた語呂合わせ。\u003c/li>\u003cli>韻を踏むのが大好きなラッパー気質の猿です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl28.mp3"},{"id":"mico_vl29","quote":"Ain't no monkeying around over here.","translation":"こっちでは、おふざけは通用しねぇんだよ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「俺は本気だぜ」という宣言。\u003c/li>\u003cli>普段ふざけている彼が真顔で言うと、ちょっと迫力があります。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl29.mp3"},{"id":"mico_vl30","quote":"Oh oh oh oh, please with the screaming.","translation":"オーオーオー、その悲鳴、どうぞ続けて。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>悲鳴を聞いて興奮しているのか、それとも「うるさいからやめろ」と言っているのか。\u003c/li>\u003cli>イントネーション次第で意味が変わる、意地悪なセリフです。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl30.mp3"},{"id":"mico_vl31","quote":"Ooh ooh ooh ooh ooh! Woah, that was primal.","translation":"ウッウッウッウッウッ！うぉ、今のは原始的だったな。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>思わず野生に戻ってウホウホ言っちゃった自分に驚くシーン。\u003c/li>\u003cli>理性と本能の狭間で生きる猿の葛藤（？）です。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl31.mp3"},{"id":"mico_vl32","quote":"Heh heh, we all knew the risks.","translation":"ヘヘッ、リスクは皆、覚悟の上だったろ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>倒した相手への冷徹な一言。\u003c/li>\u003cli>「戦場に来たからには文句言うなよ」という、プロフェッショナルな厳しさを見せます。\u003c/li>\u003c/ul>","audioUrl":"/audio/mico_vl32.mp3"}]}</script>
     <script>
       // このページのキャラを、本体と同じUIで開き直す。
       // 失敗しても焼き込み済みの本文がそのまま残るので、ページが壊れることはない。

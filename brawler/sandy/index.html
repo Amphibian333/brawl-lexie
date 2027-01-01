@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-design="a" data-theme="light">
+<html lang="ja" data-design="c" data-theme="light">
 
 <head>
     <script>document.documentElement.className += " js-on";</script>
@@ -30,14 +30,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap"
       rel="stylesheet"
     />
 
-    <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-    <link rel="shortcut icon" href="/favicon.ico?v=2" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png?v=3" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="shortcut icon" href="/favicon.ico?v=3" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
     <meta name="apple-mobile-web-app-title" content="ぶろほん" />
     <link rel="manifest" href="/site.webmanifest" />
 
@@ -75,19 +75,15 @@
           <span class="update-banner-short">新キャラ4体追加！ </span>
           <span class="update-banner-link" id="update-banner-link" data-href="/brawler/ruby/">聞いてみる</span>
         </span>
-        <button class="update-banner-close" id="update-banner-close" aria-label="バナーを閉じる">✕</button>
+        <button class="update-banner-close" id="update-banner-close" aria-label="バナーを閉じる"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#close"></use></svg></button>
       </div>
     <header>
       <div class="header-nav-container">
         <p class="site-logo">
           <a class="logo-link" href="/">
-            <svg class="logo-mark" viewBox="0 0 430 156" aria-hidden="true"><use href="/logo-burohon.svg#logo"></use></svg>
-            <span class="logo-name">ぶろほん</span>
+            <img class="logo-mark" src="/logo-burohon.svg?v=3" alt="ぶろほん ブロスタ非公式翻訳サイト" width="579" height="196" />
           </a>
-          <span class="logo-text">
-            <span class="logo-tag">ブロスタ非公式翻訳サイト</span>
-            <span class="header-seo-text">全111キャラのセリフ集・和訳</span>
-          </span>
+          <span class="header-seo-text">全111キャラのセリフ集・和訳</span>
         </p>
         <nav>
           <ul>
@@ -275,7 +271,7 @@
                 enterkeyhint="search"
               />
             </div>
-            <!-- 前のサイトの背景画像。B案（きいろ）だけでコマのように見せる -->
+            <!-- Supercell Fan Kit の公式画像。案ごとに burohon.css で見せ方を変える -->
             <div class="hero-art" role="img" aria-label="ブロスタのキャラクターたち"></div>
           </div>
           <!-- ピックアップ（中身は app.js の renderHomePickup が作る。検索中は隠す） -->
@@ -377,7 +373,7 @@
                   id="show-voicelines-only"
                   style="transform: scale(1.5)"
                 />
-                💬 セリフのみ表示する
+                セリフのみ表示する
               </label>
             </div>
           </div>
@@ -435,7 +431,7 @@
             style="text-align: center; padding: 50px; display: none"
           >
             <p style="font-size: 1.5em; color: var(--text-tertiary)">
-              まだ登録されていません 😿
+              まだ登録されていません
             </p>
             <button
               onclick="switchPage('home')"
@@ -453,13 +449,13 @@
           <div id="deck-list-view">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
               <h2 class="section-title" style="border:none; padding:0; margin:0;">単語帳</h2>
-              <button id="create-deck-btn" class="btn">＋ 新規作成</button>
+              <button id="create-deck-btn" class="btn"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#plus"></use></svg><span class="ic-label">新規作成</span></button>
             </div>
             <div id="deck-grid" class="deck-grid"></div>
             <div id="empty-decks-state" style="display:none; text-align:center; padding:60px 20px;">
-              <p style="font-size:2em; margin-bottom:12px;">📚</p>
+              <p class="empty-ic"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#deck"></use></svg></p>
               <p style="color:var(--text-secondary); font-size:1.05em;">単語帳がまだありません</p>
-              <p style="color:var(--text-tertiary); margin-top:8px; font-size:0.9em;">「＋ 新規作成」から作ってみよう！</p>
+              <p style="color:var(--text-tertiary); margin-top:8px; font-size:0.9em;">「新規作成」から作ってみよう！</p>
             </div>
           </div>
           <div id="deck-detail-view" style="display:none;">
@@ -520,8 +516,8 @@
             <div class="quiz-settings-section">
               <h3 class="quiz-settings-label">出題範囲</h3>
               <label class="quiz-radio"><input type="radio" name="quiz-scope" value="all" checked> 全111キャラ</label>
-              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="favorites"> ❤️ お気に入りセリフから</label>
-              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="deck"> 📚 単語帳から</label>
+              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="favorites"> お気に入りセリフから</label>
+              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="deck"> 単語帳から</label>
               <div id="quiz-scope-deck-select" style="display:none; margin-left:24px; margin-top:8px;">
                 <select id="quiz-scope-deck-id" style="padding:8px 12px; border-radius:8px; background:var(--surface-color); border:1px solid var(--border-color); color:var(--text-primary); max-width:100%;"></select>
               </div>
@@ -550,13 +546,13 @@
               <h3 class="quiz-settings-label">難易度</h3>
               <div class="quiz-pill-group" id="quiz-difficulty">
                 <button class="quiz-pill active" data-value="normal">通常</button>
-                <button class="quiz-pill" data-value="hard">ハード🔥</button>
+                <button class="quiz-pill" data-value="hard">ハード</button>
               </div>
               <p style="margin-top:8px; font-size:0.8em; color:var(--text-tertiary);">ハード: 不正解の選択肢が同じキャラの他セリフから出題されます（並び替えは通常と同じ）</p>
             </div>
 
             <div style="margin-top:32px; text-align:center;">
-              <button class="btn" id="quiz-start-btn" style="font-size:1.15em; padding:14px 40px;">▶ クイズ開始</button>
+              <button class="btn" id="quiz-start-btn" style="font-size:1.15em; padding:14px 40px;">クイズを始める</button>
             </div>
           </div>
 
@@ -574,7 +570,7 @@
               <div id="quiz-arrange-answer" class="quiz-arrange-answer"></div>
               <div id="quiz-arrange-pool" class="quiz-arrange-pool"></div>
               <div style="text-align:center; margin-top:16px;">
-                <button id="quiz-arrange-submit" class="btn" disabled>✓ 確認</button>
+                <button id="quiz-arrange-submit" class="btn" disabled>確認</button>
                 <button id="quiz-arrange-reset" class="btn btn-secondary" style="margin-left:8px;">リセット</button>
               </div>
             </div>
@@ -614,7 +610,7 @@
 
     <footer class="fan-policy-footer">
       <p style="font-size: 11px; color: var(--text-tertiary); margin-bottom: 6px;">
-        🚧 一部機能はベータ版です。リクエスト・フィードバック募集中！
+        一部機能はベータ版です。リクエスト・フィードバック募集中！
       </p>
       <p>
         このコンテンツは非公式であり、Supercellによる承認を受けていません。ファンコンテンツに関する詳細は、Supercellのファンコンテンツポリシーをご覧ください（<a
@@ -648,7 +644,8 @@
             rel="noopener"
             >Brawl Stars Wiki (Fandom)</a
           ><br />
-          画像・攻略情報参考：Gamewith<br />
+          画像：<a href="https://fankit.supercell.com/" target="_blank" rel="noopener">Supercell Fan Kit</a><br />
+          攻略情報参考：Gamewith<br />
           キャラクター著作権：© Supercell
         </p>
       </div>
@@ -659,19 +656,19 @@
       target="_blank"
       id="request-btn"
       rel="noopener noreferrer"
-      >📢 リクエスト</a
+      ><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#edit"></use></svg><span class="ic-label">リクエスト</span></a
     >
 
     <div id="sticky-audio-player">
       <div class="sticky-info">
-        <div class="playing-title">Now Playing</div>
+        <div class="playing-title">再生中</div>
         <div id="sticky-now-playing-text">セリフを再生中...</div>
       </div>
       <div class="sticky-controls">
-        <button id="sticky-prev">⏮</button>
-        <button id="sticky-play-pause">▶</button>
-        <button id="sticky-next">⏭</button>
-        <button id="sticky-shuffle">🔀</button>
+        <button id="sticky-prev"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#prev"></use></svg><span class="ic-label">前へ</span></button>
+        <button id="sticky-play-pause"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#play"></use></svg><span class="ic-label">再生</span></button>
+        <button id="sticky-next"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#next"></use></svg><span class="ic-label">次へ</span></button>
+        <button id="sticky-shuffle"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#shuffle"></use></svg><span class="ic-label">シャッフル</span></button>
       </div>
     </div>
 
@@ -683,9 +680,9 @@
     <!-- デッキ選択ドロワー -->
     <div id="deck-picker-overlay" style="display:none;">
       <div id="deck-picker-sheet">
-        <div class="deck-picker-title">📚 単語帳に追加</div>
+        <div class="deck-picker-title">単語帳に追加</div>
         <div id="deck-picker-list"></div>
-        <button class="deck-picker-new-btn" id="deck-picker-new-btn">＋ 新しい単語帳を作る</button>
+        <button class="deck-picker-new-btn" id="deck-picker-new-btn"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#plus"></use></svg><span class="ic-label">新しい単語帳を作る</span></button>
         <button class="deck-picker-close-btn" id="deck-picker-close-btn">閉じる</button>
       </div>
     </div>
@@ -705,7 +702,7 @@
       .prerender-nav a { color: var(--accent-primary); text-decoration: none; font-size: 0.9em; }
       @media (max-width: 560px) { .prerender-nav ul { grid-template-columns: 1fr; } }
     </style>
-    <script type="application/json" id="brawler-prerender-data">{"name":"サンディ","nameEn":"Sandy","rarity":"legend-rare","role":"support","quote":"Sooo tired...","iconUrl":"https://i.imgur.com/GvldnNK.png","voicelines":[{"id":"sandy_vl1","quote":"Did I, do something?","translation":"僕、何かしたかな？","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>寝ぼけてて何も覚えてない様子。\u003c/li>\u003cli>無意識のうちに敵を倒しちゃうくらい強いってことかも？\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl1.mp3"},{"id":"sandy_vl2","quote":"Huh?","translation":"え？","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>状況が飲み込めてない時の素朴な疑問。\u003c/li>\u003cli>「まだ戦うの？」という面倒くささがにじみ出てます。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl2.mp3"},{"id":"sandy_vl3","quote":"Nap-time.","translation":"お昼寝の時間だ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>彼にとってはいつでもお昼寝タイム。\u003c/li>\u003cli>戦場をベッドだと思ってそうです。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl3.mp3"},{"id":"sandy_vl4","quote":"Huh, good night.","translation":"ふぁ、おやすみ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>倒した相手への別れの挨拶。\u003c/li>\u003cli>「永遠の眠りにつけ」という意味か、単に自分が寝たいだけか。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl4.mp3"},{"id":"sandy_vl5","quote":"Sand shroud!","translation":"砂の帳！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>ウルト発動！砂嵐でみんなを隠す技名。\u003c/li>\u003cli>「Shroud（覆い）」という言葉選びがちょっと詩的です。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl5.mp3"},{"id":"sandy_vl6","quote":"So tired.","translation":"すごく、眠い…","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>サンディの口癖。\u003c/li>\u003cli>常に眠気と戦っている彼の、切実な訴えです。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl6.mp3"},{"id":"sandy_vl7","quote":"Uh, amazing.","translation":"うーん、すごい。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>感情のこもってない棒読みの称賛。\u003c/li>\u003cli>「へー、すごいね（興味ないけど）」って感じです。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl7.mp3"},{"id":"sandy_vl8","quote":"Hey!","translation":"ねえ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>弱々しい呼びかけ。\u003c/li>\u003cli>大声を出す元気もないみたいです。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl8.mp3"},{"id":"sandy_vl9","quote":"Get some rest.","translation":"少し休みなよ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>敵を気遣っているようで、「僕も休みたいからさっさと終わって」という本音が透けて見えます。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl9.mp3"},{"id":"sandy_vl10","quote":"Sandstorm!","translation":"サンドストーム！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>必殺技の名前を叫ぶ時だけは、ちょっとだけ声が大きくなります。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl10.mp3"},{"id":"sandy_vl11","quote":"Huh, I guess I'll have to do stuff...","translation":"ふぁ、何かやらないとダメな感じ…？","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「働きたくないでござる」を地で行くセリフ。\u003c/li>\u003cli>しぶしぶ戦う姿に共感する人も多いはず。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl11.mp3"},{"id":"sandy_vl12","quote":"So tired of winning.","translation":"勝つのにも、飽き飽きだ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「勝ちすぎて退屈だ」という強キャラ発言。\u003c/li>\u003cli>眠いだけじゃなくて、実はめちゃくちゃ強いのかもしれません。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl12.mp3"},{"id":"sandy_vl13","quote":"Relax!","translation":"リラックスして。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>熱くなってる周りをなだめる一言。\u003c/li>\u003cli>「そんなに必死にならなくてもいいじゃん」というマイペースさ。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl13.mp3"},{"id":"sandy_vl14","quote":"Seriously? Shh...","translation":"本気で言ってる？しーっ…","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>うるさい相手に「静かにして（寝かせて）」と注意。\u003c/li>\u003cli>安眠妨害は許しません。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl14.mp3"},{"id":"sandy_vl15","quote":"To sleep, perchance to dream.","translation":"眠ること、ことによると夢も見よう。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>シェイクスピア『ハムレット』の有名なセリフ。\u003c/li>\u003cli>死（永遠の眠り）についての深い言葉を、眠いだけの彼が言う皮肉が効いてます。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl15.mp3"},{"id":"sandy_vl16","quote":"For the win.","translation":"勝利のために。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>一応やる気はあるみたいです。\u003c/li>\u003cli>最後の力を振り絞って言ってる感じがします。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl16.mp3"},{"id":"sandy_vl17","quote":"So happy.","translation":"すごく、幸せ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>全然幸せそうに聞こえない棒読み。\u003c/li>\u003cli>表情筋を動かすのも面倒なんでしょうか。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl17.mp3"},{"id":"sandy_vl18","quote":"Whoa. chill.","translation":"おっと、落ち着いて。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「Chill（チル）」する達人からのアドバイス。\u003c/li>\u003cli>「まあまあ、落ち着こうよ」と場を和ませます。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl18.mp3"},{"id":"sandy_vl19","quote":"Sweet dreams!","translation":"良い夢を！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>相手を倒した時の決め台詞。\u003c/li>\u003cli>「永遠に寝てな」という怖さと、単純な挨拶のダブルミーニング。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl19.mp3"},{"id":"sandy_vl20","quote":"Huh, nighty night.","translation":"ふぁ、おやすみ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「おやすみ～」という子供っぽい言い方。\u003c/li>\u003cli>敵を寝かしつける子守唄代わりの攻撃です。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl20.mp3"},{"id":"sandy_vl21","quote":"Calm down everyone.","translation":"みんな、落ち着いて。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>パニックになってる味方への指示。\u003c/li>\u003cli>眠そうですが、意外と冷静に状況を見ています。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl21.mp3"},{"id":"sandy_vl22","quote":"So cool. Yeah.","translation":"すごくクール。ああ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>投げやりな感想。「はいはい、すごいすごい」って感じです。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl22.mp3"},{"id":"sandy_vl23","quote":"Huh, whatever.","translation":"ふーん、どうでもいいけど。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>無関心の極み。\u003c/li>\u003cli>勝っても負けても、眠ければどうでもいいのです。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl23.mp3"},{"id":"sandy_vl24","quote":"Go to sleep.","translation":"寝なさい。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>命令口調で強制睡眠（キル）！\u003c/li>\u003cli>自分が寝たいから周りも寝かせようとしてます。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl24.mp3"},{"id":"sandy_vl25","quote":"Yay, woo-hoo.","translation":"イェーイ、ウーフー。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>史上最もテンションの低い「イェーイ」。\u003c/li>\u003cli>一応喜んでるフリをしてあげる優しさ（？）です。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl25.mp3"}]}</script>
+    <script type="application/json" id="brawler-prerender-data">{"name":"サンディ","nameEn":"Sandy","rarity":"legend-rare","role":"support","quote":"Sooo tired...","iconUrl":"/icons/sandy.webp","voicelines":[{"id":"sandy_vl1","quote":"Did I, do something?","translation":"僕、何かしたかな？","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>寝ぼけてて何も覚えてない様子。\u003c/li>\u003cli>無意識のうちに敵を倒しちゃうくらい強いってことかも？\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl1.mp3"},{"id":"sandy_vl2","quote":"Huh?","translation":"え？","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>状況が飲み込めてない時の素朴な疑問。\u003c/li>\u003cli>「まだ戦うの？」という面倒くささがにじみ出てます。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl2.mp3"},{"id":"sandy_vl3","quote":"Nap-time.","translation":"お昼寝の時間だ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>彼にとってはいつでもお昼寝タイム。\u003c/li>\u003cli>戦場をベッドだと思ってそうです。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl3.mp3"},{"id":"sandy_vl4","quote":"Huh, good night.","translation":"ふぁ、おやすみ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>倒した相手への別れの挨拶。\u003c/li>\u003cli>「永遠の眠りにつけ」という意味か、単に自分が寝たいだけか。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl4.mp3"},{"id":"sandy_vl5","quote":"Sand shroud!","translation":"砂の帳！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>ウルト発動！砂嵐でみんなを隠す技名。\u003c/li>\u003cli>「Shroud（覆い）」という言葉選びがちょっと詩的です。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl5.mp3"},{"id":"sandy_vl6","quote":"So tired.","translation":"すごく、眠い…","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>サンディの口癖。\u003c/li>\u003cli>常に眠気と戦っている彼の、切実な訴えです。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl6.mp3"},{"id":"sandy_vl7","quote":"Uh, amazing.","translation":"うーん、すごい。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>感情のこもってない棒読みの称賛。\u003c/li>\u003cli>「へー、すごいね（興味ないけど）」って感じです。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl7.mp3"},{"id":"sandy_vl8","quote":"Hey!","translation":"ねえ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>弱々しい呼びかけ。\u003c/li>\u003cli>大声を出す元気もないみたいです。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl8.mp3"},{"id":"sandy_vl9","quote":"Get some rest.","translation":"少し休みなよ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>敵を気遣っているようで、「僕も休みたいからさっさと終わって」という本音が透けて見えます。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl9.mp3"},{"id":"sandy_vl10","quote":"Sandstorm!","translation":"サンドストーム！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>必殺技の名前を叫ぶ時だけは、ちょっとだけ声が大きくなります。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl10.mp3"},{"id":"sandy_vl11","quote":"Huh, I guess I'll have to do stuff...","translation":"ふぁ、何かやらないとダメな感じ…？","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「働きたくないでござる」を地で行くセリフ。\u003c/li>\u003cli>しぶしぶ戦う姿に共感する人も多いはず。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl11.mp3"},{"id":"sandy_vl12","quote":"So tired of winning.","translation":"勝つのにも、飽き飽きだ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「勝ちすぎて退屈だ」という強キャラ発言。\u003c/li>\u003cli>眠いだけじゃなくて、実はめちゃくちゃ強いのかもしれません。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl12.mp3"},{"id":"sandy_vl13","quote":"Relax!","translation":"リラックスして。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>熱くなってる周りをなだめる一言。\u003c/li>\u003cli>「そんなに必死にならなくてもいいじゃん」というマイペースさ。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl13.mp3"},{"id":"sandy_vl14","quote":"Seriously? Shh...","translation":"本気で言ってる？しーっ…","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>うるさい相手に「静かにして（寝かせて）」と注意。\u003c/li>\u003cli>安眠妨害は許しません。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl14.mp3"},{"id":"sandy_vl15","quote":"To sleep, perchance to dream.","translation":"眠ること、ことによると夢も見よう。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>シェイクスピア『ハムレット』の有名なセリフ。\u003c/li>\u003cli>死（永遠の眠り）についての深い言葉を、眠いだけの彼が言う皮肉が効いてます。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl15.mp3"},{"id":"sandy_vl16","quote":"For the win.","translation":"勝利のために。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>一応やる気はあるみたいです。\u003c/li>\u003cli>最後の力を振り絞って言ってる感じがします。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl16.mp3"},{"id":"sandy_vl17","quote":"So happy.","translation":"すごく、幸せ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>全然幸せそうに聞こえない棒読み。\u003c/li>\u003cli>表情筋を動かすのも面倒なんでしょうか。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl17.mp3"},{"id":"sandy_vl18","quote":"Whoa. chill.","translation":"おっと、落ち着いて。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「Chill（チル）」する達人からのアドバイス。\u003c/li>\u003cli>「まあまあ、落ち着こうよ」と場を和ませます。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl18.mp3"},{"id":"sandy_vl19","quote":"Sweet dreams!","translation":"良い夢を！","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>相手を倒した時の決め台詞。\u003c/li>\u003cli>「永遠に寝てな」という怖さと、単純な挨拶のダブルミーニング。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl19.mp3"},{"id":"sandy_vl20","quote":"Huh, nighty night.","translation":"ふぁ、おやすみ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>「おやすみ～」という子供っぽい言い方。\u003c/li>\u003cli>敵を寝かしつける子守唄代わりの攻撃です。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl20.mp3"},{"id":"sandy_vl21","quote":"Calm down everyone.","translation":"みんな、落ち着いて。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>パニックになってる味方への指示。\u003c/li>\u003cli>眠そうですが、意外と冷静に状況を見ています。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl21.mp3"},{"id":"sandy_vl22","quote":"So cool. Yeah.","translation":"すごくクール。ああ。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>投げやりな感想。「はいはい、すごいすごい」って感じです。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl22.mp3"},{"id":"sandy_vl23","quote":"Huh, whatever.","translation":"ふーん、どうでもいいけど。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>無関心の極み。\u003c/li>\u003cli>勝っても負けても、眠ければどうでもいいのです。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl23.mp3"},{"id":"sandy_vl24","quote":"Go to sleep.","translation":"寝なさい。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>命令口調で強制睡眠（キル）！\u003c/li>\u003cli>自分が寝たいから周りも寝かせようとしてます。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl24.mp3"},{"id":"sandy_vl25","quote":"Yay, woo-hoo.","translation":"イェーイ、ウーフー。","explanation":"\u003cstrong>解説:\u003c/strong>\u003cbr>\u003cul>\u003cli>史上最もテンションの低い「イェーイ」。\u003c/li>\u003cli>一応喜んでるフリをしてあげる優しさ（？）です。\u003c/li>\u003c/ul>","audioUrl":"/audio/sandy_vl25.mp3"}]}</script>
     <script>
       // このページのキャラを、本体と同じUIで開き直す。
       // 失敗しても焼き込み済みの本文がそのまま残るので、ページが壊れることはない。

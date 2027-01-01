@@ -4,7 +4,7 @@
   "rarity": "super-rare",
   "role": "damage-dealer",
   "quote": "Carl is my name, geology is my game.",
-  "iconUrl": "https://i.imgur.com/3Fk1sTu.png",
+  "iconUrl": "/icons/carl.webp",
   "voicelines": [
     {
       "id": "carl_vl1",

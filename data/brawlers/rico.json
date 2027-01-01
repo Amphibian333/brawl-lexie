@@ -4,7 +4,7 @@
   "rarity": "super-rare",
   "role": "marksman",
   "quote": "I am not sorry.",
-  "iconUrl": "https://i.imgur.com/Qwi4fmp.png",
+  "iconUrl": "/icons/rico.webp",
   "voicelines": [
     {
       "id": "rico_vl1",

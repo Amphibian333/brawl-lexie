@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-design="a" data-theme="light">
+<html lang="ja" data-design="c" data-theme="light">
 
 <head>
     <script>document.documentElement.className += " js-on";</script>
@@ -30,14 +30,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap"
       rel="stylesheet"
     />
 
-    <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-    <link rel="shortcut icon" href="/favicon.ico?v=2" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png?v=3" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="shortcut icon" href="/favicon.ico?v=3" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
     <meta name="apple-mobile-web-app-title" content="ぶろほん" />
     <link rel="manifest" href="/site.webmanifest" />
 
@@ -75,19 +75,15 @@
           <span class="update-banner-short">新キャラ4体追加！ </span>
           <span class="update-banner-link" id="update-banner-link" data-href="/brawler/ruby/">聞いてみる</span>
         </span>
-        <button class="update-banner-close" id="update-banner-close" aria-label="バナーを閉じる">✕</button>
+        <button class="update-banner-close" id="update-banner-close" aria-label="バナーを閉じる"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#close"></use></svg></button>
       </div>
     <header>
       <div class="header-nav-container">
         <p class="site-logo">
           <a class="logo-link" href="/">
-            <svg class="logo-mark" viewBox="0 0 430 156" aria-hidden="true"><use href="/logo-burohon.svg#logo"></use></svg>
-            <span class="logo-name">ぶろほん</span>
+            <img class="logo-mark" src="/logo-burohon.svg?v=3" alt="ぶろほん ブロスタ非公式翻訳サイト" width="579" height="196" />
           </a>
-          <span class="logo-text">
-            <span class="logo-tag">ブロスタ非公式翻訳サイト</span>
-            <span class="header-seo-text">全111キャラのセリフ集・和訳</span>
-          </span>
+          <span class="header-seo-text">全111キャラのセリフ集・和訳</span>
         </p>
         <nav>
           <ul>
@@ -330,7 +326,7 @@
                 enterkeyhint="search"
               />
             </div>
-            <!-- 前のサイトの背景画像。B案（きいろ）だけでコマのように見せる -->
+            <!-- Supercell Fan Kit の公式画像。案ごとに burohon.css で見せ方を変える -->
             <div class="hero-art" role="img" aria-label="ブロスタのキャラクターたち"></div>
           </div>
           <!-- ピックアップ（中身は app.js の renderHomePickup が作る。検索中は隠す） -->
@@ -432,7 +428,7 @@
                   id="show-voicelines-only"
                   style="transform: scale(1.5)"
                 />
-                💬 セリフのみ表示する
+                セリフのみ表示する
               </label>
             </div>
           </div>
@@ -490,7 +486,7 @@
             style="text-align: center; padding: 50px; display: none"
           >
             <p style="font-size: 1.5em; color: var(--text-tertiary)">
-              まだ登録されていません 😿
+              まだ登録されていません
             </p>
             <button
               onclick="switchPage('home')"
@@ -508,13 +504,13 @@
           <div id="deck-list-view">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
               <h2 class="section-title" style="border:none; padding:0; margin:0;">単語帳</h2>
-              <button id="create-deck-btn" class="btn">＋ 新規作成</button>
+              <button id="create-deck-btn" class="btn"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#plus"></use></svg><span class="ic-label">新規作成</span></button>
             </div>
             <div id="deck-grid" class="deck-grid"></div>
             <div id="empty-decks-state" style="display:none; text-align:center; padding:60px 20px;">
-              <p style="font-size:2em; margin-bottom:12px;">📚</p>
+              <p class="empty-ic"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#deck"></use></svg></p>
               <p style="color:var(--text-secondary); font-size:1.05em;">単語帳がまだありません</p>
-              <p style="color:var(--text-tertiary); margin-top:8px; font-size:0.9em;">「＋ 新規作成」から作ってみよう！</p>
+              <p style="color:var(--text-tertiary); margin-top:8px; font-size:0.9em;">「新規作成」から作ってみよう！</p>
             </div>
           </div>
           <div id="deck-detail-view" style="display:none;">
@@ -575,8 +571,8 @@
             <div class="quiz-settings-section">
               <h3 class="quiz-settings-label">出題範囲</h3>
               <label class="quiz-radio"><input type="radio" name="quiz-scope" value="all" checked> 全111キャラ</label>
-              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="favorites"> ❤️ お気に入りセリフから</label>
-              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="deck"> 📚 単語帳から</label>
+              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="favorites"> お気に入りセリフから</label>
+              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="deck"> 単語帳から</label>
               <div id="quiz-scope-deck-select" style="display:none; margin-left:24px; margin-top:8px;">
                 <select id="quiz-scope-deck-id" style="padding:8px 12px; border-radius:8px; background:var(--surface-color); border:1px solid var(--border-color); color:var(--text-primary); max-width:100%;"></select>
               </div>
@@ -605,13 +601,13 @@
               <h3 class="quiz-settings-label">難易度</h3>
               <div class="quiz-pill-group" id="quiz-difficulty">
                 <button class="quiz-pill active" data-value="normal">通常</button>
-                <button class="quiz-pill" data-value="hard">ハード🔥</button>
+                <button class="quiz-pill" data-value="hard">ハード</button>
               </div>
               <p style="margin-top:8px; font-size:0.8em; color:var(--text-tertiary);">ハード: 不正解の選択肢が同じキャラの他セリフから出題されます（並び替えは通常と同じ）</p>
             </div>
 
             <div style="margin-top:32px; text-align:center;">
-              <button class="btn" id="quiz-start-btn" style="font-size:1.15em; padding:14px 40px;">▶ クイズ開始</button>
+              <button class="btn" id="quiz-start-btn" style="font-size:1.15em; padding:14px 40px;">クイズを始める</button>
             </div>
           </div>
 
@@ -629,7 +625,7 @@
               <div id="quiz-arrange-answer" class="quiz-arrange-answer"></div>
               <div id="quiz-arrange-pool" class="quiz-arrange-pool"></div>
               <div style="text-align:center; margin-top:16px;">
-                <button id="quiz-arrange-submit" class="btn" disabled>✓ 確認</button>
+                <button id="quiz-arrange-submit" class="btn" disabled>確認</button>
                 <button id="quiz-arrange-reset" class="btn btn-secondary" style="margin-left:8px;">リセット</button>
               </div>
             </div>
@@ -669,7 +665,7 @@
 
     <footer class="fan-policy-footer">
       <p style="font-size: 11px; color: var(--text-tertiary); margin-bottom: 6px;">
-        🚧 一部機能はベータ版です。リクエスト・フィードバック募集中！
+        一部機能はベータ版です。リクエスト・フィードバック募集中！
       </p>
       <p>
         このコンテンツは非公式であり、Supercellによる承認を受けていません。ファンコンテンツに関する詳細は、Supercellのファンコンテンツポリシーをご覧ください（<a
@@ -703,7 +699,8 @@
             rel="noopener"
             >Brawl Stars Wiki (Fandom)</a
           ><br />
-          画像・攻略情報参考：Gamewith<br />
+          画像：<a href="https://fankit.supercell.com/" target="_blank" rel="noopener">Supercell Fan Kit</a><br />
+          攻略情報参考：Gamewith<br />
           キャラクター著作権：© Supercell
         </p>
       </div>
@@ -714,19 +711,19 @@
       target="_blank"
       id="request-btn"
       rel="noopener noreferrer"
-      >📢 リクエスト</a
+      ><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#edit"></use></svg><span class="ic-label">リクエスト</span></a
     >
 
     <div id="sticky-audio-player">
       <div class="sticky-info">
-        <div class="playing-title">Now Playing</div>
+        <div class="playing-title">再生中</div>
         <div id="sticky-now-playing-text">セリフを再生中...</div>
       </div>
       <div class="sticky-controls">
-        <button id="sticky-prev">⏮</button>
-        <button id="sticky-play-pause">▶</button>
-        <button id="sticky-next">⏭</button>
-        <button id="sticky-shuffle">🔀</button>
+        <button id="sticky-prev"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#prev"></use></svg><span class="ic-label">前へ</span></button>
+        <button id="sticky-play-pause"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#play"></use></svg><span class="ic-label">再生</span></button>
+        <button id="sticky-next"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#next"></use></svg><span class="ic-label">次へ</span></button>
+        <button id="sticky-shuffle"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#shuffle"></use></svg><span class="ic-label">シャッフル</span></button>
       </div>
     </div>
 
@@ -738,9 +735,9 @@
     <!-- デッキ選択ドロワー -->
     <div id="deck-picker-overlay" style="display:none;">
       <div id="deck-picker-sheet">
-        <div class="deck-picker-title">📚 単語帳に追加</div>
+        <div class="deck-picker-title">単語帳に追加</div>
         <div id="deck-picker-list"></div>
-        <button class="deck-picker-new-btn" id="deck-picker-new-btn">＋ 新しい単語帳を作る</button>
+        <button class="deck-picker-new-btn" id="deck-picker-new-btn"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#plus"></use></svg><span class="ic-label">新しい単語帳を作る</span></button>
         <button class="deck-picker-close-btn" id="deck-picker-close-btn">閉じる</button>
       </div>
     </div>
@@ -760,7 +757,7 @@
       .prerender-nav a { color: var(--accent-primary); text-decoration: none; font-size: 0.9em; }
       @media (max-width: 560px) { .prerender-nav ul { grid-template-columns: 1fr; } }
     </style>
-    <script type="application/json" id="brawler-prerender-data">{"name":"アッシュ","nameEn":"Ash","rarity":"hyper-rare","role":"damage-dealer","quote":"Time to take out the rubbish.","iconUrl":"https://i.imgur.com/Ircl73m.png","voicelines":[{"id":"ash_vl1","quote":"Time to take out the rubbish.","translation":"ゴミを出しに行く時間だ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"take out the rubbish\" は「ゴミを出す」という一般的な英語表現です。\u003c/li>\u003cli>清掃員であるアッシュが、敵を「ゴミ」とみなし、「これからお前らを片付けてやる」と宣言する、キャラクター性を象徴するセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Time to + 動詞の原形\" で「～する時間だ」という、行動の開始を示す定番の表現です。","audioUrl":"/audio/ash_vl1.mp3"},{"id":"ash_vl2","quote":"Bins for the wins.","translation":"勝利のためのゴミ箱だ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Bins\"（ゴミ箱）と \"wins\"（勝利）で韻を踏んだ、リズミカルなスローガンです。\u003c/li>\u003cli>ゴミ箱（を使って戦うこと）が勝利につながる、という彼の戦闘スタイルを表しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>「名詞 + for + 名詞」の形で、目的（勝利のため）を表現しています。","audioUrl":"/audio/ash_vl2.mp3"},{"id":"ash_vl3","quote":"You're off your heid!","translation":"お前、アタマおかしいんちゃうか！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>これは非常に典型的なスコットランドの表現で、「お前は頭がおかしい！」「正気じゃない！」という意味の侮辱です。\u003c/li>\u003cli>\"heid\" は、スコットランド英語（Scots）で「頭（head）」を意味する単語です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>標準英語の \"You're off your head.\" というイディオムの、スコットランド方言バージョンです。文法構造は同じですが、語彙が地域特有のものになっています。\u003cbr>\u003cbr>\u003cstrong>🧠豆知識:\u003c/strong>\u003cbr>アッシュのセリフには、このようなスコットランド特有のスラングや発音がふんだんに盛り込まれており、それが彼の「短気で口の悪い城の清掃員」というキャラクターを確立する上で非常に重要な要素となっています。","audioUrl":"/audio/ash_vl3.mp3"},{"id":"ash_vl4","quote":"Get in ma bin.","translation":"ワシのゴミ箱に入れや。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>敵に対して「お前はゴミ箱に入るのがお似合いだ」と、ゴミ同然の存在だと見下しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"ma\" は、スコットランド英語で \"my\" を意味する所有格です。\"Get in...\" で始まる命令文です。","audioUrl":"/audio/ash_vl4.mp3"},{"id":"ash_vl5","quote":"Nah I'm done.","translation":"いや、もう終わりだ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Nah\" は \"No\" の非常にカジュアルな言い方。\u003c/li>\u003cli>\"I'm done\" は「もう終わりだ」「もうやめた」という意味で、敗北した際の諦めや、うんざりした気持ちを表します。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>シンプルな肯定文ですが、文脈によっては強い否定や諦観を示します。","audioUrl":"/audio/ash_vl5.mp3"},{"id":"ash_vl6","quote":"Rat attack!","translation":"ネズミのアタックだ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>自身の怒りが頂点に達した時に召喚する、ロボットネズミによる攻撃を宣言する掛け声です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>「名詞 + 名詞」の組み合わせによる、技名のようなフレーズです。","audioUrl":"/audio/ash_vl6.mp3"},{"id":"ash_vl7","quote":"I smell rubbish!","translation":"ゴミの匂いがするぞ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>近くに敵がいることを、彼らにとっては不名誉な「ゴミの匂い」で察知した、というセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>シンプルな現在形の肯定文です。","audioUrl":"/audio/ash_vl7.mp3"},{"id":"ash_vl8","quote":"Who's rubbish now?","translation":"今、ゴミなのはどっちだ？","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>相手を倒した後などに、「さっきまで俺をゴミ扱いしてたが、今ゴミになったのはお前の方じゃないか」と、状況の逆転を突きつける、皮肉な問いかけです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>Whoで始まる疑問文です。","audioUrl":"/audio/ash_vl8.mp3"},{"id":"ash_vl9","quote":"Get off me ya wee rascal.","translation":"離れろや、この小僧が。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Get off me\" は「私から離れろ」。\u003c/li>\u003cli>\"ya\" は \"you\"、\"wee\" はスコットランド英語で「小さい」、\"rascal\" は「わんぱく小僧、悪ガキ」。全体で「このクソガキ、まとわりつくな」というニュアンスです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文と、スコットランド方言の呼びかけの組み合わせです。","audioUrl":"/audio/ash_vl9.mp3"},{"id":"ash_vl10","quote":"Up ye.","translation":"くたばれ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>これは \"Up yours!\"（くそくらえ、くたばれ）という、非常に強い侮辱表現のスコットランド（特にグラスゴー）バージョンです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>非常に短いですが、強い侮辱の意味を持つ定型句です。","audioUrl":"/audio/ash_vl10.mp3"},{"id":"ash_vl11","quote":"I'm boggin'.","translation":"ワシ、くっさいぞ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"boggin'\" は、スコットランドや北イングランドで使われるスラングで、「とても汚い、不潔だ、臭い」といった意味です。\u003c/li>\u003cli>清掃員として、ゴミまみれになっている自分自身を表現しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"I'm + 形容詞（スラング）\" の構文です。","audioUrl":"/audio/ash_vl11.mp3"},{"id":"ash_vl12","quote":"Welcome to the rat race!","translation":"ネズミのレースへようこそ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"the rat race\" は、富や地位を求めて人々が繰り広げる、激しく無意味な生存競争を指すイディオムです。\u003c/li>\u003cli>戦場をこの「ラットレース」に例え、相手を皮肉たっぷりに歓迎しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>定型化された歓迎の挨拶です。","audioUrl":"/audio/ash_vl12.mp3"},{"id":"ash_vl13","quote":"I'm so manky!","translation":"ワシは超汚い！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"manky\" は、イギリスやスコットランドのスラングで、「汚い、質の悪い、不快な」という意味です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"so\" で形容詞 \"manky\" を強調しています。","audioUrl":"/audio/ash_vl13.mp3"},{"id":"ash_vl14","quote":"Just bin, taking out the trash.","translation":"ただ、ゴミを出してただけだ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"I have just been taking out the trash.\"（たった今、ゴミを出していたところだ）を、非常に省略した言い方です。\u003c/li>\u003cli>\"bin\" は動詞 \"been\" のスコットランド風の発音に、「ゴミ箱（bin）」の意味をかけた言葉遊びです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>現在完了進行形が極端に省略された、口語的な表現です。","audioUrl":"/audio/ash_vl14.mp3"},{"id":"ash_vl15","quote":"Get off me ya wee toerag.","translation":"離れろや、このチンピラが。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"toerag\" は、イギリスやスコットランドで使われる、非常に軽蔑的な侮辱語で、「クズ、チンピラ、ろくでなし」といった意味です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文と、スコットランド方言を含む呼びかけの組み合わせです。","audioUrl":"/audio/ash_vl15.mp3"},{"id":"ash_vl16","quote":"So rubbish.","translation":"マジでゴミだな。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>相手や状況を「本当にくだらない、ひどい」と一言で切り捨てています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"That is so rubbish.\" が省略された形です。","audioUrl":"/audio/ash_vl16.mp3"},{"id":"ash_vl17","quote":"Nippin' ma heid man!","translation":"頭にくるで、しかし！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"nipping my head\" は、スコットランドのスラングで「イライラさせる、頭にくる」という意味です。標準英語の \"doing my head in\" に近いです。\u003c/li>\u003cli>\"man\" は文末で「おい」「しかし」といった強調のニュアンスで使われます。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>スコットランド特有のイディオムです。","audioUrl":"/audio/ash_vl17.mp3"},{"id":"ash_vl18","quote":"Run free, ma wee beasties!","translation":"自由に走れ、ワシの小さなケモノたち！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>召喚したロボットネズミたちを「私の小さな獣たち（ma wee beasties）」と呼び、戦場に解き放つセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文と、スコットランド方言を含む呼びかけの組み合わせです。","audioUrl":"/audio/ash_vl18.mp3"},{"id":"ash_vl19","quote":"Bin-it to win-it!","translation":"ゴミ箱に入れて勝つ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>「勝つためには、その中にいなければならない」という意味の有名なスローガン \"In it to win it!\" をもじった、見事な言葉遊びです。\u003c/li>\u003cli>\"In it\" を、彼のテーマである「ゴミ箱（Bin）」に置き換えています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>有名なイディオムのパロディです。","audioUrl":"/audio/ash_vl19.mp3"},{"id":"ash_vl20","quote":"Ash cackles","translation":"（アッシュが高笑いする）","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>セリフではなく、行動を描写する「ト書き」です。\u003c/li>\u003cli>\"cackle\" は、魔女がするような、甲高く意地悪な笑い声を指します。アッシュの怒りや狂気が頂点に達した時の笑いです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>動詞 \"cackle\" の三人称単数現在形です。","audioUrl":"/audio/ash_vl20.mp3"},{"id":"ash_vl21","quote":"Twee!","translation":"トゥイー！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>特に意味のない、気合を入れるための短い叫び声や、攻撃がヒットした時の効果音のようなものです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>感嘆詞です。","audioUrl":"/audio/ash_vl21.mp3"},{"id":"ash_vl22","quote":"Pure rubbish!","translation":"まったくのゴミだ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Pure\" はスコットランド英語で、「全くの、完全な」という強調の副詞として非常によく使われます。\u003c/li>\u003cli>相手や状況を、最大限に軽蔑しているセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>スコットランド方言の副詞が名詞を修飾しています。","audioUrl":"/audio/ash_vl22.mp3"},{"id":"ash_vl23","quote":"Oh! Rats.","translation":"おぉ！ネズミども。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>自分のロボットネズミを召喚した時の掛け声。\u003c/li>\u003cli>または、「しまった！」という意味の間投詞 \"Rats!\" と、文字通りの「ネズミ」をかけたダブルミーニングの可能性もあります。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>感嘆詞と名詞の組み合わせです。","audioUrl":"/audio/ash_vl23.mp3"},{"id":"ash_vl24","quote":"Make daddy proud.","translation":"ダディを誇らしい気持ちにさせてくれ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>自分のロボットネズミたちを「子供」とみなし、彼らに「お父さん（daddy）を誇らしい気持ちにさせてくれ」と、活躍を期待して送り出しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>使役動詞 \"Make\" を使った命令文です。","audioUrl":"/audio/ash_vl24.mp3"},{"id":"ash_vl25","quote":"One more win for the bin!","translation":"ゴミ箱のためにもう一勝！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"win\" と \"bin\" で韻を踏んだ、勝利への意気込みを表すスローガンです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>簡潔な名詞句で、スローガンとして機能しています。","audioUrl":"/audio/ash_vl25.mp3"},{"id":"ash_vl26","quote":"Away you go!","translation":"あっちへ行け！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>「向こうへ行け」と相手を追い払う際の、少し古風、あるいはスコットランド風の言い方です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Go away\" と同じ意味ですが、語順が倒置されています。","audioUrl":"/audio/ash_vl26.mp3"},{"id":"ash_vl27","quote":"Numpty!","translation":"このアホが！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Numpty\" は、スコットランドで非常によく使われる、「愚か者、間抜け、アホ」を意味する侮辱語です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>名詞単独の、侮辱的な呼びかけです。","audioUrl":"/audio/ash_vl27.mp3"},{"id":"ash_vl28","quote":"Ash groans","translation":"（アッシュがうめく）","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>「ト書き」です。ダメージを受けた時の苦痛や、不満を表すうめき声です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>動詞 \"groan\" の三人称単数現在形です。","audioUrl":"/audio/ash_vl28.mp3"},{"id":"ash_vl29","quote":"Meet ma pals!","translation":"ワシのダチに挨拶しな！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"pals\" は「仲間、友達」という意味のインフォーマルな言葉。\u003c/li>\u003cli>ロボットネズミたちを「仲間」として紹介し、彼らによる攻撃を予告しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文です。\"ma\" は \"my\" のスコットランド方言です。","audioUrl":"/audio/ash_vl29.mp3"},{"id":"ash_vl30","quote":"Lavvy heid!","translation":"この便所頭が！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Lavvy\" は \"lavatory\"（トイレ、便所）のスコットランドでの短縮形。\u003c/li>\u003cli>\"heid\" は「頭」。相手を「便所頭」と罵る、非常に汚い侮辱の言葉です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>スコットランドのスラングを組み合わせた、強烈な侮辱表現です。","audioUrl":"/audio/ash_vl30.mp3"},{"id":"ash_vl31","quote":"Ash screams","translation":"（アッシュが叫ぶ）","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>「ト書き」です。大きなダメージを受けた時などの、苦痛に満ちた叫び声を表します。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>動詞 \"scream\" の三人称単数現在形です。","audioUrl":"/audio/ash_vl31.mp3"},{"id":"ash_vl32","quote":"Look at the weans go!","translation":"見ろ、あの子らがやっとるぞ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"weans\" は、スコットランドで「子供たち」を意味する言葉です。\u003c/li>\u003cli>ロボットネズミたちが活躍している様子を見て、満足げに言っています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>知覚動詞 \"Look at\" を使った第5文型（SVOC）で、「OがCしているのを見る」という意味です。","audioUrl":"/audio/ash_vl32.mp3"},{"id":"ash_vl33","quote":"My head is ringin.","translation":"頭がガンガンするわ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>頭を強く打った時や、大きな音を聞いたりして、頭の中でキーンという音（ringing）が鳴り響いている状態を表します。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"ringing\" の \"g\" を省略した、口語的な発音です。","audioUrl":"/audio/ash_vl33.mp3"},{"id":"ash_vl34","quote":"Off yee go.","translation":"さっさと行けや。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Away you go!\" と同じく、「あっちへ行け」と相手を追い払うセリフです。\u003c/li>\u003cli>\"yee\" は、一部のスコットランドやアイルランドの方言で \"you\" の代わりに使われることがあります。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>倒置された命令文で、方言が使われています。","audioUrl":"/audio/ash_vl34.mp3"},{"id":"ash_vl35","quote":"Pure riddy!","translation":"マジで恥ずかしいわ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Pure\" は「全くの」という強調の副詞。\u003c/li>\u003cli>\"riddy\" は、スコットランドのスラングで「（赤面するほど）恥ずかしい状況」を意味します。\u003c/li>\u003cli>自分がミスをして、非常に恥ずかしい思いをしていることを表します。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>スコットランドのスラングを組み合わせた感嘆文です。","audioUrl":"/audio/ash_vl35.mp3"},{"id":"ash_vl36","quote":"Oh yep!","translation":"おお、いかにも！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Yep\" は \"Yes\" の非常にカジュアルな言い方。強い同意や、何かがうまくいった時の満足感を表します。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>感嘆詞と肯定の返事の組み合わせです。","audioUrl":"/audio/ash_vl36.mp3"}]}</script>
+    <script type="application/json" id="brawler-prerender-data">{"name":"アッシュ","nameEn":"Ash","rarity":"hyper-rare","role":"damage-dealer","quote":"Time to take out the rubbish.","iconUrl":"/icons/ash.webp","voicelines":[{"id":"ash_vl1","quote":"Time to take out the rubbish.","translation":"ゴミを出しに行く時間だ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"take out the rubbish\" は「ゴミを出す」という一般的な英語表現です。\u003c/li>\u003cli>清掃員であるアッシュが、敵を「ゴミ」とみなし、「これからお前らを片付けてやる」と宣言する、キャラクター性を象徴するセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Time to + 動詞の原形\" で「～する時間だ」という、行動の開始を示す定番の表現です。","audioUrl":"/audio/ash_vl1.mp3"},{"id":"ash_vl2","quote":"Bins for the wins.","translation":"勝利のためのゴミ箱だ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Bins\"（ゴミ箱）と \"wins\"（勝利）で韻を踏んだ、リズミカルなスローガンです。\u003c/li>\u003cli>ゴミ箱（を使って戦うこと）が勝利につながる、という彼の戦闘スタイルを表しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>「名詞 + for + 名詞」の形で、目的（勝利のため）を表現しています。","audioUrl":"/audio/ash_vl2.mp3"},{"id":"ash_vl3","quote":"You're off your heid!","translation":"お前、アタマおかしいんちゃうか！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>これは非常に典型的なスコットランドの表現で、「お前は頭がおかしい！」「正気じゃない！」という意味の侮辱です。\u003c/li>\u003cli>\"heid\" は、スコットランド英語（Scots）で「頭（head）」を意味する単語です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>標準英語の \"You're off your head.\" というイディオムの、スコットランド方言バージョンです。文法構造は同じですが、語彙が地域特有のものになっています。\u003cbr>\u003cbr>\u003cstrong>🧠豆知識:\u003c/strong>\u003cbr>アッシュのセリフには、このようなスコットランド特有のスラングや発音がふんだんに盛り込まれており、それが彼の「短気で口の悪い城の清掃員」というキャラクターを確立する上で非常に重要な要素となっています。","audioUrl":"/audio/ash_vl3.mp3"},{"id":"ash_vl4","quote":"Get in ma bin.","translation":"ワシのゴミ箱に入れや。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>敵に対して「お前はゴミ箱に入るのがお似合いだ」と、ゴミ同然の存在だと見下しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"ma\" は、スコットランド英語で \"my\" を意味する所有格です。\"Get in...\" で始まる命令文です。","audioUrl":"/audio/ash_vl4.mp3"},{"id":"ash_vl5","quote":"Nah I'm done.","translation":"いや、もう終わりだ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Nah\" は \"No\" の非常にカジュアルな言い方。\u003c/li>\u003cli>\"I'm done\" は「もう終わりだ」「もうやめた」という意味で、敗北した際の諦めや、うんざりした気持ちを表します。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>シンプルな肯定文ですが、文脈によっては強い否定や諦観を示します。","audioUrl":"/audio/ash_vl5.mp3"},{"id":"ash_vl6","quote":"Rat attack!","translation":"ネズミのアタックだ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>自身の怒りが頂点に達した時に召喚する、ロボットネズミによる攻撃を宣言する掛け声です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>「名詞 + 名詞」の組み合わせによる、技名のようなフレーズです。","audioUrl":"/audio/ash_vl6.mp3"},{"id":"ash_vl7","quote":"I smell rubbish!","translation":"ゴミの匂いがするぞ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>近くに敵がいることを、彼らにとっては不名誉な「ゴミの匂い」で察知した、というセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>シンプルな現在形の肯定文です。","audioUrl":"/audio/ash_vl7.mp3"},{"id":"ash_vl8","quote":"Who's rubbish now?","translation":"今、ゴミなのはどっちだ？","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>相手を倒した後などに、「さっきまで俺をゴミ扱いしてたが、今ゴミになったのはお前の方じゃないか」と、状況の逆転を突きつける、皮肉な問いかけです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>Whoで始まる疑問文です。","audioUrl":"/audio/ash_vl8.mp3"},{"id":"ash_vl9","quote":"Get off me ya wee rascal.","translation":"離れろや、この小僧が。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Get off me\" は「私から離れろ」。\u003c/li>\u003cli>\"ya\" は \"you\"、\"wee\" はスコットランド英語で「小さい」、\"rascal\" は「わんぱく小僧、悪ガキ」。全体で「このクソガキ、まとわりつくな」というニュアンスです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文と、スコットランド方言の呼びかけの組み合わせです。","audioUrl":"/audio/ash_vl9.mp3"},{"id":"ash_vl10","quote":"Up ye.","translation":"くたばれ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>これは \"Up yours!\"（くそくらえ、くたばれ）という、非常に強い侮辱表現のスコットランド（特にグラスゴー）バージョンです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>非常に短いですが、強い侮辱の意味を持つ定型句です。","audioUrl":"/audio/ash_vl10.mp3"},{"id":"ash_vl11","quote":"I'm boggin'.","translation":"ワシ、くっさいぞ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"boggin'\" は、スコットランドや北イングランドで使われるスラングで、「とても汚い、不潔だ、臭い」といった意味です。\u003c/li>\u003cli>清掃員として、ゴミまみれになっている自分自身を表現しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"I'm + 形容詞（スラング）\" の構文です。","audioUrl":"/audio/ash_vl11.mp3"},{"id":"ash_vl12","quote":"Welcome to the rat race!","translation":"ネズミのレースへようこそ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"the rat race\" は、富や地位を求めて人々が繰り広げる、激しく無意味な生存競争を指すイディオムです。\u003c/li>\u003cli>戦場をこの「ラットレース」に例え、相手を皮肉たっぷりに歓迎しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>定型化された歓迎の挨拶です。","audioUrl":"/audio/ash_vl12.mp3"},{"id":"ash_vl13","quote":"I'm so manky!","translation":"ワシは超汚い！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"manky\" は、イギリスやスコットランドのスラングで、「汚い、質の悪い、不快な」という意味です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"so\" で形容詞 \"manky\" を強調しています。","audioUrl":"/audio/ash_vl13.mp3"},{"id":"ash_vl14","quote":"Just bin, taking out the trash.","translation":"ただ、ゴミを出してただけだ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"I have just been taking out the trash.\"（たった今、ゴミを出していたところだ）を、非常に省略した言い方です。\u003c/li>\u003cli>\"bin\" は動詞 \"been\" のスコットランド風の発音に、「ゴミ箱（bin）」の意味をかけた言葉遊びです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>現在完了進行形が極端に省略された、口語的な表現です。","audioUrl":"/audio/ash_vl14.mp3"},{"id":"ash_vl15","quote":"Get off me ya wee toerag.","translation":"離れろや、このチンピラが。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"toerag\" は、イギリスやスコットランドで使われる、非常に軽蔑的な侮辱語で、「クズ、チンピラ、ろくでなし」といった意味です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文と、スコットランド方言を含む呼びかけの組み合わせです。","audioUrl":"/audio/ash_vl15.mp3"},{"id":"ash_vl16","quote":"So rubbish.","translation":"マジでゴミだな。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>相手や状況を「本当にくだらない、ひどい」と一言で切り捨てています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"That is so rubbish.\" が省略された形です。","audioUrl":"/audio/ash_vl16.mp3"},{"id":"ash_vl17","quote":"Nippin' ma heid man!","translation":"頭にくるで、しかし！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"nipping my head\" は、スコットランドのスラングで「イライラさせる、頭にくる」という意味です。標準英語の \"doing my head in\" に近いです。\u003c/li>\u003cli>\"man\" は文末で「おい」「しかし」といった強調のニュアンスで使われます。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>スコットランド特有のイディオムです。","audioUrl":"/audio/ash_vl17.mp3"},{"id":"ash_vl18","quote":"Run free, ma wee beasties!","translation":"自由に走れ、ワシの小さなケモノたち！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>召喚したロボットネズミたちを「私の小さな獣たち（ma wee beasties）」と呼び、戦場に解き放つセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文と、スコットランド方言を含む呼びかけの組み合わせです。","audioUrl":"/audio/ash_vl18.mp3"},{"id":"ash_vl19","quote":"Bin-it to win-it!","translation":"ゴミ箱に入れて勝つ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>「勝つためには、その中にいなければならない」という意味の有名なスローガン \"In it to win it!\" をもじった、見事な言葉遊びです。\u003c/li>\u003cli>\"In it\" を、彼のテーマである「ゴミ箱（Bin）」に置き換えています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>有名なイディオムのパロディです。","audioUrl":"/audio/ash_vl19.mp3"},{"id":"ash_vl20","quote":"Ash cackles","translation":"（アッシュが高笑いする）","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>セリフではなく、行動を描写する「ト書き」です。\u003c/li>\u003cli>\"cackle\" は、魔女がするような、甲高く意地悪な笑い声を指します。アッシュの怒りや狂気が頂点に達した時の笑いです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>動詞 \"cackle\" の三人称単数現在形です。","audioUrl":"/audio/ash_vl20.mp3"},{"id":"ash_vl21","quote":"Twee!","translation":"トゥイー！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>特に意味のない、気合を入れるための短い叫び声や、攻撃がヒットした時の効果音のようなものです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>感嘆詞です。","audioUrl":"/audio/ash_vl21.mp3"},{"id":"ash_vl22","quote":"Pure rubbish!","translation":"まったくのゴミだ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Pure\" はスコットランド英語で、「全くの、完全な」という強調の副詞として非常によく使われます。\u003c/li>\u003cli>相手や状況を、最大限に軽蔑しているセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>スコットランド方言の副詞が名詞を修飾しています。","audioUrl":"/audio/ash_vl22.mp3"},{"id":"ash_vl23","quote":"Oh! Rats.","translation":"おぉ！ネズミども。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>自分のロボットネズミを召喚した時の掛け声。\u003c/li>\u003cli>または、「しまった！」という意味の間投詞 \"Rats!\" と、文字通りの「ネズミ」をかけたダブルミーニングの可能性もあります。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>感嘆詞と名詞の組み合わせです。","audioUrl":"/audio/ash_vl23.mp3"},{"id":"ash_vl24","quote":"Make daddy proud.","translation":"ダディを誇らしい気持ちにさせてくれ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>自分のロボットネズミたちを「子供」とみなし、彼らに「お父さん（daddy）を誇らしい気持ちにさせてくれ」と、活躍を期待して送り出しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>使役動詞 \"Make\" を使った命令文です。","audioUrl":"/audio/ash_vl24.mp3"},{"id":"ash_vl25","quote":"One more win for the bin!","translation":"ゴミ箱のためにもう一勝！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"win\" と \"bin\" で韻を踏んだ、勝利への意気込みを表すスローガンです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>簡潔な名詞句で、スローガンとして機能しています。","audioUrl":"/audio/ash_vl25.mp3"},{"id":"ash_vl26","quote":"Away you go!","translation":"あっちへ行け！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>「向こうへ行け」と相手を追い払う際の、少し古風、あるいはスコットランド風の言い方です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Go away\" と同じ意味ですが、語順が倒置されています。","audioUrl":"/audio/ash_vl26.mp3"},{"id":"ash_vl27","quote":"Numpty!","translation":"このアホが！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Numpty\" は、スコットランドで非常によく使われる、「愚か者、間抜け、アホ」を意味する侮辱語です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>名詞単独の、侮辱的な呼びかけです。","audioUrl":"/audio/ash_vl27.mp3"},{"id":"ash_vl28","quote":"Ash groans","translation":"（アッシュがうめく）","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>「ト書き」です。ダメージを受けた時の苦痛や、不満を表すうめき声です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>動詞 \"groan\" の三人称単数現在形です。","audioUrl":"/audio/ash_vl28.mp3"},{"id":"ash_vl29","quote":"Meet ma pals!","translation":"ワシのダチに挨拶しな！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"pals\" は「仲間、友達」という意味のインフォーマルな言葉。\u003c/li>\u003cli>ロボットネズミたちを「仲間」として紹介し、彼らによる攻撃を予告しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>命令文です。\"ma\" は \"my\" のスコットランド方言です。","audioUrl":"/audio/ash_vl29.mp3"},{"id":"ash_vl30","quote":"Lavvy heid!","translation":"この便所頭が！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Lavvy\" は \"lavatory\"（トイレ、便所）のスコットランドでの短縮形。\u003c/li>\u003cli>\"heid\" は「頭」。相手を「便所頭」と罵る、非常に汚い侮辱の言葉です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>スコットランドのスラングを組み合わせた、強烈な侮辱表現です。","audioUrl":"/audio/ash_vl30.mp3"},{"id":"ash_vl31","quote":"Ash screams","translation":"（アッシュが叫ぶ）","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>「ト書き」です。大きなダメージを受けた時などの、苦痛に満ちた叫び声を表します。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>動詞 \"scream\" の三人称単数現在形です。","audioUrl":"/audio/ash_vl31.mp3"},{"id":"ash_vl32","quote":"Look at the weans go!","translation":"見ろ、あの子らがやっとるぞ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"weans\" は、スコットランドで「子供たち」を意味する言葉です。\u003c/li>\u003cli>ロボットネズミたちが活躍している様子を見て、満足げに言っています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>知覚動詞 \"Look at\" を使った第5文型（SVOC）で、「OがCしているのを見る」という意味です。","audioUrl":"/audio/ash_vl32.mp3"},{"id":"ash_vl33","quote":"My head is ringin.","translation":"頭がガンガンするわ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>頭を強く打った時や、大きな音を聞いたりして、頭の中でキーンという音（ringing）が鳴り響いている状態を表します。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"ringing\" の \"g\" を省略した、口語的な発音です。","audioUrl":"/audio/ash_vl33.mp3"},{"id":"ash_vl34","quote":"Off yee go.","translation":"さっさと行けや。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Away you go!\" と同じく、「あっちへ行け」と相手を追い払うセリフです。\u003c/li>\u003cli>\"yee\" は、一部のスコットランドやアイルランドの方言で \"you\" の代わりに使われることがあります。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>倒置された命令文で、方言が使われています。","audioUrl":"/audio/ash_vl34.mp3"},{"id":"ash_vl35","quote":"Pure riddy!","translation":"マジで恥ずかしいわ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Pure\" は「全くの」という強調の副詞。\u003c/li>\u003cli>\"riddy\" は、スコットランドのスラングで「（赤面するほど）恥ずかしい状況」を意味します。\u003c/li>\u003cli>自分がミスをして、非常に恥ずかしい思いをしていることを表します。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>スコットランドのスラングを組み合わせた感嘆文です。","audioUrl":"/audio/ash_vl35.mp3"},{"id":"ash_vl36","quote":"Oh yep!","translation":"おお、いかにも！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Yep\" は \"Yes\" の非常にカジュアルな言い方。強い同意や、何かがうまくいった時の満足感を表します。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>感嘆詞と肯定の返事の組み合わせです。","audioUrl":"/audio/ash_vl36.mp3"}]}</script>
     <script>
       // このページのキャラを、本体と同じUIで開き直す。
       // 失敗しても焼き込み済みの本文がそのまま残るので、ページが壊れることはない。

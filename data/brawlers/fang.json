@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "assassin",
   "quote": "Fang-tastic!",
-  "iconUrl": "https://i.imgur.com/er0FeQd.png",
+  "iconUrl": "/icons/fang.webp",
   "voicelines": [
     {
       "id": "fang_vl1",

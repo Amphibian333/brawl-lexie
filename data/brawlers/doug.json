@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "support",
   "quote": "Hot dog! We have a wiener!",
-  "iconUrl": "https://i.imgur.com/Eqmjd6J.png",
+  "iconUrl": "/icons/doug.webp",
   "voicelines": [
     {
       "id": "doug_vl1",

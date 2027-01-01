@@ -4,7 +4,7 @@
   "rarity": "legend-rare",
   "role": "damage-dealer",
   "quote": "Feel the heat!",
-  "iconUrl": "https://i.imgur.com/66sCZ0H.png",
+  "iconUrl": "/icons/amber.webp",
   "voicelines": [
     {
       "id": "amber_vl1",

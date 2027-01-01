@@ -25,7 +25,7 @@
         --quote-jp-color: #b0b0b0;
         /* 背景画像設定 */
         --hero-bg: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)),
-          url("https://amphibian333.github.io/webサイト用壁紙.png") no-repeat
+          url("/hero-official.webp") no-repeat
             center center/cover;
         --hero-search-bg: rgba(31, 31, 31, 0.8);
         --btn-in-box-hover-bg: rgba(255, 255, 255, 0.05);
@@ -44,7 +44,7 @@
             rgba(255, 255, 255, 0.4),
             rgba(255, 255, 255, 0.4)
           ),
-          url("https://amphibian333.github.io/webサイト用壁紙.png") no-repeat
+          url("/hero-official.webp") no-repeat
             center center/cover;
         --hero-search-bg: rgba(255, 255, 255, 0.9);
 

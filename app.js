@@ -486,7 +486,7 @@
             const isIn = inDecks.includes(deck.id);
             const item = document.createElement('div');
             item.className = 'deck-picker-item';
-            item.innerHTML = `<span class="deck-picker-item-name">${escapeHtml(deck.name)}</span><span class="deck-picker-item-check">${isIn ? '✓' : ''}</span>`;
+            item.innerHTML = `<span class="deck-picker-item-name">${escapeHtml(deck.name)}</span><span class="deck-picker-item-check">${isIn ? icon('check') : ''}</span>`;
             item.addEventListener('click', () => {
               if (isIn) removeFromDeck(deck.id, voicelineId);
               else addToDeck(deck.id, voicelineId);
@@ -538,8 +538,8 @@
               <div class="deck-card-name">${escapeHtml(deck.name)}</div>
               <div class="deck-card-meta">${deck.voicelineIds.length}件のセリフ</div>
               <div class="deck-card-actions">
-                <button class="deck-card-btn rename-deck-btn" data-id="${deck.id}">✏️ 名前変更</button>
-                <button class="deck-card-btn danger delete-deck-btn" data-id="${deck.id}">🗑 削除</button>
+                <button class="deck-card-btn rename-deck-btn" data-id="${deck.id}">${iconLabel('edit', '名前変更')}</button>
+                <button class="deck-card-btn danger delete-deck-btn" data-id="${deck.id}">${iconLabel('trash', '削除')}</button>
               </div>
             `;
             card.addEventListener('click', (e) => {
@@ -579,7 +579,7 @@
             <button id="back-to-decks-btn" class="btn btn-secondary">← 一覧に戻る</button>
           </div>
           <div style="text-align: center; padding: 40px; color: var(--accent-primary); font-weight: bold;">
-            ⏳ データを読み込み中...
+            データを読み込み中...
           </div>
         `;
         document.getElementById('back-to-decks-btn').onclick = () => {
@@ -606,32 +606,32 @@
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
             <button id="back-to-decks-btn" class="btn btn-secondary">← 一覧に戻る</button>
             <div style="display:flex; gap:8px;">
-              <button class="deck-card-btn" id="deck-rename-btn">✏️ 名前変更</button>
-              <button class="deck-card-btn danger" id="deck-delete-btn">🗑 削除</button>
+              <button class="deck-card-btn" id="deck-rename-btn">${iconLabel('edit', '名前変更')}</button>
+              <button class="deck-card-btn danger" id="deck-delete-btn">${iconLabel('trash', '削除')}</button>
             </div>
           </div>
           <h2 style="font-size:1.4em; color:var(--accent-primary); margin-bottom:16px;">${escapeHtml(deck.name)}</h2>
           ${validTracks.length > 0 ? `
           <div class="detail-actions-box" id="deck-player-controls" style="margin-bottom:20px;">
-            <button id="deck-play-all-btn">▶ 全音声再生</button>
-            <button id="deck-shuffle-btn">🔀 OFF</button>
-            <button class="speed-btn${isJpHidden ? ' active' : ''}" id="deck-toggle-jp-btn">🙈 暗記</button>
+            <button id="deck-play-all-btn" class="play-all-btn"></button>
+            <button id="deck-shuffle-btn" class="shuffle-btn"></button>
+            <button class="speed-btn jp-toggle${isJpHidden ? ' active' : ''}" id="deck-toggle-jp-btn">${jpToggleHtml()}</button>
             <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px; padding:4px 0;">${renderSpeedButtons()}</div>
             <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px; padding:4px 0;">${renderFontSizeButtons()}</div>
           </div>` : ''}
           <div id="deck-voiceline-container" class="font-size-target${isJpHidden ? ' jp-hidden' : ''}">
             ${tracks.map(track => `
               <div class="voiceline-item" id="dvl-${track.id}">
-                <div style="font-size:0.78em; color:var(--text-tertiary); margin-bottom:4px;">${escapeHtml(track.brawlerName)}</div>
                 <div class="voiceline-main">
+                  ${playBtnHtml(track.audioUrl)}
                   <div class="voiceline-quotes">
+                    <p class="voiceline-who">${escapeHtml(track.brawlerName)}</p>
                     <p class="quote-en">"${track.quote}"</p>
                     <p class="quote-jp">${track.translation}</p>
                   </div>
                   <div class="voiceline-actions">
-                    <button class="voiceline-play-btn" data-audio-src="${track.audioUrl || ''}" ${!track.audioUrl ? 'disabled' : ''}>再生 ▶</button>
                     ${track.audioUrl ? renderRecToggleButton(track.audioUrl) : ''}
-                    <button class="deck-remove-btn" data-id="${track.id}" data-deck="${deck.id}" style="border:1px solid var(--border-color); background:none; color:var(--text-tertiary); padding:5px 9px; border-radius:6px; cursor:pointer; font-size:0.85em;" title="単語帳から削除">✕</button>
+                    <button class="deck-remove-btn" data-id="${track.id}" data-deck="${deck.id}" title="単語帳から外す">${iconLabel('trash', '外す')}</button>
                   </div>
                 </div>
               </div>
@@ -639,9 +639,9 @@
           </div>
           ${tracks.length === 0 ? `
           <div style="text-align:center; padding:60px 20px;">
-            <p style="font-size:1.8em; margin-bottom:12px;">📭</p>
+            <p class="empty-ic">${icon('deck')}</p>
             <p style="color:var(--text-secondary);">セリフが登録されていません</p>
-            <p style="color:var(--text-tertiary); font-size:0.9em; margin-top:8px;">キャラ詳細の「＋」から追加しよう！</p>
+            <p style="color:var(--text-tertiary); font-size:0.9em; margin-top:8px;">キャラページの「単語帳」ボタンから追加しよう！</p>
           </div>` : ''}
         `;
 
@@ -670,12 +670,10 @@
             }
           };
           const shufBtn = document.getElementById('deck-shuffle-btn');
-          shufBtn.innerText = isShuffle ? '🔀 ON' : '🔀 OFF';
-          shufBtn.style.color = isShuffle ? 'var(--accent-secondary)' : 'var(--accent-primary)';
+          updatePlayerUI();
           shufBtn.onclick = () => {
             isShuffle = !isShuffle;
-            shufBtn.innerText = isShuffle ? '🔀 ON' : '🔀 OFF';
-            shufBtn.style.color = isShuffle ? 'var(--accent-secondary)' : 'var(--accent-primary)';
+            updatePlayerUI();
             if (isSequentialPlaying) playlist = isShuffle ? shuffleArray([...validTracks]) : [...validTracks];
           };
           bindSpeedButtons();
@@ -692,6 +690,7 @@
             localStorage.setItem('lexie_jp_hidden', isJpHidden);
             vlContainer.classList.toggle('jp-hidden', isJpHidden);
             toggleJpBtn.classList.toggle('active', isJpHidden);
+            toggleJpBtn.innerHTML = jpToggleHtml();
             if (!isJpHidden) vlContainer.querySelectorAll('.quote-jp.revealed').forEach(el => el.classList.remove('revealed'));
           };
           vlContainer.querySelectorAll('.quote-jp').forEach(el => {
@@ -701,15 +700,7 @@
 
         // 個別再生
         document.querySelectorAll('#deck-voiceline-container .voiceline-play-btn').forEach(btn => {
-          btn.onclick = () => {
-            const url = btn.dataset.audioSrc;
-            if (!url) return;
-            isSequentialPlaying = false;
-            if (currentAudio) currentAudio.pause();
-            currentAudio = new Audio(url);
-            currentAudio.playbackRate = playbackRate;
-            currentAudio.play();
-          };
+          btn.onclick = () => playSingle(btn, btn.dataset.audioSrc);
         });
 
         // 🎤 録音して聞き比べ
@@ -743,7 +734,7 @@
               <h3 style="color: var(--accent-secondary);">セリフ</h3>
             </div>
             <div style="text-align: center; padding: 40px; color: var(--accent-primary); font-weight: bold;">
-              ⏳ データを読み込み中...
+              データを読み込み中...
             </div>
           `;
         }
@@ -802,14 +793,14 @@
     <div class="voicelines-section-header">
       <h3 style="color: var(--accent-secondary);">セリフ</h3>
       <div class="voiceline-display-controls">
-        <button class="speed-btn${isJpHidden ? ' active' : ''}" id="fav-toggle-jp-btn">🙈 暗記</button>
+        <button class="speed-btn jp-toggle${isJpHidden ? ' active' : ''}" id="fav-toggle-jp-btn">${jpToggleHtml()}</button>
         ${renderFontSizeButtons()}
       </div>
     </div>
 
     <div class="detail-actions-box" id="fav-player-controls" style="margin-bottom: 20px; display: none;">
-        <button id="fav-play-all-btn">▶ 全音声再生</button>
-        <button id="fav-shuffle-btn">🔀 OFF</button>
+        <button id="fav-play-all-btn" class="play-all-btn"></button>
+        <button id="fav-shuffle-btn" class="shuffle-btn"></button>
         <div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px; padding:4px 0;">${renderSpeedButtons()}</div>
     </div>
 
@@ -866,17 +857,11 @@
 
           // シャッフルボタン
           const shufBtn = document.getElementById("fav-shuffle-btn");
-          shufBtn.innerText = isShuffle ? "🔀 ON" : "🔀 OFF";
-          shufBtn.style.color = isShuffle
-            ? "var(--accent-secondary)"
-            : "var(--accent-primary)";
+          updatePlayerUI();
 
           shufBtn.onclick = () => {
             isShuffle = !isShuffle;
-            shufBtn.innerText = isShuffle ? "🔀 ON" : "🔀 OFF";
-            shufBtn.style.color = isShuffle
-              ? "var(--accent-secondary)"
-              : "var(--accent-primary)";
+            updatePlayerUI();
             // 再生中なら混ぜ直す
             if (isSequentialPlaying) {
               playlist = isShuffle
@@ -892,6 +877,7 @@
               isJpHidden = !isJpHidden;
               localStorage.setItem('lexie_jp_hidden', isJpHidden);
               favToggleJpBtn.classList.toggle('active', isJpHidden);
+              favToggleJpBtn.innerHTML = jpToggleHtml();
               vList.classList.toggle('jp-hidden', isJpHidden);
               if (!isJpHidden) {
                 vList.querySelectorAll('.quote-jp.revealed').forEach(el => el.classList.remove('revealed'));
@@ -911,36 +897,36 @@
         tempPlaylist.forEach((track, index) => {
           const item = document.createElement("div");
           item.className = "voiceline-item";
-          item.style.position = "relative";
           item.id = `vl-item-${track.id}`;
 
           item.innerHTML = `
-        <div style="font-size:0.8em; color:var(--text-tertiary); margin-bottom:5px;">${track.brawlerName}</div>
-        <button class="fav-btn active" style="position:absolute!important; top:10px!important; right:10px!important; width:40px!important; height:40px!important; min-width:40px!important; min-height:40px!important; flex-shrink:0!important; border-radius:50%; background:rgba(0,0,0,0.6)!important; border:2px solid #ff4d4d!important; color:#ff4d4d!important; font-size:20px!important; display:flex; justify-content:center; align-items:center; z-index:100; cursor:pointer; padding:0;">♥</button>
-        <div class="voiceline-main" style="padding-right: 50px!important;">
+        <div class="voiceline-main">
+          ${playBtnHtml(track.audioUrl)}
           <div class="voiceline-quotes">
-            <p class="quote-en" style="font-weight:bold; color:var(--accent-primary);">"${track.quote}"</p>
+            <p class="voiceline-who">${track.brawlerName}</p>
+            <p class="quote-en">"${track.quote}"</p>
             <p class="quote-jp">${track.translation}</p>
           </div>
-          <button class="voiceline-play-btn" style="margin-top:10px; border:2px solid var(--accent-secondary); color:var(--accent-secondary); background:none; padding:5px 15px; border-radius:20px; font-weight:bold; cursor:pointer;">再生 ▶</button>
+          <div class="voiceline-actions">
+            <button class="voiceline-fav-btn active" title="お気に入りから外す">${iconLabel('heart', 'お気に入り')}</button>
+          </div>
         </div>
       `;
 
           // 個別再生ボタン：ここを押しても「連続再生モード」に入る
-          item.querySelector(".voiceline-play-btn").onclick = () => {
+          const playBtn = item.querySelector(".voiceline-play-btn");
+          playBtn.onclick = () => {
+            if (playingBtn === playBtn) {
+              stopAllPlayback();
+              return;
+            }
             playlist = [...tempPlaylist];
             isShuffle = false;
-            // シャッフルボタンの見た目をリセット
-            const shufBtn = document.getElementById("fav-shuffle-btn");
-            if (shufBtn) {
-              shufBtn.innerText = "🔀 OFF";
-              shufBtn.style.color = "var(--accent-primary)";
-            }
             playTrackByIndex(index);
           };
 
           // ハート解除ボタン
-          item.querySelector(".fav-btn").onclick = (e) => {
+          item.querySelector(".voiceline-fav-btn").onclick = (e) => {
             e.stopPropagation();
             toggleVoicelineFavorite(track.id);
             renderFavoritesPage(); // 画面を更新して消す
@@ -1010,7 +996,7 @@
         const nameClass = nameLen >= 6 && nameLen < 8 ? " is-long" : "";
 
         card.innerHTML = `
-          <button class="fav-btn ${isFav ? "active" : ""}" aria-label="お気に入り">♥</button>
+          <button class="fav-btn ${isFav ? "active" : ""}" aria-label="お気に入り">${icon('heart')}</button>
           <img src="${img}" alt="" width="60" height="60" loading="lazy">
           <span class="brawler-card-name${nameClass}">${nameHtml}</span>
         `;
@@ -1054,7 +1040,7 @@
         const favVoicelines = getVoicelineFavorites();
 
         const videoHtml = b.tiktokEmbed
-          ? `<div class="tiktok-special-view" style="margin-top: 30px; text-align: center;"><h3 style="color: var(--accent-primary); margin-bottom: 15px; border-bottom: 2px solid var(--accent-primary); display: inline-block; padding-bottom: 5px;">🎬 スペシャル動画解説</h3><div style="display: flex; justify-content: center; background: #000; border-radius: 15px; padding: 10px;">${b.tiktokEmbed}</div></div>`
+          ? `<div class="tiktok-special-view" style="margin-top: 30px; text-align: center;"><h3 style="color: var(--accent-primary); margin-bottom: 15px; border-bottom: 2px solid var(--accent-primary); display: inline-block; padding-bottom: 5px;">スペシャル動画解説</h3><div style="display: flex; justify-content: center; background: #000; border-radius: 15px; padding: 10px;">${b.tiktokEmbed}</div></div>`
           : "";
 
         brawlerDetailContent.innerHTML = `
@@ -1069,7 +1055,7 @@
                 b.quote
               }"</p>${
                 quoteAudio
-                  ? `<button class="voiceline-play-btn quote-play-btn" data-audio-src="${quoteAudio}" title="このセリフを聞く">▶ 聞く</button>`
+                  ? `<button class="voiceline-play-btn quote-play-btn" data-audio-src="${quoteAudio}" title="このセリフを聞く">${playLabel(false)}</button>`
                   : ""
               }</div>
             </div>
@@ -1077,7 +1063,7 @@
               <div class="detail-actions-box">
                 ${
                   lines.length > 0
-                    ? `<button id="play-all-master-btn">▶ 全音声再生</button><div style="display: flex; gap: 5px;"><button id="prev-track-btn" style="flex:1">⏮ 前へ</button><button id="next-track-btn" style="flex:1">⏭ 次へ</button></div><button id="shuffle-toggle-btn">🔀 OFF</button><div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px; padding:4px 0;">${renderSpeedButtons()}</div>`
+                    ? `<button id="play-all-master-btn" class="play-all-btn"></button><div style="display: flex; gap: 5px;"><button id="prev-track-btn" style="flex:1">${iconLabel('prev', '前へ')}</button><button id="next-track-btn" style="flex:1">${iconLabel('next', '次へ')}</button></div><button id="shuffle-toggle-btn" class="shuffle-btn"></button><div style="display:flex; align-items:center; flex-wrap:wrap; gap:4px; padding:4px 0;">${renderSpeedButtons()}</div>`
                     : `<p style="color: var(--accent-primary);">音声準備中...</p>`
                 }
               </div>
@@ -1091,32 +1077,25 @@
             <div class="voicelines-section-header">
               <h3>セリフ一覧 (${valid.length}件)</h3>
               <div class="voiceline-display-controls">
-                <button class="speed-btn${isJpHidden ? ' active' : ''}" id="toggle-jp-btn">🙈 暗記</button>
+                <button class="speed-btn jp-toggle${isJpHidden ? ' active' : ''}" id="toggle-jp-btn">${jpToggleHtml()}</button>
                 ${renderFontSizeButtons()}
               </div>
             </div>
-            <p id="audio-pending-notice" class="audio-pending-notice" style="display:none;">🔇 このキャラクターの音声は公式にまだ公開されていません。セリフと和訳・解説はご覧いただけます。</p>
+            <p id="audio-pending-notice" class="audio-pending-notice" style="display:none;">このキャラクターの音声は公式にまだ公開されていません。セリフと和訳・解説はご覧いただけます。</p>
             <div id="voiceline-list-container" class="font-size-target">
               ${lines
                 .map((l) => {
                   const isVlFav = favVoicelines.includes(l.id);
                   return `<div class="voiceline-item" id="vl-item-${l.id}">
-                  <button class="fav-btn voiceline-fav-btn ${
-                    isVlFav ? "active" : ""
-                  }" data-id="${l.id}">♥</button>
                   <div class="voiceline-main">
-                    <div class="voiceline-quotes"><p class="quote-en">"${
-                      l.quote
-                    }"</p><p class="quote-jp">${l.translation}</p></div>
-                    <div class="voiceline-actions"><button class="voiceline-play-btn" data-audio-src="${
-                      l.audioUrl || ""
-                    }" ${
-                    !l.audioUrl ? "disabled" : ""
-                  }>再生 ▶</button>${
-                    l.audioUrl ? renderRecToggleButton(l.audioUrl) : ""
-                  }<button class="voiceline-toggle" data-target="${
-                    l.id
-                  }">解説 ▼</button><button class="add-to-deck-btn${getVoicelineDecks(l.id).length > 0 ? ' in-deck' : ''}" data-id="${l.id}" title="単語帳に追加">＋</button></div>
+                    ${playBtnHtml(l.audioUrl)}
+                    <div class="voiceline-quotes"><p class="quote-en">"${l.quote}"</p><p class="quote-jp">${l.translation}</p></div>
+                    <div class="voiceline-actions">
+                      <button class="voiceline-toggle" data-target="${l.id}" aria-expanded="false">${iconLabel('note', '解説')}</button>
+                      <button class="add-to-deck-btn${getVoicelineDecks(l.id).length > 0 ? ' in-deck' : ''}" data-id="${l.id}" title="単語帳に追加">${iconLabel('deck', '単語帳')}</button>
+                      <button class="voiceline-fav-btn${isVlFav ? ' active' : ''}" data-id="${l.id}" aria-pressed="${isVlFav}">${iconLabel('heart', 'お気に入り')}</button>
+                      ${l.audioUrl ? renderRecToggleButton(l.audioUrl) : ''}
+                    </div>
                   </div>
                   <div class="voiceline-explanation" id="${l.id}">${
                     l.explanation
@@ -1176,6 +1155,8 @@
             updatePlayerUI();
           };
 
+        updatePlayerUI(); // 「全部聞く」「シャッフル」の文字を入れる
+
         document.querySelectorAll(".voiceline-toggle").forEach(
           (btn) =>
             (btn.onclick = () => {
@@ -1183,7 +1164,8 @@
               const isH =
                 exp.style.display === "none" || exp.style.display === "";
               exp.style.display = isH ? "block" : "none";
-              btn.innerText = isH ? "解説 ▲" : "解説 ▼";
+              btn.classList.toggle("active", isH);
+              btn.setAttribute("aria-expanded", String(isH));
             })
         );
 
@@ -1193,25 +1175,16 @@
               e.stopPropagation();
               const id = btn.dataset.id;
               toggleVoicelineFavorite(id);
-              btn.classList.toggle("active");
+              btn.setAttribute("aria-pressed", String(btn.classList.toggle("active")));
             })
         );
 
         document.querySelectorAll(".voiceline-play-btn").forEach((btn) => {
-          btn.onclick = (e) => {
-            const url = e.target.dataset.audioSrc;
-            if (!url) return;
-            if (audioStatus.get(url) === "missing") {
-              applyAudioPending(e.target);
-              return;
-            }
-            isSequentialPlaying = false;
-            if (currentAudio) currentAudio.pause();
-            currentAudio = new Audio(url);
-            currentAudio.playbackRate = playbackRate;
+          btn.onclick = () => {
+            const url = btn.dataset.audioSrc;
+            if (audioStatus.get(url) === "missing") applyAudioPending(btn);
             // 読み込みに失敗したら（ファイルが無い等）その場で「音声準備中」に切り替える
-            currentAudio.onerror = () => markAudioMissing(url);
-            currentAudio.play().catch(() => markAudioMissing(url));
+            else playSingle(btn, url, () => markAudioMissing(url));
           };
         });
 
@@ -1235,6 +1208,7 @@
             localStorage.setItem('lexie_jp_hidden', isJpHidden);
             vlContainer.classList.toggle('jp-hidden', isJpHidden);
             toggleJpBtn.classList.toggle('active', isJpHidden);
+            toggleJpBtn.innerHTML = jpToggleHtml();
             if (!isJpHidden) {
               vlContainer.querySelectorAll('.quote-jp.revealed').forEach(el => el.classList.remove('revealed'));
             }
@@ -1298,7 +1272,7 @@
 
       // セリフ行に置く「🎤 録音」ボタンのHTML
       function renderRecToggleButton(audioUrl) {
-        return `<button class="rec-toggle-btn" data-audio-src="${audioUrl}" title="自分の声を録音して聞き比べる" aria-label="録音して聞き比べる">🎤<span class="rec-toggle-label"> 録音</span></button>`;
+        return `<button class="rec-toggle-btn" data-audio-src="${audioUrl}" title="自分の声を録音して聞き比べる" aria-label="録音して聞き比べる">${iconLabel('mic', '録音')}</button>`;
       }
 
       // コンテナ内の「🎤 録音」ボタンを配線
@@ -1323,12 +1297,12 @@
         if (canRecord()) {
           panel.innerHTML = `
             <div class="rec-controls">
-              <button type="button" class="rec-btn rec-record-btn">● 録音</button>
-              <button type="button" class="rec-btn rec-char-btn">▶ お手本</button>
-              <button type="button" class="rec-btn rec-own-btn" disabled>▶ 自分</button>
-              <button type="button" class="rec-btn rec-compare-btn" disabled>⇄ 続けて聞く</button>
+              <button type="button" class="rec-btn rec-record-btn">${iconLabel('rec', '録音する')}</button>
+              <button type="button" class="rec-btn rec-char-btn">${iconLabel('play', 'お手本')}</button>
+              <button type="button" class="rec-btn rec-own-btn" disabled>${iconLabel('play', '自分の声')}</button>
+              <button type="button" class="rec-btn rec-compare-btn" disabled>${iconLabel('swap', '続けて聞く')}</button>
             </div>
-            <p class="rec-status" aria-live="polite">お手本を聞いてから「● 録音」を押して、まねして言ってみよう（最長${REC_MAX_SEC}秒）</p>`;
+            <p class="rec-status" aria-live="polite">お手本を聞いてから「録音する」を押して、まねして言ってみよう（最長${REC_MAX_SEC}秒）</p>`;
         } else {
           panel.innerHTML = `<p class="rec-status rec-status-error">このブラウザでは録音が使えません。TikTokなどのアプリ内ブラウザで開いている場合は、Safari や Chrome で開き直してください。</p>`;
         }
@@ -1454,7 +1428,7 @@
         // 見た目を「録音中」にする
         recState.startedAt = Date.now();
         const recBtn = panel.querySelector(".rec-record-btn");
-        recBtn.textContent = "■ 停止";
+        recBtn.innerHTML = iconLabel('stop', '録音を止める');
         recBtn.classList.add("recording");
         panel.querySelector(".rec-char-btn").disabled = true;
         panel.querySelector(".rec-own-btn").disabled = true;
@@ -1469,7 +1443,7 @@
           stopRecording();
           return;
         }
-        setRecStatus(`録音中… ${Math.floor(sec)}秒 / ${REC_MAX_SEC}秒（言い終わったら「■ 停止」）`);
+        setRecStatus(`録音中… ${Math.floor(sec)}秒 / ${REC_MAX_SEC}秒（言い終わったら「録音を止める」）`);
       }
 
       function stopRecTimer() {
@@ -1489,7 +1463,7 @@
         const panel = recState.panel;
         if (!panel || recState.mediaRecorder !== mr) return;
         const recBtn = panel.querySelector(".rec-record-btn");
-        recBtn.textContent = "● 録り直す";
+        recBtn.innerHTML = iconLabel('rec', '録り直す');
         recBtn.classList.remove("recording");
         panel.querySelector(".rec-char-btn").disabled = false;
 
@@ -1497,8 +1471,8 @@
         const blob = new Blob(recState.chunks, { type });
         recState.chunks = [];
         if (blob.size === 0) {
-          setRecStatus("うまく録音できませんでした。もう一度「● 録音」を押してください。", true);
-          recBtn.textContent = "● 録音";
+          setRecStatus("うまく録音できませんでした。もう一度「録音する」を押してください。", true);
+          recBtn.innerHTML = iconLabel('rec', '録音する');
           // 前の録音があれば、それはそのまま聞けるようにしておく
           panel.querySelector(".rec-own-btn").disabled = !recState.ownUrl;
           panel.querySelector(".rec-compare-btn").disabled = !recState.ownUrl;
@@ -1509,7 +1483,7 @@
         recState.ownAudio = null;
         panel.querySelector(".rec-own-btn").disabled = false;
         panel.querySelector(".rec-compare-btn").disabled = false;
-        setRecStatus("録音できました。「⇄ 続けて聞く」でお手本 → 自分の順に流れます。録音はこの端末の中だけで、どこにも送られません。");
+        setRecStatus("録音できました。「続けて聞く」でお手本 → 自分の順に流れます。録音はこの端末の中だけで、どこにも送られません。");
       }
 
       // お手本（キャラの音声）を流す。再生速度の設定はそのまま使う
@@ -1518,6 +1492,7 @@
         if (!url) return;
         if (recState.ownAudio) recState.ownAudio.pause();
         isSequentialPlaying = false;
+        setPlayingBtn(null);
         if (currentAudio) currentAudio.pause();
         currentAudio = new Audio(url);
         currentAudio.playbackRate = playbackRate;
@@ -1530,7 +1505,7 @@
       // 自分の録音を流す（速度はいつも1倍）
       function playRecOwn() {
         if (!recState.ownUrl) return;
-        if (currentAudio) currentAudio.pause();
+        stopAllPlayback();
         if (!recState.ownAudio) recState.ownAudio = new Audio(recState.ownUrl);
         const a = recState.ownAudio;
         a.pause();
@@ -1559,14 +1534,14 @@
         playbackRate = rate;
         localStorage.setItem('lexie_playback_rate', rate);
         if (currentAudio) currentAudio.playbackRate = rate;
-        document.querySelectorAll('.speed-btn').forEach(btn =>
+        document.querySelectorAll('.speed-btn[data-rate]').forEach(btn =>
           btn.classList.toggle('active', parseFloat(btn.dataset.rate) === rate)
         );
       }
 
       // スピードボタンのイベントを配線（コンテナ内の.speed-btnに一括設定）
       function bindSpeedButtons() {
-        document.querySelectorAll('.speed-btn').forEach(btn => {
+        document.querySelectorAll('.speed-btn[data-rate]').forEach(btn => {
           btn.onclick = () => setPlaybackRate(parseFloat(btn.dataset.rate));
         });
       }
@@ -1598,6 +1573,82 @@
         document.querySelectorAll('.font-size-btn').forEach(btn => {
           btn.onclick = () => setFontSize(btn.dataset.size);
         });
+      }
+
+      // ---- ボタンのアイコンと、再生中の見た目 ----
+      // アイコンは ui-icons.svg（自作）。意味が伝わるよう、必ず文字とセットで使う
+      function icon(name) {
+        return `<svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#${name}"></use></svg>`;
+      }
+      function iconLabel(name, label) {
+        return `${icon(name)}<span class="ic-label">${label}</span>`;
+      }
+      function playLabel(isPlaying) {
+        return isPlaying ? iconLabel("stop", "止める") : iconLabel("play", "聞く");
+      }
+      function playBtnHtml(audioUrl) {
+        return `<button class="voiceline-play-btn" data-audio-src="${audioUrl || ""}" ${audioUrl ? "" : "disabled"}>${playLabel(false)}</button>`;
+      }
+      // 暗記モード：押すと何が起きるかをボタンに書く
+      function jpToggleHtml() {
+        return isJpHidden ? iconLabel("eye", "訳を見せる") : iconLabel("eye-off", "訳をかくす");
+      }
+
+      // いま鳴っているセリフの「聞く」ボタンを「止める」にする（null で元に戻す）
+      let playingBtn = null;
+      function setPlayingBtn(btn) {
+        if (playingBtn && playingBtn !== btn) {
+          playingBtn.classList.remove("is-playing");
+          playingBtn.style.removeProperty("--progress");
+          if (!playingBtn.classList.contains("audio-pending")) playingBtn.innerHTML = playLabel(false);
+        }
+        playingBtn = btn || null;
+        if (playingBtn) {
+          playingBtn.classList.add("is-playing");
+          playingBtn.innerHTML = playLabel(true);
+        }
+      }
+      // どこまで進んだかをボタンの線の長さで見せる
+      function showProgress(audio) {
+        audio.addEventListener("timeupdate", () => {
+          if (playingBtn && audio === currentAudio && audio.duration) {
+            playingBtn.style.setProperty("--progress", audio.currentTime / audio.duration);
+          }
+        });
+      }
+      // 1つのセリフだけを聞く。鳴っている間にもう一度押すと止まる
+      function playSingle(btn, url, onMissing) {
+        if (!url) return;
+        if (playingBtn === btn) {
+          stopAllPlayback();
+          return;
+        }
+        isSequentialPlaying = false;
+        if (currentAudio) currentAudio.pause();
+        // まとめて再生の途中だったら、その表示は片付ける
+        document.querySelectorAll(".voiceline-item.playing").forEach((el) => el.classList.remove("playing"));
+        document.getElementById("sticky-audio-player").classList.remove("visible");
+        const audio = new Audio(url);
+        currentAudio = audio;
+        audio.playbackRate = playbackRate;
+        showProgress(audio);
+        const finish = () => {
+          if (currentAudio === audio) setPlayingBtn(null);
+        };
+        audio.onended = finish;
+        audio.onerror = () => {
+          finish();
+          if (onMissing) onMissing();
+        };
+        setPlayingBtn(btn);
+        updatePlayerUI();
+        audio.play().catch(finish); // 読み込みの失敗は onerror が拾う
+      }
+      // 連続再生中のセリフの行（同じセリフが別ページにもあるので、見えている方を選ぶ）
+      function findTrackRow(id) {
+        return [...document.querySelectorAll(".voiceline-item")].find(
+          (el) => (el.id === `vl-item-${id}` || el.id === `dvl-${id}`) && el.offsetParent
+        );
       }
 
       function shuffleArray(array) {
@@ -1633,8 +1684,10 @@
         document
           .querySelectorAll(".voiceline-item")
           .forEach((el) => el.classList.remove("playing"));
-        const currentEl = document.getElementById(`vl-item-${track.id}`);
+        const currentEl = findTrackRow(track.id);
         if (currentEl) currentEl.classList.add("playing");
+        setPlayingBtn(currentEl && currentEl.querySelector(".voiceline-play-btn"));
+        showProgress(currentAudio);
         document.getElementById("sticky-now-playing-text").innerText =
           track.quote;
         document.getElementById("sticky-audio-player").classList.add("visible");
@@ -1653,24 +1706,23 @@
       function stopAllPlayback() {
         isSequentialPlaying = false;
         if (currentAudio) currentAudio.pause();
+        setPlayingBtn(null);
         updatePlayerUI();
       }
       function updatePlayerUI() {
-        const playBtn = document.getElementById("play-all-master-btn");
+        // キャラページ・お気に入り・単語帳の3か所に同じボタンがある
+        document.querySelectorAll(".play-all-btn").forEach((btn) => {
+          btn.innerHTML = isSequentialPlaying ? iconLabel("stop", "止める") : iconLabel("play", "全部聞く");
+          btn.classList.toggle("is-playing", isSequentialPlaying);
+        });
+        document.querySelectorAll(".shuffle-btn, #sticky-shuffle").forEach((btn) => {
+          const label = btn.id === "sticky-shuffle" ? "シャッフル" : isShuffle ? "シャッフル中" : "シャッフル";
+          btn.innerHTML = iconLabel("shuffle", label);
+          btn.classList.toggle("active", isShuffle);
+          btn.setAttribute("aria-pressed", String(isShuffle));
+        });
         const stickyPlayBtn = document.getElementById("sticky-play-pause");
-        const shuffleBtn = document.getElementById("shuffle-toggle-btn");
-        const icon = isSequentialPlaying ? "⏸" : "▶";
-        if (playBtn)
-          playBtn.innerText = isSequentialPlaying
-            ? "⏸ 一時停止"
-            : "▶ 全音声再生";
-        if (stickyPlayBtn) stickyPlayBtn.innerText = icon;
-        if (shuffleBtn) {
-          shuffleBtn.innerText = isShuffle ? "🔀 ON" : "🔀 OFF";
-          shuffleBtn.style.color = isShuffle
-            ? "var(--accent-secondary)"
-            : "var(--accent-primary)";
-        }
+        if (stickyPlayBtn) stickyPlayBtn.innerHTML = isSequentialPlaying ? iconLabel("pause", "一時停止") : iconLabel("play", "再生");
       }
 
       // ひらがな → カタカナ変換（検索の正規化用）
@@ -1770,7 +1822,7 @@
                 </div>
               </a>
               <div class="pickup-card-actions">
-                <button type="button" class="pickup-play-btn" disabled>▶ 聞く</button>
+                <button type="button" class="pickup-play-btn" disabled>${playLabel(false)}</button>
                 <a class="pickup-more-link" href="/brawler/${b.fileId}/">全${(b.voicelineIds || []).length}セリフ →</a>
               </div>
             </div>`;
@@ -1810,15 +1862,12 @@
             if (!line.audioUrl) return;
             btn.disabled = false;
             btn.onclick = () => {
-              isSequentialPlaying = false;
-              if (currentAudio) currentAudio.pause();
-              currentAudio = new Audio(line.audioUrl);
-              currentAudio.playbackRate = playbackRate;
-              currentAudio.onerror = () => {
+              const isStop = playingBtn === btn;
+              playSingle(btn, line.audioUrl, () => {
                 btn.disabled = true;
                 btn.textContent = "音声準備中";
-              };
-              currentAudio.play().catch(() => {});
+              });
+              if (isStop) return;
               if (typeof gtag === "function") {
                 gtag("event", "pickup_play", { brawler: b.name });
               }
@@ -1866,20 +1915,21 @@
 
         const themeToggleButton = document.createElement("button");
         themeToggleButton.id = "theme-toggle-btn";
+        themeToggleButton.setAttribute("aria-label", "明るい画面と暗い画面を切り替える");
         document.body.appendChild(themeToggleButton);
         const currentTheme = localStorage.getItem("theme");
         if (currentTheme !== "dark") {
           document.body.classList.add("light-theme");
-          themeToggleButton.innerHTML = "🌙";
+          themeToggleButton.innerHTML = iconLabel("moon", "暗く");
         } else {
-          themeToggleButton.innerHTML = "☀️";
+          themeToggleButton.innerHTML = iconLabel("sun", "明るく");
         }
         themeToggleButton.onclick = () => {
           document.body.classList.toggle("light-theme");
           let t = document.body.classList.contains("light-theme")
             ? "light"
             : "dark";
-          themeToggleButton.innerHTML = t === "light" ? "🌙" : "☀️";
+          themeToggleButton.innerHTML = t === "light" ? iconLabel("moon", "暗く") : iconLabel("sun", "明るく");
           document.documentElement.dataset.theme = t; // burohon.css の明暗
           localStorage.setItem("theme", t);
         };
@@ -1889,6 +1939,8 @@
           else if (currentAudio) {
             isSequentialPlaying = true;
             currentAudio.play();
+            const row = playlist[currentIndex] && findTrackRow(playlist[currentIndex].id);
+            setPlayingBtn(row && row.querySelector(".voiceline-play-btn"));
             updatePlayerUI();
           }
         };
@@ -1907,7 +1959,7 @@
         // ▼▼▼ ページトップへ戻る ＆ ヘッダーの変形（ここを修正） ▼▼▼
         const pageTopBtn = document.createElement("div");
         pageTopBtn.id = "page-top-btn";
-        pageTopBtn.innerHTML = "▲";
+        pageTopBtn.innerHTML = iconLabel("up", "上へ");
         document.body.appendChild(pageTopBtn);
 
         // スクロール時の動き（rAF スロットル＋状態変化ガードでjitter防止）
@@ -1971,11 +2023,11 @@
       // 🎯 Quiz feature (v3.0 Phase 1: Mode 2 only)
       // ============================================================
       const QUIZ_MODES = {
-        translation_jp: { name: '和訳クイズ', icon: '🇯🇵→🇬🇧' },
-        translation_en: { name: '英訳クイズ', icon: '🇬🇧→🇯🇵' },
-        listening: { name: 'リスニングクイズ', icon: '🎧' },
-        character: { name: 'キャラ当てクイズ', icon: '🎮' },
-        arrange: { name: '並び替えクイズ', icon: '🔤' },
+        translation_jp: { name: '和訳クイズ', icon: '英→日' },
+        translation_en: { name: '英訳クイズ', icon: '日→英' },
+        listening: { name: 'リスニングクイズ', icon: '聞く' },
+        character: { name: 'キャラ当てクイズ', icon: 'だれ？' },
+        arrange: { name: '並び替えクイズ', icon: '並べる' },
       };
 
       const quizState = {
@@ -2291,11 +2343,11 @@
           }).join('');
           const info = QUIZ_MODES[m] || { name: m, icon: '' };
           return '<div class="quiz-best-row">' +
-            '<div class="quiz-best-mode">' + info.icon + ' ' + info.name + '</div>' +
+            '<div class="quiz-best-mode">' + info.name + '</div>' +
             '<div class="quiz-best-cells">' + cells + '</div>' +
           '</div>';
         }).join('');
-        container.innerHTML = '<h3 class="quiz-section-subtitle">🏆 モード別ベスト記録</h3>' + rows;
+        container.innerHTML = '<h3 class="quiz-section-subtitle">モード別ベスト記録</h3>' + rows;
       }
       function renderQuizHomeStats() {
         const stats = getQuizStats();
@@ -2309,14 +2361,14 @@
         summary.innerHTML =
           '<div class="quiz-stat-item"><div class="quiz-stat-value">' + stats.totalQuizzes + '</div><div class="quiz-stat-label">受験回数</div></div>' +
           '<div class="quiz-stat-item"><div class="quiz-stat-value">' + accuracy + '%</div><div class="quiz-stat-label">累計正答率</div></div>' +
-          '<div class="quiz-stat-item"><div class="quiz-stat-value">🔥' + stats.dailyStreak + '</div><div class="quiz-stat-label">連続学習日数</div></div>' +
+          '<div class="quiz-stat-item"><div class="quiz-stat-value">' + stats.dailyStreak + '日</div><div class="quiz-stat-label">連続学習日数</div></div>' +
           '<div class="quiz-stat-item"><div class="quiz-stat-value">' + stats.longestStreak + '</div><div class="quiz-stat-label">最長コンボ</div></div>';
       }
 
       // --- Settings ---
       function showQuizSettings(mode) {
         showQuizView('quiz-settings-view');
-        document.getElementById('quiz-settings-mode-title').textContent = QUIZ_MODES[mode].icon + ' ' + QUIZ_MODES[mode].name;
+        document.getElementById('quiz-settings-mode-title').textContent = QUIZ_MODES[mode].name;
         quizState.mode = mode;
         const deckSelect = document.getElementById('quiz-scope-deck-id');
         const decks = getDecks();
@@ -2411,7 +2463,7 @@
         const qc = document.getElementById('quiz-question-content');
         const m = quizState.mode;
         const hintAudioBtn = q.voiceline.audioUrl
-          ? '<button class="quiz-hint-audio-btn" id="quiz-hint-audio-btn">🔊 音声を聞く</button>'
+          ? '<button class="quiz-hint-audio-btn" id="quiz-hint-audio-btn">' + iconLabel('sound', '音声を聞く') + '</button>'
           : '';
         if (m === 'translation_jp') {
           qc.innerHTML =
@@ -2428,13 +2480,13 @@
         } else if (m === 'listening') {
           qc.innerHTML =
             '<div class="quiz-question-prompt">音声を聞いて、正しい英文を選ぼう</div>' +
-            '<button id="quiz-audio-play-btn" class="quiz-audio-btn">🔊 もう一度聞く (3/3)</button>' +
+            '<button id="quiz-audio-play-btn" class="quiz-audio-btn">' + iconLabel('sound', 'もう一度聞く（あと3回）') + '</button>' +
             '<div class="quiz-question-brawler">— ???</div>';
           setupQuizQuestionAudio(q.voiceline.audioUrl);
         } else if (m === 'character') {
           qc.innerHTML =
             '<div class="quiz-question-prompt">このセリフは誰が言ってる？</div>' +
-            '<button id="quiz-audio-play-btn" class="quiz-audio-btn">🔊 もう一度聞く (3/3)</button>';
+            '<button id="quiz-audio-play-btn" class="quiz-audio-btn">' + iconLabel('sound', 'もう一度聞く（あと3回）') + '</button>';
           setupQuizQuestionAudio(q.voiceline.audioUrl);
         } else if (m === 'arrange') {
           // 並び替えは音声が答えになるので事前ヒントは出さない（正解後にだけ feedback で表示）
@@ -2497,11 +2549,11 @@
       function startQuizTimer(seconds) {
         quizState.timeLeft = seconds;
         const disp = document.getElementById('quiz-timer-display');
-        disp.textContent = '⏱ ' + seconds + '秒';
+        disp.textContent = '残り ' + seconds + '秒';
         disp.classList.remove('warning');
         quizState.timerInterval = setInterval(() => {
           quizState.timeLeft--;
-          disp.textContent = '⏱ ' + quizState.timeLeft + '秒';
+          disp.textContent = '残り ' + quizState.timeLeft + '秒';
           if (quizState.timeLeft <= 5) disp.classList.add('warning');
           if (quizState.timeLeft <= 0) {
             stopQuizTimer();
@@ -2546,11 +2598,11 @@
         const isTimeOut = chosenIdx === -1;
         // 並び替えクイズ回答後の音声ボタン（正解・不正解どちらでも表示）
         const arrangeRewardBtn = (quizState.mode === 'arrange' && q.voiceline.audioUrl)
-          ? '<div style="margin-top:12px; text-align:center;"><button class="quiz-hint-audio-btn" id="quiz-arrange-reward-btn">🔊 音声を聞いてみる</button></div>'
+          ? '<div style="margin-top:12px; text-align:center;"><button class="quiz-hint-audio-btn" id="quiz-arrange-reward-btn">' + iconLabel('sound', '音声を聞いてみる') + '</button></div>'
           : '';
         fb.innerHTML =
           '<div class="quiz-feedback-title ' + (isCorrect ? 'correct' : 'incorrect') + '">' +
-            (isCorrect ? '✅ 正解！' : (isTimeOut ? '⏰ 時間切れ' : '❌ 不正解')) +
+            (isCorrect ? '正解！' : (isTimeOut ? '時間切れ' : '不正解')) +
           '</div>' +
           '<div class="quiz-feedback-detail">' +
             '<strong style="color:var(--accent-primary);">"' + escapeHtml(q.voiceline.quote) + '"</strong><br>' +
@@ -2611,20 +2663,20 @@
         const timeStr = minutes > 0 ? (minutes + '分' + secs + '秒') : (secs + '秒');
         const prevBestPct = Math.round(previousBest * 100);
         const wrongHtml = quizState.wrongAnswers.length === 0
-          ? '<div style="text-align:center; color:#4caf50; padding:20px;">🎉 全問正解！素晴らしい！</div>'
+          ? '<div style="text-align:center; color:#4caf50; padding:20px;">全問正解！素晴らしい！</div>'
           : quizState.wrongAnswers.map(w =>
               '<div class="quiz-result-wrong-item">' +
                 '<div class="quiz-result-wrong-text">' +
                   '<div class="quote-en">"' + escapeHtml(w.voiceline.quote) + '"</div>' +
                   '<div class="quote-jp">' + escapeHtml(w.voiceline.translation) + ' — ' + escapeHtml(w.brawlerName) + '</div>' +
                 '</div>' +
-                '<button class="add-to-deck-btn" data-id="' + w.voiceline.id + '" title="単語帳に追加">＋</button>' +
+                '<button class="add-to-deck-btn" data-id="' + w.voiceline.id + '" title="単語帳に追加">' + iconLabel('deck', '単語帳') + '</button>' +
               '</div>'
             ).join('');
         const bestBanner = (isNewBest && previousBest > 0)
-          ? '<div class="quiz-result-best-tag">✨ ベスト更新！（前回 ' + prevBestPct + '%）</div>'
+          ? '<div class="quiz-result-best-tag">ベスト更新！（前回 ' + prevBestPct + '%）</div>'
           : (isNewBest && previousBest === 0)
-          ? '<div class="quiz-result-best-tag">🏆 初回ベスト記録！</div>'
+          ? '<div class="quiz-result-best-tag">初回ベスト記録！</div>'
           : '';
         document.getElementById('quiz-result-view').innerHTML =
           '<div class="quiz-result-card">' +
@@ -2632,8 +2684,8 @@
             '<div class="quiz-result-percent">' + pct + '% 正解</div>' +
             bestBanner +
             '<div class="quiz-result-stats">' +
-              '<span>⏱ ' + timeStr + '</span>' +
-              '<span>🔥 最大コンボ ' + quizState.maxCombo + '</span>' +
+              '<span>かかった時間 ' + timeStr + '</span>' +
+              '<span>最大コンボ ' + quizState.maxCombo + '</span>' +
             '</div>' +
           '</div>' +
           '<div class="quiz-result-wrong-list">' +
@@ -2641,9 +2693,9 @@
             wrongHtml +
           '</div>' +
           '<div class="quiz-result-actions">' +
-            '<button class="btn" id="quiz-result-retry">🔁 もう一度</button>' +
-            '<button class="btn btn-secondary" id="quiz-result-resettings">⚙️ 設定を変える</button>' +
-            '<button class="btn btn-secondary" id="quiz-result-home">🏠 ホームに戻る</button>' +
+            '<button class="btn" id="quiz-result-retry">もう一度</button>' +
+            '<button class="btn btn-secondary" id="quiz-result-resettings">設定を変える</button>' +
+            '<button class="btn btn-secondary" id="quiz-result-home">ホームに戻る</button>' +
           '</div>';
         document.querySelectorAll('#quiz-result-view .add-to-deck-btn').forEach(btn => {
           btn.onclick = (e) => {
@@ -2731,7 +2783,7 @@
         if (timerDisp) timerDisp.textContent = '';
         const wrap = document.createElement('div');
         wrap.className = 'quiz-audio-pending-wrap';
-        wrap.innerHTML = '<button class="quiz-hint-audio-btn" id="quiz-skip-btn">この問題を飛ばす ⏭</button>';
+        wrap.innerHTML = '<button class="quiz-hint-audio-btn" id="quiz-skip-btn">' + iconLabel('next', 'この問題を飛ばす') + '</button>';
         playBtn.insertAdjacentElement('afterend', wrap);
         document.getElementById('quiz-skip-btn').onclick = skipQuizQuestion;
       }
@@ -2776,7 +2828,7 @@
       function updateReplayBtnLabel() {
         const btn = document.getElementById('quiz-audio-play-btn');
         if (!btn || btn.dataset.pending) return;
-        btn.textContent = '🔊 もう一度聞く (' + _quizReplaysLeft + '/3)';
+        btn.innerHTML = iconLabel('sound', 'もう一度聞く（あと' + _quizReplaysLeft + '回）');
         btn.disabled = _quizReplaysLeft <= 0;
       }
 

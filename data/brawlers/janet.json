@@ -4,7 +4,7 @@
   "rarity": "ultra-rare",
   "role": "damage-dealer",
   "quote": "Let's rock!",
-  "iconUrl": "https://i.imgur.com/Fv4SoVw.png",
+  "iconUrl": "/icons/janet.webp",
   "voicelines": [
     {
       "id": "janet_vl1",

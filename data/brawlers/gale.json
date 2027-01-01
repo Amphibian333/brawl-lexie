@@ -4,7 +4,7 @@
   "rarity": "hyper-rare",
   "role": "support",
   "quote": "Slow and steady wins the race!",
-  "iconUrl": "https://i.imgur.com/bfp9FOM.png",
+  "iconUrl": "/icons/gale.webp",
   "voicelines": [
     {
       "id": "gale_vl1",

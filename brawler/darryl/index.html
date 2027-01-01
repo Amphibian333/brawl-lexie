@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ja" data-design="a" data-theme="light">
+<html lang="ja" data-design="c" data-theme="light">
 
 <head>
     <script>document.documentElement.className += " js-on";</script>
@@ -30,14 +30,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap"
       rel="stylesheet"
     />
 
-    <link rel="icon" type="image/png" href="/favicon-96x96.png?v=2" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-    <link rel="shortcut icon" href="/favicon.ico?v=2" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png?v=3" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="shortcut icon" href="/favicon.ico?v=3" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
     <meta name="apple-mobile-web-app-title" content="ぶろほん" />
     <link rel="manifest" href="/site.webmanifest" />
 
@@ -75,19 +75,15 @@
           <span class="update-banner-short">新キャラ4体追加！ </span>
           <span class="update-banner-link" id="update-banner-link" data-href="/brawler/ruby/">聞いてみる</span>
         </span>
-        <button class="update-banner-close" id="update-banner-close" aria-label="バナーを閉じる">✕</button>
+        <button class="update-banner-close" id="update-banner-close" aria-label="バナーを閉じる"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#close"></use></svg></button>
       </div>
     <header>
       <div class="header-nav-container">
         <p class="site-logo">
           <a class="logo-link" href="/">
-            <svg class="logo-mark" viewBox="0 0 430 156" aria-hidden="true"><use href="/logo-burohon.svg#logo"></use></svg>
-            <span class="logo-name">ぶろほん</span>
+            <img class="logo-mark" src="/logo-burohon.svg?v=3" alt="ぶろほん ブロスタ非公式翻訳サイト" width="579" height="196" />
           </a>
-          <span class="logo-text">
-            <span class="logo-tag">ブロスタ非公式翻訳サイト</span>
-            <span class="header-seo-text">全111キャラのセリフ集・和訳</span>
-          </span>
+          <span class="header-seo-text">全111キャラのセリフ集・和訳</span>
         </p>
         <nav>
           <ul>
@@ -300,7 +296,7 @@
                 enterkeyhint="search"
               />
             </div>
-            <!-- 前のサイトの背景画像。B案（きいろ）だけでコマのように見せる -->
+            <!-- Supercell Fan Kit の公式画像。案ごとに burohon.css で見せ方を変える -->
             <div class="hero-art" role="img" aria-label="ブロスタのキャラクターたち"></div>
           </div>
           <!-- ピックアップ（中身は app.js の renderHomePickup が作る。検索中は隠す） -->
@@ -402,7 +398,7 @@
                   id="show-voicelines-only"
                   style="transform: scale(1.5)"
                 />
-                💬 セリフのみ表示する
+                セリフのみ表示する
               </label>
             </div>
           </div>
@@ -460,7 +456,7 @@
             style="text-align: center; padding: 50px; display: none"
           >
             <p style="font-size: 1.5em; color: var(--text-tertiary)">
-              まだ登録されていません 😿
+              まだ登録されていません
             </p>
             <button
               onclick="switchPage('home')"
@@ -478,13 +474,13 @@
           <div id="deck-list-view">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; flex-wrap:wrap; gap:12px;">
               <h2 class="section-title" style="border:none; padding:0; margin:0;">単語帳</h2>
-              <button id="create-deck-btn" class="btn">＋ 新規作成</button>
+              <button id="create-deck-btn" class="btn"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#plus"></use></svg><span class="ic-label">新規作成</span></button>
             </div>
             <div id="deck-grid" class="deck-grid"></div>
             <div id="empty-decks-state" style="display:none; text-align:center; padding:60px 20px;">
-              <p style="font-size:2em; margin-bottom:12px;">📚</p>
+              <p class="empty-ic"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#deck"></use></svg></p>
               <p style="color:var(--text-secondary); font-size:1.05em;">単語帳がまだありません</p>
-              <p style="color:var(--text-tertiary); margin-top:8px; font-size:0.9em;">「＋ 新規作成」から作ってみよう！</p>
+              <p style="color:var(--text-tertiary); margin-top:8px; font-size:0.9em;">「新規作成」から作ってみよう！</p>
             </div>
           </div>
           <div id="deck-detail-view" style="display:none;">
@@ -545,8 +541,8 @@
             <div class="quiz-settings-section">
               <h3 class="quiz-settings-label">出題範囲</h3>
               <label class="quiz-radio"><input type="radio" name="quiz-scope" value="all" checked> 全111キャラ</label>
-              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="favorites"> ❤️ お気に入りセリフから</label>
-              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="deck"> 📚 単語帳から</label>
+              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="favorites"> お気に入りセリフから</label>
+              <label class="quiz-radio"><input type="radio" name="quiz-scope" value="deck"> 単語帳から</label>
               <div id="quiz-scope-deck-select" style="display:none; margin-left:24px; margin-top:8px;">
                 <select id="quiz-scope-deck-id" style="padding:8px 12px; border-radius:8px; background:var(--surface-color); border:1px solid var(--border-color); color:var(--text-primary); max-width:100%;"></select>
               </div>
@@ -575,13 +571,13 @@
               <h3 class="quiz-settings-label">難易度</h3>
               <div class="quiz-pill-group" id="quiz-difficulty">
                 <button class="quiz-pill active" data-value="normal">通常</button>
-                <button class="quiz-pill" data-value="hard">ハード🔥</button>
+                <button class="quiz-pill" data-value="hard">ハード</button>
               </div>
               <p style="margin-top:8px; font-size:0.8em; color:var(--text-tertiary);">ハード: 不正解の選択肢が同じキャラの他セリフから出題されます（並び替えは通常と同じ）</p>
             </div>
 
             <div style="margin-top:32px; text-align:center;">
-              <button class="btn" id="quiz-start-btn" style="font-size:1.15em; padding:14px 40px;">▶ クイズ開始</button>
+              <button class="btn" id="quiz-start-btn" style="font-size:1.15em; padding:14px 40px;">クイズを始める</button>
             </div>
           </div>
 
@@ -599,7 +595,7 @@
               <div id="quiz-arrange-answer" class="quiz-arrange-answer"></div>
               <div id="quiz-arrange-pool" class="quiz-arrange-pool"></div>
               <div style="text-align:center; margin-top:16px;">
-                <button id="quiz-arrange-submit" class="btn" disabled>✓ 確認</button>
+                <button id="quiz-arrange-submit" class="btn" disabled>確認</button>
                 <button id="quiz-arrange-reset" class="btn btn-secondary" style="margin-left:8px;">リセット</button>
               </div>
             </div>
@@ -639,7 +635,7 @@
 
     <footer class="fan-policy-footer">
       <p style="font-size: 11px; color: var(--text-tertiary); margin-bottom: 6px;">
-        🚧 一部機能はベータ版です。リクエスト・フィードバック募集中！
+        一部機能はベータ版です。リクエスト・フィードバック募集中！
       </p>
       <p>
         このコンテンツは非公式であり、Supercellによる承認を受けていません。ファンコンテンツに関する詳細は、Supercellのファンコンテンツポリシーをご覧ください（<a
@@ -673,7 +669,8 @@
             rel="noopener"
             >Brawl Stars Wiki (Fandom)</a
           ><br />
-          画像・攻略情報参考：Gamewith<br />
+          画像：<a href="https://fankit.supercell.com/" target="_blank" rel="noopener">Supercell Fan Kit</a><br />
+          攻略情報参考：Gamewith<br />
           キャラクター著作権：© Supercell
         </p>
       </div>
@@ -684,19 +681,19 @@
       target="_blank"
       id="request-btn"
       rel="noopener noreferrer"
-      >📢 リクエスト</a
+      ><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#edit"></use></svg><span class="ic-label">リクエスト</span></a
     >
 
     <div id="sticky-audio-player">
       <div class="sticky-info">
-        <div class="playing-title">Now Playing</div>
+        <div class="playing-title">再生中</div>
         <div id="sticky-now-playing-text">セリフを再生中...</div>
       </div>
       <div class="sticky-controls">
-        <button id="sticky-prev">⏮</button>
-        <button id="sticky-play-pause">▶</button>
-        <button id="sticky-next">⏭</button>
-        <button id="sticky-shuffle">🔀</button>
+        <button id="sticky-prev"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#prev"></use></svg><span class="ic-label">前へ</span></button>
+        <button id="sticky-play-pause"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#play"></use></svg><span class="ic-label">再生</span></button>
+        <button id="sticky-next"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#next"></use></svg><span class="ic-label">次へ</span></button>
+        <button id="sticky-shuffle"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#shuffle"></use></svg><span class="ic-label">シャッフル</span></button>
       </div>
     </div>
 
@@ -708,9 +705,9 @@
     <!-- デッキ選択ドロワー -->
     <div id="deck-picker-overlay" style="display:none;">
       <div id="deck-picker-sheet">
-        <div class="deck-picker-title">📚 単語帳に追加</div>
+        <div class="deck-picker-title">単語帳に追加</div>
         <div id="deck-picker-list"></div>
-        <button class="deck-picker-new-btn" id="deck-picker-new-btn">＋ 新しい単語帳を作る</button>
+        <button class="deck-picker-new-btn" id="deck-picker-new-btn"><svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#plus"></use></svg><span class="ic-label">新しい単語帳を作る</span></button>
         <button class="deck-picker-close-btn" id="deck-picker-close-btn">閉じる</button>
       </div>
     </div>
@@ -730,7 +727,7 @@
       .prerender-nav a { color: var(--accent-primary); text-decoration: none; font-size: 0.9em; }
       @media (max-width: 560px) { .prerender-nav ul { grid-template-columns: 1fr; } }
     </style>
-    <script type="application/json" id="brawler-prerender-data">{"name":"ダリル","nameEn":"Darryl","rarity":"super-rare","role":"assassin","quote":"That's how I roll!","iconUrl":"https://i.imgur.com/1xnozNB.png","voicelines":[{"id":"darryl_vl1","quote":"Yo ho ho!","translation":"ヨーホーホー！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>典型的な海賊のかけ声で、酒を飲んで陽気に笑う、あるいは戦闘に臨む際の掛け声として使われます。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>海賊の感嘆詞、掛け声であり、特定の文法はありません。","audioUrl":"/audio/darryl_vl1.mp3"},{"id":"darryl_vl2","quote":"It's all about boats and booty.","translation":"船と宝がすべてだぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"booty\" は、海賊の文脈では「略奪品」「宝物」を指すスラングです。\u003c/li>\u003cli>\"It's all about X\" は「Xこそがすべてだ」「Xが最も重要だ」という意味のフレーズです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"all about\"（～がすべてだ）という定型句です。\"booty\" はスラングで「宝物」を意味します。","audioUrl":"/audio/darryl_vl2.mp3"},{"id":"darryl_vl3","quote":"I blast ye!","translation":"お前をぶっ飛ばすぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\"ye\" は、古英語や古い物語で使われる \"you\"（お前）の古風な表現です。海賊らしさを演出しています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"blast\" は「爆破する」「吹き飛ばす」という意味の動詞。目的語に古風な二人称代名詞 \"ye\" を使っています。","audioUrl":"/audio/darryl_vl3.mp3"},{"id":"darryl_vl4","quote":"Har har har yar!","translation":"ハッハッハッ、ヤー！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Har har har\" は典型的な海賊の笑い声です。\u003c/li>\u003cli>\"yar\" は海賊が「よし！」といった肯定を表す際に使う \"yeah\" の海賊風表現です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>擬音語と海賊の感嘆詞の組み合わせです。","audioUrl":"/audio/darryl_vl4.mp3"},{"id":"darryl_vl5","quote":"Abandon ship! Abandon ship!","translation":"緊急退避だーっ！船を捨てろ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>船が沈没しかけるなどの緊急事態に、乗組員に船からの脱出を命じる際に使われる海事用語です。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>「船を捨てる」という命令の定型句を繰り返すことで、緊急性を強調しています。","audioUrl":"/audio/darryl_vl5.mp3"},{"id":"darryl_vl6","quote":"Roll the planks!","translation":"板を転がせ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\"plank\" は海賊が捕虜を海に突き落とすための「飛び板」を指すことがあり、ダリルのローリング能力と掛けたダブルミーニングになっています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Roll\"（転がす）という動詞の命令形です。","audioUrl":"/audio/darryl_vl6.mp3"},{"id":"darryl_vl7","quote":"Yolo ho and a bottle of barnacles!","translation":"ヨロホー！フジツボのビン付きだ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>現代スラング \"YOLO\"（人生一度きり）を海賊の掛け声「Yo ho ho」と融合させています。\u003c/li>\u003cli>\"barnacles\" は船底などに付着する「フジツボ」。海の要素をコミカルに取り入れています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Yolo ho\" はスラングと掛け声を組み合わせた造語です。","audioUrl":"/audio/darryl_vl7.mp3"},{"id":"darryl_vl8","quote":"I got booty in me barrel!","translation":"樽の中にはお宝ぎっしり！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"booty\" は「宝物」。\u003c/li>\u003cli>\"in me barrel\" は \"in my barrel\" の海賊風の言い方です。\u003c/li>\u003cli>自分の体（樽）にたくさんの宝物を隠し持っていることを自慢しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"I got\"（I have の口語）や \"me\"（my の代わり）など、崩れた口語表現が特徴です。","audioUrl":"/audio/darryl_vl8.mp3"},{"id":"darryl_vl9","quote":"You slimy sea urchin!","translation":"このヌルヌルウニ野郎！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>海賊らしく海の生き物「ウニ（sea urchin）」に例えた、ユーモアのある罵倒語です。相手を不快で取るに足らない存在と見下しています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>「You + 形容詞 + 名詞」の形で相手を罵る際の典型的な言い方です。","audioUrl":"/audio/darryl_vl9.mp3"},{"id":"darryl_vl10","quote":"Yo ho, oh no!","translation":"ヨーホー……うわ、やべっ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>海賊の陽気な掛け声 \"Yo ho\" から一転して \"oh no!\" と続くことで、予期せぬ悪い事態への驚きや焦りを表しています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>掛け声と間投詞を組み合わせた、リズムの良いフレーズです。","audioUrl":"/audio/darryl_vl10.mp3"},{"id":"darryl_vl11","quote":"Roll the arr!","translation":"アールを転がせ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>海賊の口癖である巻き舌の \"Arr\" と、ダリルの特技「ローリング（転がる）」を掛けたダジャレです。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>キャラクターの能力と口癖を掛け合わせた、ユニークな言葉遊びです。","audioUrl":"/audio/darryl_vl11.mp3"},{"id":"darryl_vl12","quote":"Ahoy mateys!","translation":"おーい、仲間たち！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Ahoy\" は船乗りの伝統的な挨拶・呼びかけです。\u003c/li>\u003cli>\"mateys\" は \"mates\"（仲間たち）の海賊風の言い方です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>船乗りや海賊が使う挨拶の定型句です。","audioUrl":"/audio/darryl_vl12.mp3"},{"id":"darryl_vl13","quote":"Show me the booty!","translation":"宝を見せな！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>敵に対して、持っている宝物（コインやジェムなど）を要求する、海賊の本能的な欲求が強く表れたセリフです。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>動詞 \"Show\" で始まる命令文です。","audioUrl":"/audio/darryl_vl13.mp3"},{"id":"darryl_vl14","quote":"You salty sea dog!","translation":"この古株船乗りめ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\"salty sea dog\" は「経験豊富なベテラン船乗り」を指すイディオムですが、ここでは「この老いぼれ」といった軽い侮辱として使われています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>文脈によって意味が変わるイディオムを使った、海賊らしい罵倒表現です。","audioUrl":"/audio/darryl_vl14.mp3"},{"id":"darryl_vl15","quote":"Pirate pwnage!","translation":"海賊の圧勝だぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>ネットスラング \"pwnage\"（圧倒的な勝利）に \"Pirate\"（海賊）を組み合わせ、海賊である自分たちの完全勝利を宣言しています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>名詞 \"Pirate\" とスラングの名詞 \"pwnage\" の組み合わせです。","audioUrl":"/audio/darryl_vl15.mp3"},{"id":"darryl_vl16","quote":"Crusty crab sticks!","translation":"カピカピのカニカマじゃねーか！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>期待外れなものや、見るに値しないものを見た時の、ユーモア混じりの軽蔑の表現です。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>感嘆を表す名詞句です。\"crusty\" は「カピカピに乾燥した」、\"crab sticks\" は「カニカマ」を指します。","audioUrl":"/audio/darryl_vl16.mp3"},{"id":"darryl_vl17","quote":"Yo ho roll!","translation":"ヨーホー・ローリング！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>海賊の掛け声 \"Yo ho\" と、ダリルの特技である「ローリング」を組み合わせた、キャラクター性と能力を同時に表現するセリフです。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>掛け声と動詞を組み合わせた、勢いのあるフレーズです。","audioUrl":"/audio/darryl_vl17.mp3"},{"id":"darryl_vl18","quote":"100% certified pirate.","translation":"100％正真正銘の海賊だ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\"certified\" は「公式に認定された」「保証された」という意味。自分は本物の海賊だと自信満々に宣言しています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>「100% + 認定された(certified) + 名詞(pirate)」の形で、本物であることを強調しています。","audioUrl":"/audio/darryl_vl18.mp3"},{"id":"darryl_vl19","quote":"Behold! My bountiful booty.","translation":"見よ！このたっぷりの宝を！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Behold!\" は古風な「見よ！」という命令。\u003c/li>\u003cli>\"bountiful\" は「豊富な」、\"booty\" は「宝物」。\u003c/li>\u003cli>手に入れた膨大な宝物を誇示する、満足げなセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>古風な動詞 \"Behold\" で始まる感嘆文です。","audioUrl":"/audio/darryl_vl19.mp3"},{"id":"darryl_vl20","quote":"Argh, you peg-legged parrot!","translation":"くっ…この義足のオウム野郎！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\"peg-legged\"（義足の）や \"parrot\"（オウム）といった、海賊のステレオタイプを組み合わせたユニークな罵倒語です。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>海賊のうめき声 \"Argh\" から始まる、相手を罵るフレーズです。","audioUrl":"/audio/darryl_vl20.mp3"},{"id":"darryl_vl21","quote":"Double barrel Darryl, for the win!","translation":"ダブルバレルのダリル、勝利を決めるぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Double barrel\" は彼の二連式ショットガンを指します。\u003c/li>\u003cli>\"for the win\" は「勝利のために」「最高だ」という意味のスラングです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>自分の名前と武器を冠して、スラング \"for the win\" で勝利を宣言しています。","audioUrl":"/audio/darryl_vl21.mp3"},{"id":"darryl_vl22","quote":"Jumping jellyfish!","translation":"飛び跳ねるクラゲかよっ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>「なんてこった！」「驚いたな！」といった強い驚きを、海にちなんだ言葉 \"jellyfish\"（クラゲ）を使って表すユーモラスな表現です。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Jumping + 名詞\" の形で、驚きや感嘆を表す口語的なフレーズです。","audioUrl":"/audio/darryl_vl22.mp3"},{"id":"darryl_vl23","quote":"You see me rolling!","translation":"オレ様が転がってるのが見えるだろ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>アメリカのラッパーChamillionaireのヒット曲 \"Ridin'\" の歌詞のパロディです。\u003c/li>\u003cli>ダリルの「ローリング能力」と、「成功している」というスラングの意味を掛けています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"see me rolling\" は「私が転がっているのを見る」という意味ですが、元ネタの文脈から自己顕示のニュアンスが加わります。","audioUrl":"/audio/darryl_vl23.mp3"},{"id":"darryl_vl24","quote":"Totally legit pirate over here!","translation":"こちとら、完全に本物の海賊でい！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"legit\" は \"legitimate\"（正当な、本物の）の口語的な短縮形です。\u003c/li>\u003cli>\"over here\" は「こっちにいる私は」と自分を指し示す表現です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>副詞 \"Totally\"（完全に）で形容詞 \"legit\" を強調し、本物であることをアピールしています。","audioUrl":"/audio/darryl_vl24.mp3"},{"id":"darryl_vl25","quote":"Yo! Double B.D. in the sea, that's me!","translation":"ヨー！海の中のダブル・B.D.、それがオレ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Double B.D.\" は \"Double Barrel Darryl\" の略称です。\u003c/li>\u003cli>ラップのようにリズミカルに自己紹介する、現代文化と融合した海賊らしいセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Yo!\" という呼びかけから始まり、ニックネームと場所を提示し、\"that's me!\" で締めくくる自己紹介の形です。","audioUrl":"/audio/darryl_vl25.mp3"},{"id":"darryl_vl26","quote":"You smelly seagull!","translation":"このクッサいカモメ野郎！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>海賊らしく海の鳥「カモメ（seagull）」に例えた、ユーモアのある罵倒語です。相手を不潔で不快な存在として見下しています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>「You + 形容詞 + 名詞」の形で相手を罵る際の典型的な言い方です。","audioUrl":"/audio/darryl_vl26.mp3"},{"id":"darryl_vl27","quote":"Darryl whistles","translation":"（ダリルの口笛）","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>ダリルが口笛を吹く様子を表しています。彼の陽気な性格や、リラックスした態度を示唆します。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"whistles\" は「口笛を吹く」という動詞。ト書きで使われています。","audioUrl":"/audio/darryl_vl27.mp3"},{"id":"darryl_vl28","quote":"Arr you kidding me?","translation":"ありえね〜だろ！？","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\"Are you kidding me?\"（冗談だろ？）の \"Are\" を、海賊の口癖 \"Arr\" に置き換えたダジャレです。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>驚きや不満を表す定型句 \"Are you kidding me?\" をもじった、ユーモラスな表現です。","audioUrl":"/audio/darryl_vl28.mp3"},{"id":"darryl_vl29","quote":"That's how I roll!","translation":"これがオレのやり方さ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"That's how I roll\" は「これが私のやり方/生き方だ」というスラングです。\u003c/li>\u003cli>ダリルの「ローリング能力」と、彼の「生き方」を掛けたダブルミーニングです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"roll\" という単語に「転がる」と「行動する/生きる」の二つの意味を持たせた言葉遊びです。","audioUrl":"/audio/darryl_vl29.mp3"},{"id":"darryl_vl30","quote":"Respect the roll!","translation":"オレの回転、ナメんなよ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>自分の得意な「ローリング能力（the roll）」に対して、相手に敬意を払うことを強要する、自信と威圧的な態度を示すセリフです。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>動詞 \"Respect\"（～に敬意を払う）で始まる命令文です。","audioUrl":"/audio/darryl_vl30.mp3"}]}</script>
+    <script type="application/json" id="brawler-prerender-data">{"name":"ダリル","nameEn":"Darryl","rarity":"super-rare","role":"assassin","quote":"That's how I roll!","iconUrl":"/icons/darryl.webp","voicelines":[{"id":"darryl_vl1","quote":"Yo ho ho!","translation":"ヨーホーホー！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>典型的な海賊のかけ声で、酒を飲んで陽気に笑う、あるいは戦闘に臨む際の掛け声として使われます。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>海賊の感嘆詞、掛け声であり、特定の文法はありません。","audioUrl":"/audio/darryl_vl1.mp3"},{"id":"darryl_vl2","quote":"It's all about boats and booty.","translation":"船と宝がすべてだぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"booty\" は、海賊の文脈では「略奪品」「宝物」を指すスラングです。\u003c/li>\u003cli>\"It's all about X\" は「Xこそがすべてだ」「Xが最も重要だ」という意味のフレーズです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"all about\"（～がすべてだ）という定型句です。\"booty\" はスラングで「宝物」を意味します。","audioUrl":"/audio/darryl_vl2.mp3"},{"id":"darryl_vl3","quote":"I blast ye!","translation":"お前をぶっ飛ばすぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\"ye\" は、古英語や古い物語で使われる \"you\"（お前）の古風な表現です。海賊らしさを演出しています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"blast\" は「爆破する」「吹き飛ばす」という意味の動詞。目的語に古風な二人称代名詞 \"ye\" を使っています。","audioUrl":"/audio/darryl_vl3.mp3"},{"id":"darryl_vl4","quote":"Har har har yar!","translation":"ハッハッハッ、ヤー！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Har har har\" は典型的な海賊の笑い声です。\u003c/li>\u003cli>\"yar\" は海賊が「よし！」といった肯定を表す際に使う \"yeah\" の海賊風表現です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>擬音語と海賊の感嘆詞の組み合わせです。","audioUrl":"/audio/darryl_vl4.mp3"},{"id":"darryl_vl5","quote":"Abandon ship! Abandon ship!","translation":"緊急退避だーっ！船を捨てろ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>船が沈没しかけるなどの緊急事態に、乗組員に船からの脱出を命じる際に使われる海事用語です。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>「船を捨てる」という命令の定型句を繰り返すことで、緊急性を強調しています。","audioUrl":"/audio/darryl_vl5.mp3"},{"id":"darryl_vl6","quote":"Roll the planks!","translation":"板を転がせ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\"plank\" は海賊が捕虜を海に突き落とすための「飛び板」を指すことがあり、ダリルのローリング能力と掛けたダブルミーニングになっています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Roll\"（転がす）という動詞の命令形です。","audioUrl":"/audio/darryl_vl6.mp3"},{"id":"darryl_vl7","quote":"Yolo ho and a bottle of barnacles!","translation":"ヨロホー！フジツボのビン付きだ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>現代スラング \"YOLO\"（人生一度きり）を海賊の掛け声「Yo ho ho」と融合させています。\u003c/li>\u003cli>\"barnacles\" は船底などに付着する「フジツボ」。海の要素をコミカルに取り入れています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Yolo ho\" はスラングと掛け声を組み合わせた造語です。","audioUrl":"/audio/darryl_vl7.mp3"},{"id":"darryl_vl8","quote":"I got booty in me barrel!","translation":"樽の中にはお宝ぎっしり！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"booty\" は「宝物」。\u003c/li>\u003cli>\"in me barrel\" は \"in my barrel\" の海賊風の言い方です。\u003c/li>\u003cli>自分の体（樽）にたくさんの宝物を隠し持っていることを自慢しています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"I got\"（I have の口語）や \"me\"（my の代わり）など、崩れた口語表現が特徴です。","audioUrl":"/audio/darryl_vl8.mp3"},{"id":"darryl_vl9","quote":"You slimy sea urchin!","translation":"このヌルヌルウニ野郎！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>海賊らしく海の生き物「ウニ（sea urchin）」に例えた、ユーモアのある罵倒語です。相手を不快で取るに足らない存在と見下しています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>「You + 形容詞 + 名詞」の形で相手を罵る際の典型的な言い方です。","audioUrl":"/audio/darryl_vl9.mp3"},{"id":"darryl_vl10","quote":"Yo ho, oh no!","translation":"ヨーホー……うわ、やべっ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>海賊の陽気な掛け声 \"Yo ho\" から一転して \"oh no!\" と続くことで、予期せぬ悪い事態への驚きや焦りを表しています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>掛け声と間投詞を組み合わせた、リズムの良いフレーズです。","audioUrl":"/audio/darryl_vl10.mp3"},{"id":"darryl_vl11","quote":"Roll the arr!","translation":"アールを転がせ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>海賊の口癖である巻き舌の \"Arr\" と、ダリルの特技「ローリング（転がる）」を掛けたダジャレです。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>キャラクターの能力と口癖を掛け合わせた、ユニークな言葉遊びです。","audioUrl":"/audio/darryl_vl11.mp3"},{"id":"darryl_vl12","quote":"Ahoy mateys!","translation":"おーい、仲間たち！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Ahoy\" は船乗りの伝統的な挨拶・呼びかけです。\u003c/li>\u003cli>\"mateys\" は \"mates\"（仲間たち）の海賊風の言い方です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>船乗りや海賊が使う挨拶の定型句です。","audioUrl":"/audio/darryl_vl12.mp3"},{"id":"darryl_vl13","quote":"Show me the booty!","translation":"宝を見せな！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>敵に対して、持っている宝物（コインやジェムなど）を要求する、海賊の本能的な欲求が強く表れたセリフです。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>動詞 \"Show\" で始まる命令文です。","audioUrl":"/audio/darryl_vl13.mp3"},{"id":"darryl_vl14","quote":"You salty sea dog!","translation":"この古株船乗りめ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\"salty sea dog\" は「経験豊富なベテラン船乗り」を指すイディオムですが、ここでは「この老いぼれ」といった軽い侮辱として使われています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>文脈によって意味が変わるイディオムを使った、海賊らしい罵倒表現です。","audioUrl":"/audio/darryl_vl14.mp3"},{"id":"darryl_vl15","quote":"Pirate pwnage!","translation":"海賊の圧勝だぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>ネットスラング \"pwnage\"（圧倒的な勝利）に \"Pirate\"（海賊）を組み合わせ、海賊である自分たちの完全勝利を宣言しています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>名詞 \"Pirate\" とスラングの名詞 \"pwnage\" の組み合わせです。","audioUrl":"/audio/darryl_vl15.mp3"},{"id":"darryl_vl16","quote":"Crusty crab sticks!","translation":"カピカピのカニカマじゃねーか！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>期待外れなものや、見るに値しないものを見た時の、ユーモア混じりの軽蔑の表現です。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>感嘆を表す名詞句です。\"crusty\" は「カピカピに乾燥した」、\"crab sticks\" は「カニカマ」を指します。","audioUrl":"/audio/darryl_vl16.mp3"},{"id":"darryl_vl17","quote":"Yo ho roll!","translation":"ヨーホー・ローリング！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>海賊の掛け声 \"Yo ho\" と、ダリルの特技である「ローリング」を組み合わせた、キャラクター性と能力を同時に表現するセリフです。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>掛け声と動詞を組み合わせた、勢いのあるフレーズです。","audioUrl":"/audio/darryl_vl17.mp3"},{"id":"darryl_vl18","quote":"100% certified pirate.","translation":"100％正真正銘の海賊だ。","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\"certified\" は「公式に認定された」「保証された」という意味。自分は本物の海賊だと自信満々に宣言しています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>「100% + 認定された(certified) + 名詞(pirate)」の形で、本物であることを強調しています。","audioUrl":"/audio/darryl_vl18.mp3"},{"id":"darryl_vl19","quote":"Behold! My bountiful booty.","translation":"見よ！このたっぷりの宝を！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Behold!\" は古風な「見よ！」という命令。\u003c/li>\u003cli>\"bountiful\" は「豊富な」、\"booty\" は「宝物」。\u003c/li>\u003cli>手に入れた膨大な宝物を誇示する、満足げなセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>古風な動詞 \"Behold\" で始まる感嘆文です。","audioUrl":"/audio/darryl_vl19.mp3"},{"id":"darryl_vl20","quote":"Argh, you peg-legged parrot!","translation":"くっ…この義足のオウム野郎！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\"peg-legged\"（義足の）や \"parrot\"（オウム）といった、海賊のステレオタイプを組み合わせたユニークな罵倒語です。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>海賊のうめき声 \"Argh\" から始まる、相手を罵るフレーズです。","audioUrl":"/audio/darryl_vl20.mp3"},{"id":"darryl_vl21","quote":"Double barrel Darryl, for the win!","translation":"ダブルバレルのダリル、勝利を決めるぜ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Double barrel\" は彼の二連式ショットガンを指します。\u003c/li>\u003cli>\"for the win\" は「勝利のために」「最高だ」という意味のスラングです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>自分の名前と武器を冠して、スラング \"for the win\" で勝利を宣言しています。","audioUrl":"/audio/darryl_vl21.mp3"},{"id":"darryl_vl22","quote":"Jumping jellyfish!","translation":"飛び跳ねるクラゲかよっ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>「なんてこった！」「驚いたな！」といった強い驚きを、海にちなんだ言葉 \"jellyfish\"（クラゲ）を使って表すユーモラスな表現です。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Jumping + 名詞\" の形で、驚きや感嘆を表す口語的なフレーズです。","audioUrl":"/audio/darryl_vl22.mp3"},{"id":"darryl_vl23","quote":"You see me rolling!","translation":"オレ様が転がってるのが見えるだろ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>アメリカのラッパーChamillionaireのヒット曲 \"Ridin'\" の歌詞のパロディです。\u003c/li>\u003cli>ダリルの「ローリング能力」と、「成功している」というスラングの意味を掛けています。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"see me rolling\" は「私が転がっているのを見る」という意味ですが、元ネタの文脈から自己顕示のニュアンスが加わります。","audioUrl":"/audio/darryl_vl23.mp3"},{"id":"darryl_vl24","quote":"Totally legit pirate over here!","translation":"こちとら、完全に本物の海賊でい！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"legit\" は \"legitimate\"（正当な、本物の）の口語的な短縮形です。\u003c/li>\u003cli>\"over here\" は「こっちにいる私は」と自分を指し示す表現です。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>副詞 \"Totally\"（完全に）で形容詞 \"legit\" を強調し、本物であることをアピールしています。","audioUrl":"/audio/darryl_vl24.mp3"},{"id":"darryl_vl25","quote":"Yo! Double B.D. in the sea, that's me!","translation":"ヨー！海の中のダブル・B.D.、それがオレ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"Double B.D.\" は \"Double Barrel Darryl\" の略称です。\u003c/li>\u003cli>ラップのようにリズミカルに自己紹介する、現代文化と融合した海賊らしいセリフです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"Yo!\" という呼びかけから始まり、ニックネームと場所を提示し、\"that's me!\" で締めくくる自己紹介の形です。","audioUrl":"/audio/darryl_vl25.mp3"},{"id":"darryl_vl26","quote":"You smelly seagull!","translation":"このクッサいカモメ野郎！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>海賊らしく海の鳥「カモメ（seagull）」に例えた、ユーモアのある罵倒語です。相手を不潔で不快な存在として見下しています。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>「You + 形容詞 + 名詞」の形で相手を罵る際の典型的な言い方です。","audioUrl":"/audio/darryl_vl26.mp3"},{"id":"darryl_vl27","quote":"Darryl whistles","translation":"（ダリルの口笛）","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>ダリルが口笛を吹く様子を表しています。彼の陽気な性格や、リラックスした態度を示唆します。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"whistles\" は「口笛を吹く」という動詞。ト書きで使われています。","audioUrl":"/audio/darryl_vl27.mp3"},{"id":"darryl_vl28","quote":"Arr you kidding me?","translation":"ありえね〜だろ！？","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\"Are you kidding me?\"（冗談だろ？）の \"Are\" を、海賊の口癖 \"Arr\" に置き換えたダジャレです。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>驚きや不満を表す定型句 \"Are you kidding me?\" をもじった、ユーモラスな表現です。","audioUrl":"/audio/darryl_vl28.mp3"},{"id":"darryl_vl29","quote":"That's how I roll!","translation":"これがオレのやり方さ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>\u003cul>\u003cli>\"That's how I roll\" は「これが私のやり方/生き方だ」というスラングです。\u003c/li>\u003cli>ダリルの「ローリング能力」と、彼の「生き方」を掛けたダブルミーニングです。\u003c/li>\u003c/ul>\u003cstrong>英文法:\u003c/strong>\u003cbr>\"roll\" という単語に「転がる」と「行動する/生きる」の二つの意味を持たせた言葉遊びです。","audioUrl":"/audio/darryl_vl29.mp3"},{"id":"darryl_vl30","quote":"Respect the roll!","translation":"オレの回転、ナメんなよ！","explanation":"\u003cstrong>この英文でのポイント:\u003c/strong>\u003cbr>自分の得意な「ローリング能力（the roll）」に対して、相手に敬意を払うことを強要する、自信と威圧的な態度を示すセリフです。\u003cbr>\u003cbr>\u003cstrong>英文法:\u003c/strong>\u003cbr>動詞 \"Respect\"（～に敬意を払う）で始まる命令文です。","audioUrl":"/audio/darryl_vl30.mp3"}]}</script>
     <script>
       // このページのキャラを、本体と同じUIで開き直す。
       // 失敗しても焼き込み済みの本文がそのまま残るので、ページが壊れることはない。
