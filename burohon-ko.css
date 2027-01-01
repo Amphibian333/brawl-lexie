@@ -1,0 +1,52 @@
+/* 韓国語ページの見た目。色と決まりは burohon.css と同じ（黄色の面は音を鳴らすボタンだけ、角丸なし） */
+:root { --bg: #263361; --card: #18224a; --text: #ffffff; --sub: #c9d1ea; --link: #ffde5b; --line: #43508a; }
+html[data-theme="light"] { --bg: #f3f5fa; --card: #ffffff; --text: #263361; --sub: #56618a; --link: #263361; --line: #cfd6e6; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+a { color: var(--link); }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+header { background: #18224a; color: #fff; }
+.bar { max-width: 1000px; margin: 0 auto; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.logo { display: block; }
+.logo img { display: block; width: 158px; height: 39px; }
+.tools { display: flex; align-items: center; gap: 14px; font-size: 0.85rem; }
+.tools a { color: #fff; padding: 10px 0; }
+.theme { display: flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 0; background: #3b4a86; color: #fff; font: inherit; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.ic { width: 18px; height: 18px; flex: none; }
+main { max-width: 1000px; margin: 0 auto; padding: 40px 20px 64px; }
+h1 { font-size: clamp(1.5rem, 4.4vw, 2.2rem); line-height: 1.35; margin: 0 0 12px; }
+h2 { font-size: 1.2rem; margin: 56px 0 16px; }
+.intro { color: var(--sub); max-width: 46em; margin: 0 0 32px; }
+.hero { display: flex; gap: 20px; align-items: center; margin-bottom: 16px; }
+.hero img { width: 96px; height: 96px; object-fit: cover; flex: none; }
+.hero h1 { margin: 0; }
+ol.lines { list-style: none; padding: 0; margin: 0; }
+ol.lines li { display: flex; gap: 16px; align-items: flex-start; background: var(--card); padding: 18px; margin-bottom: 12px; }
+ol.lines li > div { min-width: 0; }
+.play { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; width: 92px; min-height: 48px; border: 0; background: #ffde5b; color: #263361; font: inherit; font-weight: 700; cursor: pointer; }
+.play.playing { background: #fff; box-shadow: inset 0 0 0 2px #263361; }
+.play.na { background: var(--line); color: var(--text); }
+.na-note { display: block; font-size: 0.8rem; color: var(--sub); margin-top: 2px; }
+.num { color: var(--sub); font-size: 0.8rem; }
+.en { font-size: 1.1rem; font-weight: 700; margin: 0; }
+.ko { margin: 2px 0 0; }
+.tag { display: inline-block; font-size: 0.72rem; font-weight: 400; border: 1px solid var(--line); padding: 0 6px; margin-left: 8px; vertical-align: middle; }
+.grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+.grid a { display: flex; gap: 12px; align-items: center; height: 100%; background: var(--card); padding: 12px; color: var(--text); text-decoration: none; font-weight: 700; line-height: 1.4; }
+.grid a:hover { box-shadow: inset 0 0 0 2px var(--link); }
+.grid img { width: 48px; height: 48px; object-fit: cover; flex: none; }
+.grid small { display: block; color: var(--sub); font-size: 0.75rem; font-weight: 400; }
+footer { border-top: 1px solid var(--line); color: var(--sub); font-size: 0.8rem; max-width: 1000px; margin: 0 auto; padding: 24px 20px 48px; }
+@media (max-width: 480px) {
+  .bar { padding: 10px 16px; }
+  .logo img { width: 130px; height: 32px; }
+  .tools { gap: 10px; }
+  main { padding: 28px 16px 48px; }
+  .hero { gap: 14px; }
+  .hero img { width: 72px; height: 72px; }
+  ol.lines li { padding: 14px; gap: 12px; }
+  .play { width: 80px; }
+  .grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .grid a { padding: 10px; gap: 8px; }
+  .grid img { width: 40px; height: 40px; }
+}

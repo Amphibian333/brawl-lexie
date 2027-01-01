@@ -58,6 +58,7 @@ function loadKo() {
 function headCommon({ title, desc, url, jaUrl }) {
   return `<meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="/design-boot.js"></script>
     <script async src="https://www.googletagmanager.com/gtag/js?id=${GA_ID}"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -72,60 +73,73 @@ function headCommon({ title, desc, url, jaUrl }) {
     <link rel="alternate" hreflang="ja" href="${jaUrl}" />
     <link rel="alternate" hreflang="x-default" href="${jaUrl}" />
     <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="Lexie" />
+    <meta property="og:site_name" content="BUROHON (비공식)" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:title" content="${esc(title)}" />
     <meta property="og:description" content="${esc(desc)}" />
     <meta property="og:url" content="${url}" />
-    <meta property="og:image" content="${SITE}/ogp.png" />
-    <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <style>
-      :root { --bg: #0f1115; --card: #1a1d24; --text: #eef0f4; --sub: #a3a9b5; --accent: #ffd23f; --line: #2a2f3a; }
-      * { box-sizing: border-box; }
-      body { margin: 0; background: var(--bg); color: var(--text); font-family: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; line-height: 1.7; }
-      a { color: var(--accent); }
-      header { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
-      header .logo { font-weight: 700; font-size: 1.2rem; color: var(--text); text-decoration: none; }
-      header .lang { font-size: 0.85rem; color: var(--sub); }
-      main { max-width: 820px; margin: 0 auto; padding: 20px 16px 48px; }
-      h1 { font-size: 1.45rem; line-height: 1.4; margin: 8px 0 12px; }
-      .intro { color: var(--sub); font-size: 0.95rem; }
-      .hero { display: flex; gap: 14px; align-items: center; margin-bottom: 8px; }
-      .hero img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; background: var(--card); }
-      ol.lines { list-style: none; padding: 0; margin: 20px 0 0; }
-      ol.lines li { display: flex; gap: 12px; align-items: flex-start; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
-      .play { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--accent); color: #111; font-size: 1rem; cursor: pointer; }
-      .play.playing { background: #ff7a59; }
-      .play.na { background: #555; color: #aaa; }
-      .na-note { display: block; font-size: 0.75rem; color: #9aa0a6; margin-top: 2px; }
-      .num { color: var(--sub); font-size: 0.8rem; }
-      .en { font-size: 1.05rem; font-weight: 700; margin: 0; }
-      .ko { margin: 2px 0 0; }
-      .tag { display: inline-block; font-size: 0.7rem; color: #111; background: #9fd3ff; border-radius: 6px; padding: 0 6px; margin-left: 6px; vertical-align: middle; }
-      .grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-      .grid a { display: flex; gap: 10px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px; color: var(--text); text-decoration: none; }
-      .grid img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
-      .grid small { display: block; color: var(--sub); font-size: 0.75rem; }
-      footer { max-width: 820px; margin: 0 auto; padding: 24px 16px 40px; border-top: 1px solid var(--line); color: var(--sub); font-size: 0.78rem; }
-    </style>`;
+    <meta property="og:image" content="${SITE}/ogp-burohon-ko.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="${SITE}/ogp-burohon-ko.png" />
+    <link rel="icon" type="image/png" href="/favicon-96x96.png?v=3" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
+    <link rel="stylesheet" href="/burohon-ko.css" />`;
 }
 
 // 非公式であることの表示（Supercell ファンコンテンツポリシー）
 const FOOTER = `<footer>
       <p>이 콘텐츠는 비공식 팬 콘텐츠이며 Supercell의 승인을 받지 않았습니다. 자세한 내용은 Supercell 팬 콘텐츠 정책을 참고하세요(<a href="https://www.supercell.com/fan-content-policy" target="_blank" rel="noopener">www.supercell.com/fan-content-policy</a>).</p>
       <p>This content is not affiliated with, endorsed, sponsored, or specifically approved by Supercell and Supercell is not responsible for it.</p>
-      <p>대사 출처: <a href="https://brawlstars.fandom.com/wiki/Brawl_Stars_Wiki" target="_blank" rel="noopener">Brawl Stars Wiki (Fandom)</a> · 캐릭터 저작권: © Supercell · 번역: Lexie</p>
+      <p>대사 출처: <a href="https://brawlstars.fandom.com/wiki/Brawl_Stars_Wiki" target="_blank" rel="noopener">Brawl Stars Wiki (Fandom)</a> · 캐릭터 저작권: © Supercell · 번역: BUROHON(ぶろほん)</p>
     </footer>`;
+
+// ボタンのアイコン（ui-icons.svg）
+const icon = (name) => `<svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#${name}"></use></svg>`;
+
+// ヘッダー（ロゴ・日本語版へのリンク・ダークとホワイトの切り替え）
+const header = (jaPath) => `<header>
+      <div class="bar">
+        <a class="logo" href="/ko/"><img src="/logo-burohon-en.svg" alt="BUROHON 브롤스타즈 비공식 번역 사이트" width="158" height="39" /></a>
+        <div class="tools">
+          <a href="${jaPath}" hreflang="ja" lang="ja">日本語</a>
+          <button class="theme" type="button"></button>
+        </div>
+      </div>
+    </header>`;
+
+// 明暗の切り替え。選んだ方は日本語版と共通で残る（localStorage の theme）
+const THEME = `<script>
+      (function () {
+        var root = document.documentElement, btn = document.querySelector(".theme");
+        function draw() {
+          var dark = root.dataset.theme !== "light";
+          btn.innerHTML = '<svg class="ic" aria-hidden="true"><use href="/ui-icons.svg#' + (dark ? "sun" : "moon") + '"></use></svg><span>' + (dark ? "화이트" : "다크") + "</span>";
+        }
+        btn.addEventListener("click", function () {
+          root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+          try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+          draw();
+        });
+        draw();
+      })();
+    </script>`;
 
 // 再生ボタンの動き（同時に1つだけ鳴らす）
 const PLAYER = `<script>
       (function () {
         var cur = null, curBtn = null;
         // 音声ファイルが無いときは「음성 준비 중」（音声準備中）と表示する
+        function set(btn, on) {
+          btn.classList.toggle("playing", on);
+          btn.querySelector("use").setAttribute("href", "/ui-icons.svg#" + (on ? "stop" : "play"));
+          btn.querySelector("span").textContent = on ? "정지" : "듣기";
+          btn.setAttribute("aria-label", btn.getAttribute("aria-label").replace(/(듣기|정지)$/, on ? "정지" : "듣기"));
+        }
         function fail(btn) {
-          btn.classList.remove("playing");
+          set(btn, false);
           btn.classList.add("na");
           btn.setAttribute("aria-label", "음성 준비 중");
           var li = btn.closest("li");
@@ -140,16 +154,16 @@ const PLAYER = `<script>
         document.addEventListener("click", function (e) {
           var btn = e.target.closest(".play");
           if (!btn) return;
-          if (cur) { cur.pause(); if (curBtn) curBtn.classList.remove("playing"); }
+          if (cur) { cur.pause(); if (curBtn) set(curBtn, false); }
           if (curBtn === btn) { cur = null; curBtn = null; return; }
           cur = new Audio(btn.getAttribute("data-src"));
           curBtn = btn;
-          btn.classList.add("playing");
-          cur.onended = function () { btn.classList.remove("playing"); cur = null; curBtn = null; };
+          set(btn, true);
+          cur.onended = function () { set(btn, false); cur = null; curBtn = null; };
           cur.onerror = function () { fail(btn); };
           cur.play().catch(function (err) {
-            if (err && err.name === "NotAllowedError") btn.classList.remove("playing");
-            else fail(btn);
+            if (err && err.name === "NotAllowedError") set(btn, false);
+            else if (!err || err.name !== "AbortError") fail(btn);
           });
           if (window.gtag) gtag("event", "ko_play", { voiceline_id: btn.getAttribute("data-id") });
         });
@@ -163,7 +177,7 @@ function buildBrawlerPage(item, others) {
   const url = `${SITE}/ko/brawler/${id}/`;
   const jaUrl = `${SITE}/brawler/${id}/`;
   const quoteLine = vls.find((v) => v.quote === data.quote) || vls[0];
-  const title = `${koName}(${en}) 대사 모음·한국어 번역｜브롤스타즈 영어 보이스 - Lexie`;
+  const title = `${koName}(${en}) 대사 모음·한국어 번역｜브롤스타즈 영어 보이스 - BUROHON(비공식)`;
   const desc = `브롤스타즈 ${koName}(${en})의 영어 대사 ${vls.length}개를 음성 재생과 한국어 번역으로 소개합니다. 대표 대사 "${stripTags(quoteLine.quote)}"의 뜻도 알 수 있어요.`;
   const lines = vls
     .map((v, i) => {
@@ -172,7 +186,7 @@ function buildBrawlerPage(item, others) {
       const label = dl !== "en" && LANG_LABEL[dl] ? (mixed ? `영어·${LANG_LABEL[dl]}` : LANG_LABEL[dl]) : "";
       const tag = label ? `<span class="tag">${label}</span>` : "";
       const play = v.audioUrl
-        ? `<button class="play" type="button" data-src="${esc(v.audioUrl)}" data-id="${esc(v.id)}" aria-label="${i + 1}번 대사 재생">▶</button>`
+        ? `<button class="play" type="button" data-src="${esc(v.audioUrl)}" data-id="${esc(v.id)}" aria-label="${i + 1}번 대사 듣기">${icon("play")}<span>듣기</span></button>`
         : "";
       return `
         <li>
@@ -192,7 +206,7 @@ function buildBrawlerPage(item, others) {
     description: desc,
     inLanguage: "ko",
     url,
-    isPartOf: { "@type": "WebSite", name: "Lexie", url: `${SITE}/ko/` },
+    isPartOf: { "@type": "WebSite", name: "BUROHON", url: `${SITE}/ko/` },
     about: { "@type": "Thing", name: `${koName} (${en}) - 브롤스타즈` },
   };
   const otherLinks = others
@@ -206,22 +220,20 @@ function buildBrawlerPage(item, others) {
     <script type="application/ld+json">${JSON.stringify(jsonld)}</script>
   </head>
   <body>
-    <header>
-      <a class="logo" href="/ko/">Lexie</a>
-      <span class="lang">한국어 · <a href="/brawler/${id}/" hreflang="ja" lang="ja">日本語</a></span>
-    </header>
+    ${header(`/brawler/${id}/`)}
     <main>
       <div class="hero">
         ${iconUrl ? `<img src="${esc(iconUrl)}" alt="${esc(koName)}" width="72" height="72" />` : ""}
         <h1>${esc(koName)}(${esc(en)}) 영어 대사 모음 — 한국어 번역</h1>
       </div>
-      <p class="intro">브롤스타즈 브롤러 <strong>${esc(koName)}</strong>(영어 이름: ${esc(en)})의 영어 보이스 대사 ${vls.length}개를 음성과 한국어 번역으로 정리했습니다. 대표 대사는 "${esc(stripTags(quoteLine.quote))}"(${esc(ko[quoteLine.id])})입니다. ▶ 버튼을 누르면 게임 속 목소리를 들을 수 있어요.</p>
+      <p class="intro">브롤스타즈 브롤러 <strong>${esc(koName)}</strong>(영어 이름: ${esc(en)})의 영어 보이스 대사 ${vls.length}개를 음성과 한국어 번역으로 정리했습니다. 대표 대사는 "${esc(stripTags(quoteLine.quote))}"(${esc(ko[quoteLine.id])})입니다. ‘듣기’ 버튼을 누르면 게임 속 목소리를 들을 수 있어요.</p>
       <ol class="lines">${lines}
       </ol>
-      <h2 style="font-size:1.05rem;margin-top:32px">다른 브롤러의 대사</h2>
+      <h2>다른 브롤러의 대사</h2>
       <ul class="grid">${otherLinks}</ul>
     </main>
     ${FOOTER}
+    ${THEME}
     ${PLAYER}
   </body>
 </html>
@@ -231,7 +243,7 @@ function buildBrawlerPage(item, others) {
 // 韓国語のトップ（/ko/）
 function buildHome(ready, total) {
   const url = `${SITE}/ko/`;
-  const title = "브롤스타즈 영어 대사 모음·한국어 번역 - Lexie";
+  const title = "브롤스타즈 영어 대사 모음·한국어 번역 - BUROHON(비공식)";
   const desc = `브롤스타즈 브롤러들의 영어 보이스 대사를 음성 재생과 한국어 번역으로 정리한 팬 사이트입니다. 현재 ${ready.length}명의 브롤러를 볼 수 있어요.`;
   const items = ready
     .map(
@@ -244,18 +256,16 @@ function buildHome(ready, total) {
     ${headCommon({ title, desc, url, jaUrl: `${SITE}/` })}
   </head>
   <body>
-    <header>
-      <a class="logo" href="/ko/">Lexie</a>
-      <span class="lang">한국어 · <a href="/" hreflang="ja" lang="ja">日本語</a></span>
-    </header>
+    ${header("/")}
     <main>
       <h1>브롤스타즈 영어 대사 모음 — 한국어 번역</h1>
-      <p class="intro">게임 속 브롤러들이 영어로 뭐라고 말하는지 궁금했나요? Lexie는 브롤스타즈의 영어 보이스 대사를 음성과 함께 한국어로 번역해 둔 팬 사이트입니다. 원래 일본어 사이트로 시작했고, 지금은 한국어 번역을 차례대로 추가하고 있어요(${ready.length} / ${total}명).</p>
+      <p class="intro">게임 속 브롤러들이 영어로 뭐라고 말하는지 궁금했나요? BUROHON(ぶろほん)은 브롤스타즈의 영어 보이스 대사를 음성과 함께 한국어로 번역해 둔 비공식 팬 사이트입니다. 원래 일본어 사이트로 시작했고, 지금은 한국어 번역을 차례대로 추가하고 있어요(${ready.length} / ${total}명).</p>
       <ul class="grid">
         ${items}
       </ul>
     </main>
     ${FOOTER}
+    ${THEME}
   </body>
 </html>
 `;
